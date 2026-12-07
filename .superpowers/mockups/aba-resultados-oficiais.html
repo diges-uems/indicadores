@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo 2021-2023</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#2563eb;--navy:#00338c;--texto:#0f172a;--mudo:#64748b;--fundo:#f8fafc;--card:#fff;--c1:#c0392b;--c5:#1e7b34}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--texto);background:var(--fundo)}
+body.trava{overflow:hidden}
+button{font:inherit;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.05)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+/* cabeçalho */
+header.top{display:flex;gap:20px;max-width:1180px;margin:0 auto;padding:28px 16px 6px;align-items:flex-start}
+header.top .tit{flex:1 1 0;min-width:0}
+header.top h1{margin:0;font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+header.top h1 span{color:var(--navy)}
+header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;max-width:330px;justify-content:flex-end;margin-left:auto;flex:0 0 auto}
+header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
+details.menu{position:relative}
+details.menu summary{list-style:none;cursor:pointer;border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;background:var(--navy);color:#fff;border:1px solid var(--navy);user-select:none}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu summary::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;vertical-align:-1px}
+details.menu[open] summary::after{border-top-color:transparent;border-bottom-color:currentColor;vertical-align:3px}
+.menu-opcoes{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:6px;box-shadow:0 12px 30px -8px rgba(0,34,85,.18);display:flex;flex-direction:column}
+header.top .acoes .menu-opcoes button{border:0;border-radius:9px;text-align:left;background:none;padding:9px 12px;white-space:nowrap;color:var(--texto)}
+header.top .acoes .menu-opcoes button:hover{background:#f0f5ff}
+.menu-opcoes small{display:block;font-weight:500;color:var(--mudo);font-size:11px}
+header.top p#aviso-exp{flex-basis:100%;font-size:12px;color:var(--mudo);text-align:right;margin:4px 0 0;min-height:1em}
+/* abas */
+nav.abas{display:flex;overflow-x:auto;max-width:1180px;margin:22px auto 0;padding:0 16px;gap:28px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 0 0 100vmax var(--fundo);clip-path:inset(0 -100vmax);scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--texto);padding:12px 0}
+nav.abas button.ativa{color:var(--navy);font-weight:800;border-bottom-color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+/* tipografia */
+h2{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:4px 0 6px}
+.ident{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px;color:var(--mudo)}
+.ident b{color:var(--texto);font-weight:700}
+h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+h3.sec{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);margin:34px 0 16px}
+h2+.ident+h3.sec{margin-top:4px}
+.card h3,.kpi .rot{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+/* cards bento */
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid #f1f5f9;border-radius:2rem;padding:24px 26px;box-shadow:0 24px 60px -10px rgba(0,34,85,.08);position:relative}
+.kpi .val{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:10px}
+.kpi .val small{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.up{color:var(--c5)} .down{color:var(--c1)}
+.ano{display:inline-block;background:#f0f5ff;color:var(--azul);border:1px solid #e0eaff;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;padding:3px 9px;text-transform:uppercase;white-space:nowrap}
+.nota{font-size:13px;color:var(--mudo);margin-top:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mudo);margin-top:12px}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.chart{position:relative;height:300px}
+footer.rod{font-size:11px;color:var(--mudo);text-align:center;margin-top:28px}
+/* badges */
+.bp{display:inline-flex;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;font-weight:900;font-variant-numeric:tabular-nums;vertical-align:middle;max-width:100%}
+.bp b{min-width:28px;padding:5px 7px;text-align:center;font-size:14px}
+.bp i{font-style:normal;padding:5px 8px;background:#fffcf0;color:var(--texto);font-size:14px;white-space:nowrap}
+.bp em{font-style:normal;font-size:9px;margin-left:4px}
+.bp.lg{border-radius:14px}.bp.lg b{min-width:56px;padding:10px 18px;font-size:40px}.bp.lg i{padding:10px 18px;font-size:40px}
+.st{display:inline-block;padding:4px 9px;border-radius:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:13px}
+table.tf{table-layout:fixed}
+th{color:var(--texto);text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:14px 12px;border-bottom:1px solid #e2e8f0}
+td{padding:12px;border-bottom:1px solid #f1f5f9;vertical-align:middle;overflow-wrap:anywhere}
+th.c,td.c{text-align:center}
+th[data-s]{cursor:pointer;user-select:none}
+th[data-s]:hover{color:var(--navy)}
+td .cod{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);margin-top:2px}
+td.un{font-weight:800;font-size:12px;text-transform:uppercase}
+td b.nm{color:var(--navy);font-weight:800}
+tr:last-child td{border-bottom:0}
+tbody#b1 tr{cursor:pointer}
+tbody#b1 tr:hover td{background:#f0f5ff}
+.mo{display:none}
+/* filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.filtros select,.filtros input{font:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:9px 12px;min-width:160px;max-width:100%}
+.filtros .lim{border:1px solid #dbe3ef;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.cont{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.cont b{color:var(--navy)}
+/* específicos */
+/* componentes copiados de evolucao-conceito.html */
+.ind .nome{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+.ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
+.ind .num small{display:inline;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.barra{position:relative;height:12px;background:#eef0f3;border-radius:999px;margin:18px 0 8px}
+.barra .fill{position:absolute;inset:0 auto 0 0;border-radius:999px}
+.ind>small{display:block;color:var(--mudo);font-variant-numeric:tabular-nums}
+.vi{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:18px}
+.vi>*{min-width:0}
+.vi .st1 .num{font-size:36px}
+.vi .st1 .barra{height:8px;margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid #f1f5f9}
+.chips span{display:inline-block;padding:2px 8px;border-radius:999px;background:#f1f5f9;font-size:10.5px;font-weight:800;color:#475569;cursor:help;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.enade{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:center}
+.enade p.desc{margin:0 0 16px;font-size:13px;color:var(--mudo)}
+.dist{display:flex;flex-direction:column;gap:10px}
+.dist>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #f1f5f9;border-radius:16px}
+.dist .l{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:900;text-transform:uppercase}
+.dist .l b{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.dist .l small{display:block;font-size:10px;color:var(--mudo);font-weight:700}
+.dist .r{text-align:right;font-size:20px;font-weight:900;line-height:1.1}
+.dist .r small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.hb{display:flex;align-items:center;gap:12px;margin:10px 0}
+.hb .n{width:120px;text-align:right;font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.1;flex:none}
+.hb .n small{display:block;font-size:10px;font-weight:700;color:var(--mudo)}
+.hb .t{flex:1;min-width:0;height:26px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+.hb .t div{height:100%;background:linear-gradient(90deg,#1d4ed8,#06b6d4);border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:12px;font-weight:900}
+.est td.un{font-size:20px;font-weight:900;text-transform:none}
+.exp{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:12px;background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;padding:0;display:flex;align-items:center;justify-content:center}
+.exp:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
+.exp svg{width:18px;height:18px}
+.card.com-exp>h3,.card.com-exp>.nota{padding-right:44px}
+/* ===== modais ===== */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--texto)}
+dialog::backdrop{background:rgba(0,22,60,.55)}
+dialog[open]{display:flex;width:min(1100px,96vw);height:min(94vh,900px);margin:auto}
+.mbox{display:flex;flex-direction:column;width:100%;min-width:0;background:#fff;border-radius:2rem;border:1px solid #e2e8f0;box-shadow:0 40px 100px -20px rgba(0,22,60,.5);overflow:hidden}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 26px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+.mh>div:first-child{min-width:0}
+.mh .tag{display:inline-block;padding:5px 12px;border-radius:10px;background:#e0eaff;color:#1e40af;border:1px solid #c7d7fe;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.mh h2{font-size:28px;margin:0;line-height:1.1}
+.mh p{margin:6px 0 0;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#334155}
+.mh .bt{display:flex;gap:10px;flex:none}
+.mh .bt button{height:44px;border-radius:999px;border:1px solid #dbe3ef;background:#fff;color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.mh .bt button.x{width:44px;padding:0;justify-content:center;color:#dc2626;border-color:#fecaca;font-size:22px;line-height:1}
+.mh .bt button svg{width:18px;height:18px}
+.mb{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:26px;background:#f8fafc}
+.mb h3.t{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto);margin:0 0 16px}
+.mb h3.t.cen{text-align:center;margin-top:30px}
+.cmps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cmp{background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:20px;min-width:0;box-shadow:0 12px 30px -12px rgba(0,34,85,.12)}
+.cmp.nd{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:900;text-transform:uppercase;color:var(--mudo);background:#f8fafc}
+.cmp .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:14px}
+.cmp h4{margin:0;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--mudo)}
+.dl{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.dl.p{color:#166534;background:#dcfce7}.dl.n{color:#991b1b;background:#fee2e2}.dl.s{color:var(--mudo);background:transparent;padding:0}
+.cmp .mid{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.cmp small{display:block;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--mudo)}
+.cmp .big{font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-.03em}
+.cmp .big span{font-size:13px;color:#94a3b8;margin-left:4px;letter-spacing:0}
+.cmp .cqb{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;margin-top:4px}
+.cmp .bar{position:relative;height:8px;background:#e2e8f0;border-radius:999px;margin-top:18px}
+.cmp .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.cmp .bar u{position:absolute;top:-3px;bottom:-3px;width:6px;margin-left:-3px;background:#0f172a;border:1px solid #fff;border-radius:999px}
+.cmp .lab{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:10px;font-weight:900;text-transform:uppercase;color:var(--mudo)}
+.hist{background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:6px 10px}
+.hist table{table-layout:fixed}
+.hist th{text-align:center;padding:12px 4px;font-size:12px}
+.hist th:first-child{text-align:left;width:92px;padding-left:14px}
+.hist th:last-child{width:84px}
+.hist td{text-align:center;padding:12px 4px}
+.hist td:first-child{text-align:left;font-weight:900;text-transform:uppercase;font-size:12.5px;padding-left:14px}
+.hist td.sh{background:#f1f5f9}
+.hist .v{display:inline-block;padding:4px 8px;border-radius:8px;font-weight:900;font-size:12.5px;border:1px solid #cbd5e1;font-variant-numeric:tabular-nums}
+.hist td.va{font-weight:900;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sm-body{padding:26px;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;background:#fff}
+.sm-body .est td.un{font-size:24px}
+.sm-body .hb{margin:16px 0}.sm-body .hb .t{height:34px}.sm-body .hb .t div{font-size:14px}.sm-body .hb .n{width:150px;font-size:13px}
+.rel{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#333;line-height:1.5;padding:48px;font-size:13px}
+.rel h1{color:#003366;font-size:19px;text-transform:uppercase;margin:0;text-align:center}
+.rel h2.s{font-size:17px;text-transform:uppercase;margin:8px 0;text-align:center}
+.rel .dt{text-align:center;color:#6b7280;font-size:12px;margin-bottom:26px}
+.rel h3{font-size:14px;text-transform:uppercase;border-bottom:2px solid #f3f4f6;padding-bottom:4px;margin:26px 0 10px;color:#0f172a;letter-spacing:.04em}
+.rel table{border-collapse:collapse;width:100%;font-size:12.5px}
+.rel th{background:#003366;color:#fff;padding:8px;text-transform:none;letter-spacing:0;font-size:12px;border:0}
+.rel td{padding:8px;border-bottom:1px solid #f3f4f6}
+.rel .ex{background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;font-size:12px;margin-top:6px}
+.rel .pl span{display:inline-block;border:1px solid #e5e7eb;border-radius:999px;padding:3px 12px;font-size:12px;margin:6px 8px 0 0}
+.rel .ft{margin-top:30px;padding-top:12px;border-top:1px solid #e5e7eb;text-align:center;font-size:10px;color:#9ca3af;font-style:italic}
+@media (max-width:900px){.g3,.g2,.cmps,.enade{grid-template-columns:1fr}.vi{grid-template-columns:repeat(3,1fr)}.vi .hero{grid-column:1/-1}}
+@media (max-width:700px){
+  header.top{flex-wrap:wrap;padding:20px 16px 4px}header.top .tit{flex-basis:100%}header.top h1{font-size:28px}
+  .acoes{margin-left:0;justify-content:flex-start;max-width:none}.menu-opcoes{right:auto;left:0}
+  nav.abas{gap:20px}nav.abas button{font-size:13px}
+  h2{font-size:26px}h3.sec{font-size:18px}
+  .ind .num{font-size:38px}.vi .st1 .num{font-size:28px}.card{padding:18px}.vi{grid-template-columns:1fr}
+  .hm{display:none}.mo{display:block}
+  th,td{padding:8px 3px}th{font-size:9px;letter-spacing:.02em}
+  .bp b{min-width:18px;padding:3px 3px;font-size:10px}.bp i{padding:3px 3px;font-size:10px}.bp em{margin-left:2px;font-size:8px}
+  .bp.lg b,.bp.lg i{font-size:28px;padding:8px 12px}
+  .hb .n{width:84px}
+  .est td.un{font-size:14px}
+  .filtros select,.filtros input{min-width:0;width:100%}.filtros label{width:100%}
+  dialog[open]{width:100vw;height:100dvh}
+  .mbox{border-radius:0;border:0}
+  .mh{padding:14px}.mh h2{font-size:20px}.mh p{font-size:10.5px}.mh .bt{gap:6px}
+  .mh .bt button{height:38px;padding:0 10px;font-size:10px}.mh .bt button.x{width:38px}
+  .mh .bt button .tx{display:none}
+  .mb,.sm-body{padding:14px}
+  .hist{padding:4px 2px}
+  .hist th{font-size:8px;padding:8px 1px;letter-spacing:0}.hist th:first-child,.hist th:last-child{width:auto}
+  .hist th:first-child{width:46px;padding-left:4px}.hist td:first-child{font-size:9px;padding-left:4px}
+  .hist td{padding:8px 1px}.hist .v{padding:2px 2px;font-size:9.5px;border-radius:5px}.hist td.va{font-size:9.5px}
+  .sm-body .hb .n{width:92px;font-size:11px}
+  .sm-body .est td.un{font-size:15px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="tit">
+    <h1>Portal de Indicadores de Ensino <span>SINAES</span></h1>
+    <p>Monitoramento Estratégico Institucional para Gestão de Qualidade · UEMS</p>
+  </div>
+  <div class="acoes"><button type="button">Atualizar dados</button>
+    <details class="menu" id="menu-exp">
+      <summary>Exportar</summary>
+      <div class="menu-opcoes">
+        <button type="button" data-exp="pdf">PDF<small>Aba atual como está na tela</small></button>
+        <button type="button" data-exp="csv">CSV<small>Tabela de cursos, com filtros</small></button>
+      </div>
+    </details>
+    <p id="aviso-exp" aria-live="polite"></p></div>
+</header>
+<nav class="abas" aria-label="Seções do portal">
+  <button class="ativa" type="button">Ciclo 2021-2023</button>
+  <button type="button">ENADE 2025</button>
+  <button type="button">Previsão ENADE (2026-2028)</button>
+  <button type="button">Evolução Conceito</button>
+</nav>
+<main>
+<section id="p1">
+  <h2>Ciclo 2021-2023</h2>
+  <div class="ident"><span><b>Fonte:</b> INEP/MEC</span><span><b>Ciclos:</b> 2021, 2022 e 2023</span><span><b>Escala:</b> conceitos de 1 a 5</span></div>
+
+  <h3 class="sec">Visão institucional</h3>
+  <div class="vi" id="t1-ig"></div>
+  <div class="grid g2" style="margin-top:18px" id="t1-faixas"></div>
+
+  <h3 class="sec">Desempenho ENADE</h3>
+  <div class="card enade">
+    <div><p class="desc">Distribuição percentual dos conceitos oficiais obtidos pelos cursos na prova do ENADE.</p><div class="dist" id="t1-dist"></div></div>
+    <div class="chart"><canvas id="t1-pie" aria-label="Gráfico de pizza dos conceitos ENADE" role="img"></canvas></div>
+  </div>
+
+  <h3 class="sec">Unidades e comparativo estadual</h3>
+  <div class="grid g2">
+    <div class="card com-exp"><button type="button" class="exp" data-sec="campus" title="Ampliar seção" aria-label="Ampliar Qualidade por Unidade Universitária"></button><h3>Qualidade por Unidade Universitária</h3><div class="nota" style="margin:-4px 0 8px">Média institucional (1 a 5)</div><div id="t1-campus"></div></div>
+    <div class="card est com-exp"><button type="button" class="exp" data-sec="estado" title="Ampliar seção" aria-label="Ampliar Comparativo Estadual"></button><h3>Comparativo Estadual</h3><div class="nota" style="margin:-4px 0 8px">IES públicas de MS</div>
+      <div id="t1-estado"></div></div>
+  </div>
+
+  <h3 class="sec">Monitoramento de cursos</h3>
+  <div class="card">
+    <div class="filtros">
+      <label>Buscar curso<input id="f1q" type="search" placeholder="Digite o nome do curso" autocomplete="off"></label>
+      <label>Curso<select id="f1c"></select></label>
+      <label>Grau<select id="f1g"><option value="">Todos</option><option>Licenciatura</option><option>Bacharelado</option><option>Tecnológico</option></select></label>
+      <label>Unidade Universitária<select id="f1u"></select></label>
+      <label>Status<select id="f1s"><option value="">Todos</option><option value="BOM">Bom (4)</option><option value="SUF">Suficiente (3)</option><option value="INS">Não atende / Insuficiente (1-2)</option></select></label>
+      <button type="button" class="lim" id="l1">Limpar filtros</button>
+    </div>
+    <div class="cont" id="c1"></div>
+    <table class="tf" style="margin-top:6px"><thead><tr><th style="width:28%">Curso</th><th class="hm" style="width:14%">Unid. Univ.</th><th class="c" data-s="en" style="width:15%">ENADE <span></span></th><th class="c" data-s="id" style="width:15%">IDD <span></span></th><th class="c" data-s="cp" style="width:15%">CPC <span></span></th><th class="c hm" style="width:13%">Status</th></tr></thead><tbody id="b1"></tbody></table>
+    <div class="legenda" id="leg1"></div>
+    <div class="nota">Setas: ▲ acima · ▼ abaixo · = igual à média nacional da área (passe o cursor sobre o valor). Clique em um curso para ver o detalhe.</div>
+  </div>
+</section>
+<footer class="rod">Portal de Indicadores de Ensino — SINAES / UEMS · Dados oficiais INEP/MEC · Última atualização: 2025 · Mockup da aba Ciclo 2021-2023</footer>
+</main>
+
+<dialog id="dlg-curso" aria-labelledby="mc-tit"><div class="mbox" id="mc"></div></dialog>
+<dialog id="dlg-secao" aria-labelledby="ms-tit"><div class="mbox">
+  <div class="mh"><div><span class="tag" id="ms-tag"></span><h2 id="ms-tit"></h2><p id="ms-sub"></p></div>
+    <div class="bt"><button type="button" class="x" data-fechar aria-label="Fechar">&times;</button></div></div>
+  <div class="sm-body" id="ms-body"></div></div></dialog>
+
+<script>
+const COURSES=[
+  { area: 'Ciências Biológicas (extinto)', codigo: '45711', municipio: 'Coxim', idd2021: 2.819, cpc2021: 2.574, enade2021: 2.265 },
+  { area: 'Ciências Sociais (em extinção)', codigo: '113050', municipio: 'Amambai', idd2021: 0.603, cpc2021: 1.589, enade2021: 0, enade2025: 0.472 },
+  { area: 'História (em extinção)', codigo: '68265', municipio: 'Amambai', idd2021: 2.447, cpc2021: 2.863, enade2021: 0.886, enade2025: 1.445 },
+  { area: 'Ciência da Computação', codigo: '68321', municipio: 'Dourados', idd2021: 2.728, cpc2021: 3.035, enade2021: 2.053 },
+  { area: 'Ciência da Computação', codigo: '150102', municipio: 'Nova Andradina', idd2021: 0, cpc2021: 1.569, enade2021: 1.42 },
+  { area: 'Ciências Biológicas', codigo: '45713', municipio: 'Ivinhema', idd2021: 2.272, cpc2021: 2.398, enade2021: 1.737, enade2025: 1.445 },
+  { area: 'Ciências Biológicas', codigo: '45715', municipio: 'Mundo Novo', idd2021: 2.297, cpc2021: 2.837, enade2021: 1.814, enade2025: 2.445 },
+  { area: 'Ciências Biológicas', codigo: '50933', municipio: 'Dourados', idd2021: 2.067, cpc2021: 2.940, enade2021: 2.305, enade2025: 2.445 },
+  { area: 'Ciências Biológicas', codigo: '1190630', municipio: 'Ivinhema', idd2021: 2.283, cpc2021: 2.866, enade2021: 1.972 },
+  { area: 'Ciências Biológicas', codigo: '1190631', municipio: 'Dourados', idd2021: 1.911, cpc2021: 2.662, enade2021: 1.625 },
+  { area: 'Ciências Sociais', codigo: '123588', municipio: 'Paranaíba', idd2021: 3.101, cpc2021: 2.991, enade2021: 2.598, enade2025: 3.445 },
+  { area: 'Ciências Sociais', codigo: '1265863', municipio: 'Paranaíba', idd2021: 2.978, cpc2021: 2.604, enade2021: 0.788 },
+  { area: 'Ciências Sociais', codigo: '1642682', municipio: 'EaD', enade2025: 1.445 },
+  { area: 'Física', codigo: '105928', municipio: 'Dourados', idd2021: 2.774, cpc2021: 2.909, enade2021: 1.993, enade2025: 1.445 },
+  { area: 'Geografia', codigo: '105780', municipio: 'Jardim', idd2021: 2.421, cpc2021: 2.670, enade2021: 1.870, enade2025: 1.445 },
+  { area: 'Geografia', codigo: '150104', municipio: 'Campo Grande', idd2021: 2.049, cpc2021: 2.975, enade2021: 2.532, enade2025: 3.445 },
+  { area: 'Geografia', codigo: '1313326', municipio: 'Campo Grande', idd2021: 2.523, cpc2021: 3.062, enade2021: 2.042 },
+  { area: 'Letras-Português e Espanhol', codigo: '89022', municipio: 'Dourados', idd2021: 1.237, cpc2021: 2.078, enade2021: 0.840, enade2025: 0.472 },
+  { area: 'Letras-Português e Espanhol', codigo: '150105', municipio: 'Campo Grande', idd2021: 1.370, cpc2021: 2.199, enade2021: 1.657, enade2025: 2.445 },
+  { area: 'Letras-Português e Inglês', codigo: '89018', municipio: 'Dourados', idd2021: 1.484, cpc2021: 2.295, enade2021: 1.190, enade2025: 0.472 },
+  { area: 'Letras-Português e Inglês', codigo: '89024', municipio: 'Cassilândia', idd2021: 0.210, cpc2021: 1.580, enade2021: 1.406, enade2025: 0.472 },
+  { area: 'Letras-Português e Inglês', codigo: '89029', municipio: 'Jardim', idd2021: 2.029, cpc2021: 2.389, enade2021: 1.873, enade2025: 1.445 },
+  { area: 'Letras-Português e Inglês', codigo: '150106', municipio: 'Campo Grande', idd2021: 1.344, cpc2021: 2.410, enade2021: 2.855, enade2025: 1.445 },
+  { area: 'Matemática', codigo: '45701', municipio: 'Cassilândia', idd2021: 1.128, cpc2021: 1.959, enade2021: 1.584, enade2025: 3.445 },
+  { area: 'Matemática', codigo: '45703', municipio: 'Nova Andradina', idd2021: 1.502, cpc2021: 2.155, enade2021: 1.181, enade2025: 2.445 },
+  { area: 'Matemática', codigo: '68313', municipio: 'Dourados', idd2021: 1.372, cpc2021: 2.368, enade2021: 1.358, enade2025: 0.472 },
+  { area: 'Pedagogia', codigo: '1104085', municipio: 'EaD', enade2025: 0.472 },
+  { area: 'Pedagogia', codigo: '113052', municipio: 'Campo Grande', idd2021: 2.562, cpc2021: 3.135, enade2021: 3.397, enade2025: 2.445 },
+  { area: 'Pedagogia', codigo: '113054', municipio: 'Maracaju', idd2021: 2.030, cpc2021: 2.354, enade2021: 1.732, enade2025: 1.445 },
+  { area: 'Pedagogia', codigo: '113056', municipio: 'Paranaíba', idd2021: 2.260, cpc2021: 3.112, enade2021: 2.527, enade2025: 2.445 },
+  { area: 'Pedagogia', codigo: '113058', municipio: 'Dourados', idd2021: 2.632, cpc2021: 3.133, enade2021: 2.656, enade2025: 2.445 },
+  { area: 'Química', codigo: '50935', municipio: 'Dourados', idd2021: 4.045, cpc2021: 3.554, enade2021: 3.142, enade2025: 1.445 },
+  { area: 'Química', codigo: '51044', municipio: 'Naviraí', idd2021: 2.303, cpc2021: 2.323, enade2021: 1.629, enade2025: 2.445 },
+  { area: 'Sistemas de Informação', codigo: '95706', municipio: 'Dourados', idd2021: 3.848, cpc2021: 3.602, enade2021: 3.564 },
+  { area: 'Direito', codigo: '17762', municipio: 'Paranaíba', idd2022: 1.540, cpc2022: 2.320, enade2022: 2.571 },
+  { area: 'Direito', codigo: '17766', municipio: 'Dourados', idd2022: 2.345, cpc2022: 2.509, enade2022: 3.286 },
+  { area: 'Turismo', codigo: '45605', municipio: 'Dourados', idd2022: 3.328, cpc2022: 3.281, enade2022: 2.686 },
+  { area: 'Direito', codigo: '68315', municipio: 'Naviraí', idd2022: 3.111, cpc2022: 2.887, enade2022: 3.241 },
+  { area: 'Ciências Econômicas', codigo: '68319', municipio: 'Ponta Porã', idd2022: 2.161, cpc2022: 2.437, enade2022: 1.292 },
+  { area: 'Ciências Contábeis', codigo: '95708', municipio: 'Ponta Porã', idd2022: 1.823, cpc2022: 2.437, enade2022: 2.442 },
+  { area: 'Administração', codigo: '113045', municipio: 'Ponta Porã', idd2022: 1.946, cpc2022: 2.208, enade2022: 2.024 },
+  { area: 'Administração', codigo: '113047', municipio: 'Maracaju', idd2022: 0.128, cpc2022: 1.755, enade2022: 1.409 },
+  { area: 'Turismo', codigo: '5000476', municipio: 'Campo Grande', idd2022: 0.900, cpc2022: 2.169, enade2022: 2.284 },
+  { area: 'Engenharia Florestal', codigo: '123562', municipio: 'Aquidauana', idd2023: 1.891, cpc2023: 2.182, enade2023: 1.399 },
+  { area: 'Zootecnia', codigo: '17735', municipio: 'Aquidauana', idd2023: 0.150, cpc2023: 1.574, enade2023: 0.401 },
+  { area: 'Agronomia', codigo: '45598', municipio: 'Aquidauana', idd2023: 1.491, cpc2023: 2.539, enade2023: 2.099 },
+  { area: 'Agronomia', codigo: '51042', municipio: 'Cassilândia', idd2023: 1.699, cpc2023: 2.578, enade2023: 2.301 },
+  { area: 'Engenharia Ambiental e Sanitária', codigo: '1117933', municipio: 'Dourados', idd2023: 0.857, cpc2023: 2.180, enade2023: 1.806 },
+  { area: 'Medicina', codigo: '1313341', municipio: 'Campo Grande', idd2023: 2.897, cpc2023: 3.215, enade2023: 3.774, enade2025: 3.445 },
+  { area: 'Engenharia de Alimentos', codigo: '1314210', municipio: 'Naviraí', idd2023: 2.924, cpc2023: 2.656, enade2023: 0.942 },
+  { area: 'Tecnologia em Gestão Ambiental', codigo: '5000475', municipio: 'Mundo Novo', idd2023: 2.994, cpc2023: 3.516, enade2023: 3.101 },
+  { area: 'Enfermagem', codigo: '17768', municipio: 'Dourados', idd2023: 2.408, cpc2023: 2.789, enade2023: 2.770 },
+];
+const BENCH={
+  'Administração': { enade: 2.63, cpc: 3.23, idd: 2.83 },
+  'Agronomia': { enade: 2.81, cpc: 3.50, idd: 3.04 },
+  'Ciência da Computação': { enade: 2.20, cpc: 3.35, idd: 3.09 },
+  'Ciências Biológicas': { enade: 2.57, cpc: 3.51, idd: 2.98 },
+  'Ciências Contábeis': { enade: 2.69, cpc: 3.27, idd: 3.03 },
+  'Ciências Econômicas': { enade: 2.28, cpc: 3.29, idd: 2.80 },
+  'Ciências Sociais': { enade: 2.68, cpc: 3.52, idd: 2.97 },
+  'Direito': { enade: 2.69, cpc: 3.27, idd: 3.07 },
+  'Enfermagem': { enade: 2.63, cpc: 3.38, idd: 3.09 },
+  'Engenharia Ambiental e Sanitária': { enade: 2.77, cpc: 3.50, idd: 3.04 },
+  'Engenharia de Alimentos': { enade: 2.40, cpc: 3.35, idd: 2.88 },
+  'Engenharia Florestal': { enade: 2.66, cpc: 3.66, idd: 3.08 },
+  'Física': { enade: 2.40, cpc: 3.40, idd: 3.05 },
+  'Geografia': { enade: 2.45, cpc: 3.45, idd: 2.95 },
+  'História': { enade: 2.50, cpc: 3.51, idd: 3.13 },
+  'Letras-Português e Espanhol': { enade: 2.22, cpc: 3.26, idd: 2.66 },
+  'Letras-Português e Inglês': { enade: 2.66, cpc: 3.40, idd: 3.01 },
+  'Matemática': { enade: 2.24, cpc: 3.34, idd: 3.00 },
+  'Medicina': { enade: 2.88, cpc: 3.36, idd: 2.88 },
+  'Pedagogia': { enade: 2.35, cpc: 3.33, idd: 3.02 },
+  'Química': { enade: 2.41, cpc: 3.52, idd: 3.04 },
+  'Sistemas de Informação': { enade: 2.25, cpc: 3.29, idd: 2.98 },
+  'Tecnologia em Gestão Ambiental': { enade: 2.74, cpc: 3.32, idd: 2.76 },
+  'Turismo': { enade: 2.69, cpc: 3.24, idd: 2.65 },
+  'Zootecnia': { enade: 2.64, cpc: 3.55, idd: 2.99 },
+};
+const STATE=[
+  { ies: 'UEMS', en: [3, 2.01], idd: [3, 2.02], cp: [3, 2.57], ig: [3, 2.87] },
+  { ies: 'UFGD', en: [3, 2.56], idd: [3, 2.72], cp: [4, 3.20], ig: [4, 3.65] },
+  { ies: 'UFMS', en: [3, 2.59], idd: [3, 2.36], cp: [4, 3.16], ig: [4, 3.58] },
+];
+const GRAU={
+  '45711': 'Licenciatura',
+  '113050': 'Licenciatura',
+  '68265': 'Licenciatura',
+  '45713': 'Licenciatura',
+  '45715': 'Licenciatura',
+
+  '50933': 'Licenciatura',
+  '123588': 'Licenciatura',
+  '105780': 'Licenciatura',
+  '105928': 'Licenciatura',
+  '89022': 'Licenciatura',
+  '150105': 'Licenciatura',
+  '89018': 'Licenciatura',
+  '89024': 'Licenciatura',
+  '89029': 'Licenciatura',
+  '150106': 'Licenciatura',
+  '45701': 'Licenciatura',
+  '45703': 'Licenciatura',
+  '68313': 'Licenciatura',
+  '113052': 'Licenciatura',
+  '113054': 'Licenciatura',
+  '113056': 'Licenciatura',
+  '113058': 'Licenciatura',
+  '1104085': 'Licenciatura',
+  '50935': 'Licenciatura',
+  '51044': 'Licenciatura',
+  '95706': 'Bacharelado',
+  '1190630': 'Bacharelado',
+  '1190631': 'Bacharelado',
+  '1265863': 'Bacharelado',
+  '1313326': 'Bacharelado',
+  '68321': 'Bacharelado',
+  '150102': 'Licenciatura',
+  '1642682': 'Licenciatura',
+  '17762': 'Bacharelado',
+  '17766': 'Bacharelado',
+  '68315': 'Bacharelado',
+  '68319': 'Bacharelado',
+  '95708': 'Bacharelado',
+  '113045': 'Bacharelado',
+  '113047': 'Bacharelado',
+  '123562': 'Bacharelado',
+  '1117933': 'Bacharelado',
+  '1313341': 'Bacharelado',
+  '17735': 'Bacharelado',
+  '45598': 'Bacharelado',
+  '51042': 'Bacharelado',
+  '45605': 'Bacharelado',
+  '5000476': 'Bacharelado',
+  '5000475': 'Tecnológico',
+  '1314210': 'Bacharelado',
+  '17768': 'Bacharelado',
+  '150104': 'Licenciatura',
+};
+const INST={
+  ig: 2.87,
+  enade: 2.01,
+  idd: 2.02,
+  cpc: 2.57,
+};
+</script>
+<script>
+const COL={1:'#DC2626',2:'#F87171',3:'#EAB308',4:'#4ADE80',5:'#16A34A'};
+const NAME={1:'Não atende',2:'Insuficiente',3:'Suficiente',4:'Bom',5:'Muito bom'};
+const RANGE={1:'0,000 a 0,944',2:'0,945 a 1,944',3:'1,945 a 2,944',4:'2,945 a 3,944',5:'3,945 a 5,000'};
+const ink=n=>n==3||n==4?'#0f172a':'#fff';
+const fmt=(n,d=2)=>Number(n).toFixed(d).replace('.',',');
+const $=id=>document.getElementById(id);
+const rng=v=>v==null?null:v<0.945?1:v<1.945?2:v<2.945?3:v<3.945?4:5;
+const latest=(r,p,max)=>{for(const y of [2025,2024,2023,2022,2021]){if(y>max)continue;const v=r[p+y];if(v!=null)return v}return null};
+const clean=a=>a.replace(' (extinto)','').replace(' (em extinção)','').trim();
+const cname=(a,c)=>a+(GRAU[c]?` (${GRAU[c]})`:'');
+const opts=(arr,first)=>`<option value="">${first}</option>`+arr.map(x=>`<option>${x}</option>`).join('');
+const ord=(a,b)=>a.localeCompare(b,'pt-BR');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const pair=(r,txt,big)=>`<span class="bp${big?' lg':''}"><b style="background:${COL[r]};color:${ink(r)}">${r}</b><i>${txt}</i></span>`;
+const stat=r=>r==null?'':`<span class="st" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span>`;
+function cb(v,nv){
+  if(v==null) return '';
+  const r=rng(v), d=nv==null?null:v-nv;
+  const a=d==null?'':d>0?'<em class="up">▲</em>':d<0?'<em class="down">▼</em>':'<em>=</em>';
+  return `<span class="bp" title="Média nacional: ${nv==null?'sem referência':fmt(nv)}"><b style="background:${COL[r]};color:${ink(r)}">${r}</b><i>${fmt(v,3)}${a}</i></span>`;
+}
+const sortArrow=(sel,col,dir)=>sel.forEach(th=>{th.querySelector('span').textContent=th.dataset.s===col?(dir>0?'↑':'↓'):'↕'});
+const ICONE_AMPLIAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+const ICONE_PDF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>';
+document.querySelectorAll('.exp').forEach(b=>b.innerHTML=ICONE_AMPLIAR);
+
+/* ---------- dados da aba (até 2023) ---------- */
+const R1=COURSES.map(r=>{const en=latest(r,'enade',2023),cp=latest(r,'cpc',2023),id=latest(r,'idd',2023);return {...r,en,cp,id,fn:rng(cp)??rng(en)}}).filter(r=>r.en!=null||r.cp!=null||r.id!=null);
+const ativo=r=>!r.area.includes('extinto')&&!r.area.includes('extinção');
+function tags(list){const m={};list.forEach(r=>{(m[cname(r.area,r.codigo)]??=new Set()).add(r.municipio)});
+  return Object.keys(m).sort().map(k=>`<span title="Unidade Universitária: ${[...m[k]].join(', ')}">${k}</span>`).join('')}
+function dist(cnt,tot){return [5,4,3,2,1].map(i=>`<div><span class="l"><b style="background:${COL[i]};color:${ink(i)}">${i}</b><span>${NAME[i]}<small>${RANGE[i]}</small></span></span><span class="r">${tot?Math.round(cnt[i]/tot*100):0}%<small>${cnt[i]} cursos</small></span></div>`).join('')}
+function campusHtml(){
+  const m={};R1.filter(r=>ativo(r)&&r.municipio!=='Amambai').forEach(r=>{const g=rng(r.en);if(!g)return;(m[r.municipio]??={s:0,c:0});m[r.municipio].s+=g;m[r.municipio].c++});
+  return Object.entries(m).map(([k,v])=>({k,v:v.s/v.c,c:v.c})).sort((a,b)=>b.v-a.v)
+    .map(o=>`<div class="hb"><div class="n">${o.k}<small>${o.c} cursos</small></div><div class="t"><div style="width:${o.v/5*100}%">${fmt(o.v)}</div></div></div>`).join('');
+}
+function estadoHtml(){
+  return `<table class="tf"><thead><tr><th>IES</th><th class="c">ENADE</th><th class="c">IDD</th><th class="c">CPC</th><th class="c">IGC</th></tr></thead><tbody>${
+    STATE.map(d=>`<tr><td class="un">${d.ies}</td>${[d.en,d.idd,d.cp,d.ig].map(x=>`<td class="c">${pair(x[0],fmt(x[1]))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function tagsChips(list){const m={};list.forEach(r=>{(m[cname(r.area,r.codigo)]??=new Set()).add(r.municipio)});
+  return Object.keys(m).sort(ord).map(k=>`<span title="Unidade Universitária: ${[...m[k]].join(', ')}">${k}</span>`).join('')}
+function indCard(cls,nome,v,sub){const r=rng(v);
+  return `<div class="card ind ${cls}"><span class="nome">${nome}</span><div class="num">${fmt(v)}</div><span class="badge" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span><div class="barra"><div class="fill" style="width:${v/5*100}%;background:${COL[r]}"></div></div><small>${sub}</small></div>`}
+function faixaCard(nome,lista,cor,rot){const p=Math.round(lista.length/R1.length*100);
+  return `<div class="card ind"><span class="nome">${nome}</span><div class="num">${lista.length} <small>cursos</small></div><span class="badge" style="background:${COL[cor]};color:${ink(cor)}">${p}% dos cursos</span><div class="barra"><div class="fill" style="width:${p}%;background:${COL[cor]}"></div></div><small>${lista.length} de ${R1.length} cursos com CPC${rot}</small><div class="chips">${tagsChips(lista)}</div></div>`}
+(function(){
+  const hi=R1.filter(r=>r.fn===4), cr=R1.filter(r=>r.fn!=null&&r.fn<=2), I=INST;
+  $('t1-ig').innerHTML=indCard('hero','Índice Geral de Cursos (IGC)',I.ig,'Média oficial UEMS · faixa '+RANGE[rng(I.ig)])
+    +indCard('st1','ENADE',I.enade,'Faixa '+RANGE[rng(I.enade)])+indCard('st1','IDD',I.idd,'Faixa '+RANGE[rng(I.idd)])+indCard('st1','CPC',I.cpc,'Faixa '+RANGE[rng(I.cpc)]);
+  $('t1-faixas').innerHTML=faixaCard('Conceito 4 CPC',hi,4,' (Bom)')+faixaCard('Conceitos 1 e 2 CPC',cr,1,' (Não atende / Insuficiente)');
+  const cnt={1:0,2:0,3:0,4:0,5:0};let tot=0;
+  R1.filter(ativo).forEach(r=>{const g=rng(r.en);if(g){cnt[g]++;tot++}});
+  $('t1-dist').innerHTML=dist(cnt,tot);
+  if(typeof Chart!=='undefined') new Chart($('t1-pie'),{type:'pie',data:{labels:[1,2,3,4,5].map(i=>NAME[i]),datasets:[{data:[1,2,3,4,5].map(i=>cnt[i]),backgroundColor:[1,2,3,4,5].map(i=>COL[i]),borderColor:'#fff',borderWidth:3}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>`${t.label}: ${tot?Math.round(t.raw/tot*100):0}% dos cursos (${t.raw})`}}}}});
+  $('t1-campus').innerHTML=campusHtml();
+  $('t1-estado').innerHTML=estadoHtml();
+  $('leg1').innerHTML=[1,2,3,4,5].map(n=>`<span style="--c:${COL[n]}">${NAME[n]}: ${RANGE[n]}</span>`).join('');
+})();
+
+/* ---------- tabela de cursos ---------- */
+let s1={col:'cp',dir:-1}, l1=[];
+$('f1c').innerHTML=opts([...new Set(R1.map(r=>cname(r.area,r.codigo)))].sort(),'Todos');
+$('f1u').innerHTML=opts([...new Set(R1.map(r=>r.municipio))].sort(),'Todas');
+const FILTROS=['f1q','f1c','f1g','f1u','f1s'];
+function render1(){
+  const q=norm($('f1q').value),fc=$('f1c').value,fg=$('f1g').value,fu=$('f1u').value,fs=$('f1s').value;
+  l1=R1.filter(r=>(!q||norm(cname(r.area,r.codigo)).includes(q))&&(!fc||cname(r.area,r.codigo)===fc)&&(!fg||GRAU[r.codigo]===fg)&&(!fu||r.municipio===fu)&&
+    (!fs||(fs==='BOM'&&r.fn>=4)||(fs==='SUF'&&r.fn===3)||(fs==='INS'&&r.fn!=null&&r.fn<=2)));
+  l1.sort((a,b)=>{const x=a[s1.col]??-1,y=b[s1.col]??-1;return x!==y?s1.dir*(x-y):a.area.localeCompare(b.area)});
+  $('c1').innerHTML=`Exibindo <b>${l1.length}</b> de ${R1.length}`;
+  $('b1').innerHTML=l1.length?l1.map(r=>{const b=BENCH[clean(r.area)]||{};
+    return `<tr tabindex="0" data-cod="${r.codigo}" title="Ver detalhes do curso"><td><b class="nm">${cname(r.area,r.codigo)}</b><span class="cod">Cód: ${r.codigo}<span class="mo"> · ${r.municipio}</span></span></td><td class="un hm">${r.municipio}</td>
+    <td class="c">${cb(r.en,b.enade)}</td><td class="c">${cb(r.id,b.idd)}</td><td class="c">${cb(r.cp,b.cpc)}</td><td class="c hm">${stat(r.fn)}</td></tr>`}).join(''):'<tr><td colspan="6" style="color:var(--mudo)">Nenhum curso encontrado.</td></tr>';
+  sortArrow(document.querySelectorAll('#p1 th[data-s]'),s1.col,-s1.dir);
+}
+document.querySelectorAll('#p1 th[data-s]').forEach(th=>th.onclick=()=>{s1=s1.col===th.dataset.s?{col:s1.col,dir:-s1.dir}:{col:th.dataset.s,dir:-1};render1()});
+FILTROS.forEach(i=>$(i).addEventListener(i==='f1q'?'input':'change',render1));
+$('l1').onclick=()=>{FILTROS.forEach(i=>$(i).value='');render1()};
+$('b1').addEventListener('click',e=>{const tr=e.target.closest('tr[data-cod]');if(tr)abrirCurso(tr.dataset.cod)});
+$('b1').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-cod]');if(tr){e.preventDefault();abrirCurso(tr.dataset.cod)}}});
+render1();
+
+/* ---------- modais (dialog nativo) ---------- */
+function abrir(d){d.showModal();document.body.classList.add('trava')}
+document.querySelectorAll('dialog').forEach(d=>{
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});          // clique no fundo escuro
+  d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.classList.remove('trava')});
+  d.addEventListener('click',e=>{if(e.target.closest('[data-fechar]'))d.close()});
+});
+/* seção ampliada: campus e comparativo estadual */
+const SECOES={
+  campus:{tag:'CAMPUS',tit:'Qualidade por Unidade Universitária',sub:'Média institucional (1 a 5)',html:campusHtml},
+  estado:{tag:'COMPARATIVO',tit:'Comparativo Estadual',sub:'IES públicas de MS',html:()=>`<div class="est">${estadoHtml()}</div>`},
+};
+document.querySelectorAll('.exp').forEach(b=>b.onclick=()=>{
+  const s=SECOES[b.dataset.sec];
+  $('ms-tag').textContent=s.tag;$('ms-tit').textContent=s.tit;$('ms-sub').textContent=s.sub;$('ms-body').innerHTML=s.html();
+  abrir($('dlg-secao'));$('ms-body').scrollTop=0;
+});
+/* modal do curso (mesmos dados da aplicação: último valor até 2025 e histórico 2021-2025) */
+let curRec=null;
+function recDe(cod){
+  const r=COURSES.find(x=>x.codigo===cod);
+  return {...r,en:latest(r,'enade',2025),cp:latest(r,'cpc',2025),id:latest(r,'idd',2025)};
+}
+function cmpCard(titulo,v,n){
+  if(v==null) return `<div class="cmp nd">${titulo} indisponível</div>`;
+  const d=n!=null?v-n:0, p=d>=0, f=rng(v);
+  const delta=n!=null?`<span class="dl ${p?'p':'n'}">${p?'↑':'↓'} ${fmt(Math.abs(d))} vs Nac.</span>`:'<span class="dl s">Sem ref.</span>';
+  return `<div class="cmp"><div class="top"><h4>${titulo}</h4>${delta}</div>
+   <div class="mid"><div><small>Contínuo</small><div class="big" title="Nota contínua">${fmt(v,3)}<span>/ 5,0</span></div></div>
+   <div><small>Conceito</small><div class="cqb" style="background:${COL[f]};color:${ink(f)}">${f}</div></div></div>
+   <div class="bar"><i style="width:${v/5*100}%;background:${COL[f]}"></i>${n!=null?`<u style="left:${n/5*100}%"></u>`:''}</div>
+   <div class="lab"><span>Seu curso</span>${n!=null?`<span>Média Nac. (${fmt(n)})</span>`:''}</div></div>`;
+}
+function histLinha(rot,r,pre){
+  const vs=[2021,2022,2023,2024,2025].map(y=>r[pre+y]);
+  const d=vs[0]!=null&&vs[4]!=null?vs[4]-vs[0]:0;
+  return `<tr><td>${rot}</td>${vs.map((v,i)=>`<td${i>=3?' class="sh"':''}>${v==null?'':`<span class="v" style="background:${COL[rng(v)]};color:${ink(rng(v))}">${fmt(v,3)}</span>`}</td>`).join('')}
+   <td class="va ${d>0?'up':d<0?'down':''}">${d?(d>0?'+':'')+fmt(d,3):''}</td></tr>`;
+}
+function abrirCurso(cod){
+  const r=curRec=recDe(cod), b=BENCH[clean(r.area)]||{}, nome=cname(r.area,r.codigo);
+  $('mc').innerHTML=`<div class="mh"><div><span class="tag">Cód: ${r.codigo}</span><h2 id="mc-tit">${nome}</h2><p>Unidade Universitária: ${r.municipio}</p></div>
+    <div class="bt"><button type="button" id="mc-pdf" title="Gerar relatório em PDF">${ICONE_PDF}<span class="tx">Relatório PDF</span></button><button type="button" class="x" data-fechar aria-label="Fechar">&times;</button></div></div>
+   <div class="mb"><p id="mc-aviso" aria-live="polite" style="margin:0 0 10px;font-size:12px;color:var(--mudo);min-height:1em"></p>
+    <h3 class="t">Comparativo institucional vs. média nacional</h3>
+    <div class="cmps">${cmpCard('ENADE',r.en,b.enade)}${cmpCard('IDD',r.id,b.idd)}${cmpCard('CPC',r.cp,b.cpc)}</div>
+    <h3 class="t cen">Histórico detalhado</h3>
+    <div class="hist"><table><thead><tr><th>Indicador</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>Var</th></tr></thead><tbody>${histLinha('ENADE',r,'enade')}${histLinha('IDD',r,'idd')}${histLinha('CPC',r,'cpc')}</tbody></table></div></div>`;
+  $('mc-pdf').onclick=pdfCurso;
+  abrir($('dlg-curso'));$('mc').querySelector('.mb').scrollTop=0;
+}
+/* relatório PDF do curso (mesmas 4 seções do relatório de impressão da aplicação) */
+const conceitoTxt=v=>v==null?'':`${rng(v)} - ${NAME[rng(v)]}`;
+const situacao=(v,n)=>v==null||n==null?'Sem referência':(v-n>=0?`Acima da média (↑ ${fmt(v-n)})`:`Abaixo da média (↓ ${fmt(Math.abs(v-n))})`);
+function relHtml(r){
+  const b=BENCH[clean(r.area)]||{}, nome=cname(r.area,r.codigo), hoje=new Date().toLocaleDateString('pt-BR');
+  const lin=(rot,v,n,z)=>`<tr${z?' style="background:#f9fafb"':''}><td><b>${rot}</b></td><td style="text-align:center">${v==null?'':fmt(v,3)}</td><td><b>${conceitoTxt(v)}</b></td><td style="text-align:center">${n==null?'':fmt(n,3)}</td><td style="text-align:right">${situacao(v,n)}</td></tr>`;
+  const hl=(rot,pre)=>{const vs=[2021,2022,2023,2024,2025].map(y=>r[pre+y]);const d=vs[0]!=null&&vs[4]!=null?vs[4]-vs[0]:null;
+    return `<tr><td style="text-align:left"><b>${rot}</b></td>${vs.map(v=>`<td style="text-align:center">${v==null?'':fmt(v,3)}</td>`).join('')}<td style="text-align:right"><b>${d==null?'':d>0?'↑ +'+fmt(d,3):d<0?'↓ '+fmt(d,3):'= 0,000'}</b></td></tr>`};
+  return `<div class="rel"><h1>Divisão de Gestão do ENADE e Indicadores da Educação Superior</h1><h2 class="s">Relatório de Monitoramento de Curso - SINAES</h2><div class="dt">Data de emissão: ${hoje}</div>
+   <h3>1. Identificação do curso</h3><table><tr><td><b>Curso:</b> ${nome}</td><td><b>Unidade Universitária:</b> ${r.municipio}</td><td><b>Código INEP:</b> ${r.codigo}</td></tr></table>
+   <h3>2. Resultados consolidados (último ciclo avaliativo)</h3><table><thead><tr><th style="text-align:left">Indicador</th><th>Nota contínua</th><th style="text-align:left">Conceito final</th><th>Média nacional</th><th style="text-align:right">Situação vs. nacional</th></tr></thead><tbody>${lin('ENADE',r.en,b.enade,1)}${lin('IDD',r.id,b.idd,0)}${lin('CPC',r.cp,b.cpc,1)}</tbody></table>
+   <h3>3. Entendendo a composição das notas</h3>
+   <p style="font-style:italic;color:#4b5563">Para fins de diagnóstico e planejamento de ações da coordenação, detalhamos abaixo o que cada indicador mede e como o CPC é composto.</p>
+   <p><b>ENADE:</b> avalia o rendimento dos concluintes em relação aos conteúdos previstos nas diretrizes curriculares.</p>
+   <p><b>IDD (Indicador de Diferença entre Desempenhos):</b> mede o "valor agregado" pelo curso ao aluno.</p>
+   <div class="ex"><b>Exemplo prático:</b> imagine que um aluno ingressou na UEMS com uma nota baixa no ENEM (indicando base escolar frágil). Se, ao se formar, este mesmo aluno obtiver uma nota alta no ENADE, o IDD será elevado. Isso prova que a <b>UEMS agregou conhecimento</b> e transformou a trajetória acadêmica do estudante.</div>
+   <p><b>Composição do CPC:</b></p><div class="pl"><span><b>35%</b> IDD</span><span><b>30%</b> Corpo docente</span><span><b>20%</b> Nota ENADE</span><span><b>15%</b> Questionário do estudante</span></div>
+   <h3>4. Histórico detalhado e parâmetros de avaliação</h3>
+   <table style="border:1px solid #e5e7eb"><thead><tr style="background:#f3f4f6"><th style="background:#f3f4f6;color:#0f172a;text-align:left">Indicador</th><th style="background:#f3f4f6;color:#0f172a">2021</th><th style="background:#f3f4f6;color:#0f172a">2022</th><th style="background:#f3f4f6;color:#0f172a">2023</th><th style="background:#f3f4f6;color:#0f172a">2024</th><th style="background:#f3f4f6;color:#0f172a">2025</th><th style="background:#f3f4f6;color:#0f172a;text-align:right">Variação</th></tr></thead><tbody>${hl('ENADE','enade')}${hl('IDD','idd')}${hl('CPC','cpc')}</tbody></table>
+   <p style="margin:16px 0 6px;font-weight:700;text-transform:uppercase;font-size:11px;color:#6b7280">Legenda oficial (INEP)</p>
+   <table style="border:1px solid #e5e7eb"><thead><tr><th style="background:#f9fafb;color:#4b5563;text-align:left">Conceito</th><th style="background:#f9fafb;color:#4b5563;text-align:right">Faixa de nota contínua</th></tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${COL[n]};margin-right:8px"></span>${n} - ${NAME[n]}</td><td style="text-align:right">${RANGE[n]}</td></tr>`).join('')}</tbody></table>
+   <div class="ft">Documento gerado automaticamente pelo Portal de Indicadores de Ensino (SINAES/UEMS) para fins estritamente institucionais.</div></div>`;
+}
+async function pdfA4(el,arquivo,msg){
+  if(!window.html2canvas||!window.jspdf){msg('Bibliotecas de PDF indisponíveis; usando impressão.');window.print();return}
+  msg('Gerando PDF…');
+  const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff'});
+  const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});
+  const W=190,pageH=277,h=cv.height*W/cv.width,img=cv.toDataURL('image/jpeg',0.92);
+  for(let y=0;y<h;y+=pageH){if(y)doc.addPage();doc.addImage(img,'JPEG',10,10-y,W,h)}
+  await salvar(arquivo,doc.output('blob'),msg);
+}
+async function pdfCurso(){
+  const msg=t=>{const a=$('mc-aviso');if(a)a.textContent=t};
+  // o relatório é montado fora da tela: o fundo escuro do modal nunca entra no PDF
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';
+  box.innerHTML=relHtml(curRec);document.body.appendChild(box);
+  try{await pdfA4(box,'relatorio-curso-'+curRec.codigo+'.pdf',msg)}finally{box.remove()}
+}
+
+/* ---------- exportar (aba) ---------- */
+const avisoTopo=t=>{$('aviso-exp').textContent=t};
+async function salvar(filename,data,msg=avisoTopo){
+  const d=window.claude&&claude.use?await claude.use('downloads'):null;
+  if(d){
+    try{await d.save({filename,data});msg('Arquivo salvo.');}
+    catch(e){msg(e&&e.code==='declined'?'Exportação cancelada.':'Não foi possível salvar o arquivo aqui.');}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('Arquivo gerado.');
+}
+function csv(){
+  const q=s=>/[;"\n]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':s;
+  const linhas=[['Curso','Código','Unidade','Grau','ENADE','IDD','CPC','Faixa','Status'],
+    ...l1.map(r=>[r.area,r.codigo,r.municipio,GRAU[r.codigo]||'',r.en==null?'':fmt(r.en,3),r.id==null?'':fmt(r.id,3),r.cp==null?'':fmt(r.cp,3),r.fn??'',r.fn?NAME[r.fn]:''])];
+  return '﻿'+linhas.map(r=>r.map(x=>q(String(x))).join(';')).join('\r\n');
+}
+document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',async()=>{
+  $('menu-exp').open=false;
+  if(b.dataset.exp==='csv') await salvar('portal-indicadores-ciclo-2021-2023.csv',csv());
+  else await pdfA4(document.getElementById('p1'),'portal-indicadores-ciclo-2021-2023.pdf',avisoTopo);
+}));
+</script>
+</body>
+</html>

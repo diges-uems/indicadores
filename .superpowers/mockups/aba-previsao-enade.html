@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsão ENADE (2026-2028)</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#2563eb;--navy:#00338c;--texto:#0f172a;--mudo:#64748b;--fundo:#f8fafc;--card:#fff;--c1:#c0392b;--c5:#1e7b34}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--texto);background:var(--fundo)}
+body.trava{overflow:hidden}
+button{font:inherit;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.05)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+/* cabeçalho */
+header.top{display:flex;gap:20px;max-width:1180px;margin:0 auto;padding:28px 16px 6px;align-items:flex-start}
+header.top .tit{flex:1 1 0;min-width:0}
+header.top h1{margin:0;font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+header.top h1 span{color:var(--navy)}
+header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;max-width:330px;justify-content:flex-end;margin-left:auto;flex:0 0 auto}
+header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
+details.menu{position:relative}
+details.menu summary{list-style:none;cursor:pointer;border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;background:var(--navy);color:#fff;border:1px solid var(--navy);user-select:none}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu summary::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;vertical-align:-1px}
+details.menu[open] summary::after{border-top-color:transparent;border-bottom-color:currentColor;vertical-align:3px}
+.menu-opcoes{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:6px;box-shadow:0 12px 30px -8px rgba(0,34,85,.18);display:flex;flex-direction:column}
+header.top .acoes .menu-opcoes button{border:0;border-radius:9px;text-align:left;background:none;padding:9px 12px;white-space:nowrap;color:var(--texto)}
+header.top .acoes .menu-opcoes button:hover{background:#f0f5ff}
+.menu-opcoes small{display:block;font-weight:500;color:var(--mudo);font-size:11px}
+header.top p#aviso-exp{flex-basis:100%;font-size:12px;color:var(--mudo);text-align:right;margin:4px 0 0;min-height:1em}
+/* abas */
+nav.abas{display:flex;overflow-x:auto;max-width:1180px;margin:22px auto 0;padding:0 16px;gap:28px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 0 0 100vmax var(--fundo);clip-path:inset(0 -100vmax);scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--texto);padding:12px 0}
+nav.abas button.ativa{color:var(--navy);font-weight:800;border-bottom-color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+/* tipografia */
+h2{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:4px 0 6px}
+.ident{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px;color:var(--mudo)}
+.ident b{color:var(--texto);font-weight:700}
+h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+h3.sec{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);margin:34px 0 16px}
+h2+.ident+h3.sec{margin-top:4px}
+.card h3,.kpi .rot{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+/* cards bento */
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid #f1f5f9;border-radius:2rem;padding:24px 26px;box-shadow:0 24px 60px -10px rgba(0,34,85,.08);position:relative}
+.kpi .val{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:10px}
+.kpi .val small{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.up{color:var(--c5)} .down{color:var(--c1)}
+.ano{display:inline-block;background:#f0f5ff;color:var(--azul);border:1px solid #e0eaff;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;padding:3px 9px;text-transform:uppercase;white-space:nowrap}
+.nota{font-size:13px;color:var(--mudo);margin-top:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mudo);margin-top:12px}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+footer.rod{font-size:11px;color:var(--mudo);text-align:center;margin-top:28px}
+/* badges */
+.bp{display:inline-flex;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;font-weight:900;font-variant-numeric:tabular-nums;vertical-align:middle;max-width:100%}
+.bp b{min-width:28px;padding:5px 7px;text-align:center;font-size:14px}
+.bp i{font-style:normal;padding:5px 8px;background:#fffcf0;color:var(--texto);font-size:14px;white-space:nowrap}
+.bp em{font-style:normal;font-size:9px;margin-left:4px}
+.bp.lg{border-radius:14px}.bp.lg b{min-width:56px;padding:10px 18px;font-size:40px}.bp.lg i{padding:10px 18px;font-size:40px}
+.st{display:inline-block;padding:4px 9px;border-radius:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:13px}
+table.tf{table-layout:fixed}
+th{color:var(--texto);text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:14px 12px;border-bottom:1px solid #e2e8f0}
+td{padding:12px;border-bottom:1px solid #f1f5f9;vertical-align:middle;overflow-wrap:anywhere}
+th.c,td.c{text-align:center}
+th[data-s]{cursor:pointer;user-select:none}
+th[data-s]:hover{color:var(--navy)}
+td .cod{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);margin-top:2px}
+td.un{font-weight:800;font-size:12px;text-transform:uppercase}
+td b.nm{color:var(--navy);font-weight:800}
+tr:last-child td{border-bottom:0}
+.mo{display:none}
+/* filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.filtros select,.filtros input{font:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:9px 12px;min-width:160px;max-width:100%}
+.filtros .lim{border:1px solid #dbe3ef;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.cont{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.cont b{color:var(--navy)}
+/* específicos */
+/* componentes copiados de evolucao-conceito.html */
+.ind .nome{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+.ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
+.ind .num small{display:inline;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.barra{position:relative;height:12px;background:#eef0f3;border-radius:999px;margin:18px 0 8px}
+.barra .fill{position:absolute;inset:0 auto 0 0;border-radius:999px}
+.ind>small{display:block;color:var(--mudo);font-variant-numeric:tabular-nums}
+.vi{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:18px}
+.vi>*{min-width:0}
+.vi .st1 .num{font-size:36px}
+.vi .st1 .barra{height:8px;margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid #f1f5f9}
+.chips span{display:inline-block;padding:2px 8px;border-radius:999px;background:#f1f5f9;font-size:10.5px;font-weight:800;color:#475569;cursor:help;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resumo{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--texto)}
+.cmpb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.cmpb .g{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 12px 14px;border-radius:18px;background:#f8fafc}
+.cmpb .plot{height:190px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:12px;border-bottom:2px solid #e2e8f0}
+.cmpb .col{width:40%;max-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.cmpb .col b{font-size:20px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cmpb .col small{font-size:10.5px;color:var(--mudo);font-weight:700;margin:3px 0 6px}
+.cmpb .col i{display:block;width:100%;border-radius:8px 8px 0 0;min-height:3px}
+.cmpb .x{display:flex;width:100%;justify-content:center;gap:12px;margin-top:-4px}
+.cmpb .x span{width:40%;max-width:64px;text-align:center;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mudo)}
+.cmpb .rot{display:flex;align-items:center;gap:8px;align-self:stretch}
+.cmpb .rot div{display:flex;flex-direction:column;font-size:11.5px;font-weight:900;text-transform:uppercase;line-height:1.25}
+.cmpb .rot div span{font-size:10.5px;color:var(--mudo);font-weight:700;text-transform:none}
+@media (max-width:700px){.cmpb{grid-template-columns:repeat(2,minmax(0,1fr))}.cmpb .plot{height:150px}}
+.enade{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:center}
+.enade p.desc{margin:0 0 16px;font-size:13px;color:var(--mudo)}
+.dist{display:flex;flex-direction:column;gap:10px}
+.dist>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #f1f5f9;border-radius:16px}
+.dist .l{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:900;text-transform:uppercase}
+.dist .l b{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.dist .l small{display:block;font-size:10px;color:var(--mudo);font-weight:700}
+.dist .r{text-align:right;font-size:20px;font-weight:900;line-height:1.1}
+.dist .r small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.hb{display:flex;align-items:center;gap:12px;margin:10px 0}
+.hb .n{width:120px;text-align:right;font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.1;flex:none}
+.hb .n small{display:block;font-size:10px;font-weight:700;color:var(--mudo)}
+.hb .t{flex:1;min-width:0;height:26px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+.hb .t div{height:100%;background:linear-gradient(90deg,#1d4ed8,#06b6d4);border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:12px;font-weight:900}
+.est td.un{font-size:20px;font-weight:900;text-transform:none}
+.exp{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:12px;background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;padding:0;display:flex;align-items:center;justify-content:center}
+.exp:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
+.exp svg{width:18px;height:18px}
+.card.com-exp>h3,.card.com-exp>.nota{padding-right:44px}
+/* ===== modais ===== */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--texto)}
+dialog::backdrop{background:rgba(0,22,60,.55)}
+dialog[open]{display:flex;width:min(1100px,96vw);height:min(94vh,900px);margin:auto}
+.mbox{display:flex;flex-direction:column;width:100%;min-width:0;background:#fff;border-radius:2rem;border:1px solid #e2e8f0;box-shadow:0 40px 100px -20px rgba(0,22,60,.5);overflow:hidden}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 26px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+.mh>div:first-child{min-width:0}
+.mh .tag{display:inline-block;padding:5px 12px;border-radius:10px;background:#e0eaff;color:#1e40af;border:1px solid #c7d7fe;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.mh h2{font-size:28px;margin:0;line-height:1.1}
+.mh p{margin:6px 0 0;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#334155}
+.mh .bt{display:flex;gap:10px;flex:none}
+.mh .bt button{height:44px;border-radius:999px;border:1px solid #dbe3ef;background:#fff;color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.mh .bt button.x{width:44px;padding:0;justify-content:center;color:#dc2626;border-color:#fecaca;font-size:22px;line-height:1}
+.mh .bt button svg{width:18px;height:18px}
+.mb{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:26px;background:#f8fafc}
+.mb h3.t{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto);margin:0 0 16px}
+.mb h3.t.cen{text-align:center;margin-top:30px}
+.cmps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cmp{background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:20px;min-width:0;box-shadow:0 12px 30px -12px rgba(0,34,85,.12)}
+.cmp.nd{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:900;text-transform:uppercase;color:var(--mudo);background:#f8fafc}
+.cmp .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:14px}
+.cmp h4{margin:0;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--mudo)}
+.dl{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.dl.p{color:#166534;background:#dcfce7}.dl.n{color:#991b1b;background:#fee2e2}.dl.s{color:var(--mudo);background:transparent;padding:0}
+.cmp .mid{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.cmp small{display:block;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--mudo)}
+.cmp .big{font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-.03em}
+.cmp .big span{font-size:13px;color:#94a3b8;margin-left:4px;letter-spacing:0}
+.cmp .cqb{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;margin-top:4px}
+.cmp .bar{position:relative;height:8px;background:#e2e8f0;border-radius:999px;margin-top:18px}
+.cmp .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.cmp .bar u{position:absolute;top:-3px;bottom:-3px;width:6px;margin-left:-3px;background:#0f172a;border:1px solid #fff;border-radius:999px}
+.cmp .lab{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:10px;font-weight:900;text-transform:uppercase;color:var(--mudo)}
+.hist{background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:6px 10px}
+.hist table{table-layout:fixed}
+.hist th{text-align:center;padding:12px 4px;font-size:12px}
+.hist th:first-child{text-align:left;width:92px;padding-left:14px}
+.hist th:last-child{width:84px}
+.hist td{text-align:center;padding:12px 4px}
+.hist td:first-child{text-align:left;font-weight:900;text-transform:uppercase;font-size:12.5px;padding-left:14px}
+.hist td.sh{background:#f1f5f9}
+.hist .v{display:inline-block;padding:4px 8px;border-radius:8px;font-weight:900;font-size:12.5px;border:1px solid #cbd5e1;font-variant-numeric:tabular-nums}
+.hist td.va{font-weight:900;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sm-body{padding:26px;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;background:#fff}
+.sm-body .est td.un{font-size:24px}
+.sm-body .hb{margin:16px 0}.sm-body .hb .t{height:34px}.sm-body .hb .t div{font-size:14px}.sm-body .hb .n{width:150px;font-size:13px}
+.rel{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#333;line-height:1.5;padding:48px;font-size:13px}
+.rel h1{color:#003366;font-size:19px;text-transform:uppercase;margin:0;text-align:center}
+.rel h2.s{font-size:17px;text-transform:uppercase;margin:8px 0;text-align:center}
+.rel .dt{text-align:center;color:#6b7280;font-size:12px;margin-bottom:26px}
+.rel h3{font-size:14px;text-transform:uppercase;border-bottom:2px solid #f3f4f6;padding-bottom:4px;margin:26px 0 10px;color:#0f172a;letter-spacing:.04em}
+.rel table{border-collapse:collapse;width:100%;font-size:12.5px}
+.rel th{background:#003366;color:#fff;padding:8px;text-transform:none;letter-spacing:0;font-size:12px;border:0}
+.rel td{padding:8px;border-bottom:1px solid #f3f4f6}
+.rel .ex{background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;font-size:12px;margin-top:6px}
+.rel .pl span{display:inline-block;border:1px solid #e5e7eb;border-radius:999px;padding:3px 12px;font-size:12px;margin:6px 8px 0 0}
+.rel .ft{margin-top:30px;padding-top:12px;border-top:1px solid #e5e7eb;text-align:center;font-size:10px;color:#9ca3af;font-style:italic}
+@media (max-width:900px){.g3,.g2,.cmps,.enade{grid-template-columns:1fr}.vi{grid-template-columns:repeat(3,1fr)}.vi .hero{grid-column:1/-1}}
+@media (max-width:700px){
+  header.top{flex-wrap:wrap;padding:20px 16px 4px}header.top .tit{flex-basis:100%}header.top h1{font-size:28px}
+  .acoes{margin-left:0;justify-content:flex-start;max-width:none}.menu-opcoes{right:auto;left:0}
+  nav.abas{gap:20px}nav.abas button{font-size:13px}
+  h2{font-size:26px}h3.sec{font-size:18px}
+  .ind .num{font-size:38px}.vi .st1 .num{font-size:28px}.card{padding:18px}.vi{grid-template-columns:1fr}
+  .hm{display:none}.mo{display:block}
+  th,td{padding:8px 3px}th{font-size:9px;letter-spacing:.02em}
+  .bp b{min-width:18px;padding:3px 3px;font-size:10px}.bp i{padding:3px 3px;font-size:10px}.bp em{margin-left:2px;font-size:8px}
+  .bp.lg b,.bp.lg i{font-size:28px;padding:8px 12px}
+  .hb .n{width:84px}
+  .est td.un{font-size:14px}
+  .filtros select,.filtros input{min-width:0;width:100%}.filtros label{width:100%}
+  dialog[open]{width:100vw;height:100dvh}
+  .mbox{border-radius:0;border:0}
+  .mh{padding:14px}.mh h2{font-size:20px}.mh p{font-size:10.5px}.mh .bt{gap:6px}
+  .mh .bt button{height:38px;padding:0 10px;font-size:10px}.mh .bt button.x{width:38px}
+  .mh .bt button .tx{display:none}
+  .mb,.sm-body{padding:14px}
+  .hist{padding:4px 2px}
+  .hist th{font-size:8px;padding:8px 1px;letter-spacing:0}.hist th:first-child,.hist th:last-child{width:auto}
+  .hist th:first-child{width:46px;padding-left:4px}.hist td:first-child{font-size:9px;padding-left:4px}
+  .hist td{padding:8px 1px}.hist .v{padding:2px 2px;font-size:9.5px;border-radius:5px}.hist td.va{font-size:9.5px}
+  .sm-body .hb .n{width:92px;font-size:11px}
+  .sm-body .est td.un{font-size:15px}
+}
+.cq{display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.nu{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
+td .cod{text-transform:none;letter-spacing:.02em}
+td.c .cod{text-transform:none;font-weight:700}
+.mini{height:6px;background:#f1f5f9;border-radius:999px;overflow:hidden;max-width:80px;margin:5px auto 0}
+.mini i{display:block;height:100%;border-radius:999px}
+@media (max-width:700px){.nu{font-size:12px}.cq{width:26px;height:26px;font-size:13px;border-radius:8px}.mini{max-width:100%}}
+/* previsão */
+.kpi3{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.kpi3 div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;font-weight:700;border-bottom:1px solid #f1f5f9;padding-bottom:4px}
+.kpi3 div:last-child{border-bottom:0}
+.kpi3 b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.ead{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);margin-top:2px}
+td.num{text-align:right}th.num{text-align:right}
+td.num{font-variant-numeric:tabular-nums;font-weight:900;font-size:14px}
+.w1{width:40%}.w2{width:22%}.w3{width:20%}.w4{width:18%}
+.v1{width:30%}.v2{width:20%}.v3{width:50%}
+.mo{display:none}
+/* sub-abas (segmented) */
+.sub{display:flex;gap:8px;margin:14px 0 18px}
+.sub button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:170px;padding:10px 18px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;color:var(--texto);text-align:left}
+.sub button b{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.sub button span{font-size:11px;font-weight:600;color:var(--mudo);line-height:1.25}
+.sub button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sub button[aria-selected=true] span{color:#dbe7ff}
+@media (max-width:700px){
+  .w1{width:70%}.w4{width:30%}
+  .v1{width:45%}.v3{width:55%}
+  .hm{display:none}.mo{display:inline}
+  .sub{gap:6px}.sub button{flex:1 1 0;min-width:0;padding:8px 10px}.sub button b{font-size:17px}.sub button span{font-size:10px}
+}
+.desc{font-size:13px;color:var(--mudo);margin:0 0 6px}
+</style></head><body>
+<header class="top">
+  <div class="tit">
+    <h1>Portal de Indicadores de Ensino <span>SINAES</span></h1>
+    <p>Monitoramento Estratégico Institucional para Gestão de Qualidade · UEMS</p>
+  </div>
+  <div class="acoes"><button type="button">Atualizar dados</button>
+    <details class="menu" id="menu-exp">
+      <summary>Exportar</summary>
+      <div class="menu-opcoes">
+        <button type="button" data-exp="pdf">PDF<small>Aba atual como está na tela</small></button>
+        <button type="button" data-exp="csv">CSV<small>Tabela de cursos, com filtros</small></button>
+      </div>
+    </details>
+    <p id="aviso-exp" aria-live="polite"></p></div>
+</header>
+<nav class="abas" aria-label="Seções do portal">
+  <button type="button">Ciclo 2021-2023</button>
+  <button type="button">ENADE 2025</button>
+  <button class="ativa" type="button" aria-current="page">Previsão ENADE (2026-2028)</button>
+  <button type="button">Evolução Conceito</button>
+</nav>
+<main>
+<section id="p3">
+  <h2>Previsão ENADE (2026-2028)</h2>
+  <div class="ident"><span><b>Fonte:</b> INEP / planejamento institucional</span><span><b>Conceitos:</b> padronizados (notas inteiras)</span></div>
+  <div class="sub" role="tablist" aria-label="Ano do ENADE">
+    <button type="button" role="tab" id="tab2026" aria-selected="true" aria-controls="p2026"><b>2026</b><span>Realizado · aguardando resultado</span></button>
+    <button type="button" role="tab" id="tab2027" aria-selected="false" aria-controls="p2027" tabindex="-1"><b>2027</b><span>Agrárias, Saúde e Serviços</span></button>
+    <button type="button" role="tab" id="tab2028" aria-selected="false" aria-controls="p2028" tabindex="-1"><b>2028</b><span>Sociais Aplicadas e Humanas</span></button>
+  </div>
+  <div role="tabpanel" id="p2026" aria-labelledby="tab2026">
+    <div class="grid g3" id="t3-kpi"></div>
+    <div class="card" style="margin-top:18px">
+      <div class="filtros">
+        <label>Buscar curso<input id="f3q" type="search" placeholder="Digite o nome do curso" autocomplete="off"></label>
+        <label>Unidade Universitária<select id="f3u"></select></label>
+        <label>Grau<select id="f3g"></select></label>
+        <button type="button" class="lim" id="l3">Limpar filtros</button>
+      </div>
+      <div class="cont" id="c3"></div>
+      <table class="tf" style="margin-top:6px"><thead><tr>
+        <th data-s="curso" class="w1">Curso <span></span></th>
+        <th class="hm w2" data-s="unidade">Unidade <span></span></th>
+        <th class="hm w3" data-s="grau">Grau <span></span></th>
+        <th class="num w4" data-s="inscritos">Inscritos <span></span></th>
+      </tr></thead><tbody id="b3"></tbody></table>
+    </div>
+  </div>
+  <div role="tabpanel" id="p2027" aria-labelledby="tab2027" hidden></div>
+  <div role="tabpanel" id="p2028" aria-labelledby="tab2028" hidden></div>
+</section>
+<footer class="rod">Portal de Indicadores de Ensino — SINAES / UEMS · Dados oficiais INEP/MEC · Mockup da aba Previsão ENADE (2026-2028)</footer>
+</main>
+
+<script>
+const E26=[{"codigo":"68321","curso":"Ciência da Computação","unidade":"Dourados","grau":"Bacharelado","inscritos":29,"ead":false},{"codigo":"1613948","curso":"Ciências Biológicas","unidade":"Campo Grande","grau":"Bacharelado","inscritos":22,"ead":false},{"codigo":"50933","curso":"Ciências Biológicas","unidade":"Dourados","grau":"Licenciatura","inscritos":34,"ead":false},{"codigo":"1190631","curso":"Ciências Biológicas","unidade":"Dourados","grau":"Bacharelado","inscritos":18,"ead":false},{"codigo":"45713","curso":"Ciências Biológicas","unidade":"Ivinhema","grau":"Licenciatura","inscritos":6,"ead":false},{"codigo":"45715","curso":"Ciências Biológicas","unidade":"Mundo Novo","grau":"Licenciatura","inscritos":14,"ead":false},{"codigo":"113050","curso":"Ciências Sociais","unidade":"Amambaí","grau":"Licenciatura","inscritos":18,"ead":false},{"codigo":"123588","curso":"Ciências Sociais","unidade":"Paranaíba","grau":"Licenciatura","inscritos":11,"ead":false},{"codigo":"1514400","curso":"Dança","unidade":"Campo Grande","grau":"Licenciatura","inscritos":29,"ead":false},{"codigo":"1117933","curso":"Engenharia Ambiental e Sanitária","unidade":"Dourados","grau":"Bacharelado","inscritos":24,"ead":false},{"codigo":"1314210","curso":"Engenharia de Alimentos","unidade":"Naviraí","grau":"Bacharelado","inscritos":12,"ead":false},{"codigo":"105928","curso":"Física","unidade":"Dourados","grau":"Licenciatura","inscritos":10,"ead":false},{"codigo":"150104","curso":"Geografia","unidade":"Campo Grande","grau":"Licenciatura","inscritos":44,"ead":false},{"codigo":"105780","curso":"Geografia","unidade":"Jardim","grau":"Licenciatura","inscritos":37,"ead":false},{"codigo":"5000475","curso":"Gestão Ambiental","unidade":"Mundo Novo","grau":"Tecnológico","inscritos":19,"ead":false},{"codigo":"68265","curso":"História","unidade":"Amambaí","grau":"Licenciatura","inscritos":10,"ead":false},{"codigo":"1613947","curso":"História","unidade":"Campo Grande","grau":"Licenciatura","inscritos":13,"ead":false},{"codigo":"150105","curso":"Letras - Português e Espanhol","unidade":"Campo Grande","grau":"Licenciatura","inscritos":26,"ead":false},{"codigo":"89022","curso":"Letras - Português e Espanhol","unidade":"Dourados","grau":"Licenciatura","inscritos":17,"ead":false},{"codigo":"150106","curso":"Letras - Português e Inglês","unidade":"Campo Grande","grau":"Licenciatura","inscritos":14,"ead":false},{"codigo":"89024","curso":"Letras - Português e Inglês","unidade":"Cassilândia","grau":"Licenciatura","inscritos":14,"ead":false},{"codigo":"89018","curso":"Letras - Português e Inglês","unidade":"Dourados","grau":"Licenciatura","inscritos":15,"ead":false},{"codigo":"89029","curso":"Letras - Português e Inglês","unidade":"Jardim","grau":"Licenciatura","inscritos":24,"ead":false},{"codigo":"45701","curso":"Matemática","unidade":"Cassilândia","grau":"Licenciatura","inscritos":9,"ead":false},{"codigo":"68313","curso":"Matemática","unidade":"Dourados","grau":"Licenciatura","inscritos":9,"ead":false},{"codigo":"45703","curso":"Matemática","unidade":"Nova Andradina","grau":"Licenciatura","inscritos":10,"ead":false},{"codigo":"1313341","curso":"Medicina (4º Ano)","unidade":"Campo Grande","grau":"Bacharelado","inscritos":56,"ead":false},{"codigo":"1313341","curso":"Medicina (6º Ano)","unidade":"Campo Grande","grau":"Bacharelado","inscritos":44,"ead":false},{"codigo":"113052","curso":"Pedagogia","unidade":"Campo Grande","grau":"Licenciatura","inscritos":39,"ead":false},{"codigo":"113058","curso":"Pedagogia","unidade":"Dourados","grau":"Licenciatura","inscritos":25,"ead":false},{"codigo":"113054","curso":"Pedagogia","unidade":"Maracaju","grau":"Licenciatura","inscritos":19,"ead":false},{"codigo":"113056","curso":"Pedagogia","unidade":"Paranaíba","grau":"Licenciatura","inscritos":5,"ead":false},{"codigo":"50935","curso":"Química","unidade":"Dourados","grau":"Licenciatura","inscritos":4,"ead":false},{"codigo":"51044","curso":"Química","unidade":"Naviraí","grau":"Licenciatura","inscritos":9,"ead":false},{"codigo":"95706","curso":"Sistemas de Informação","unidade":"Dourados","grau":"Bacharelado","inscritos":15,"ead":false},{"codigo":"1585975","curso":"Sistemas de Informação","unidade":"Nova Andradina","grau":"Bacharelado","inscritos":4,"ead":false},{"codigo":"1514401","curso":"Teatro","unidade":"Campo Grande","grau":"Licenciatura","inscritos":17,"ead":false},{"codigo":"1642682","curso":"Ciências Sociais","unidade":"Vários municípios","grau":"Licenciatura","inscritos":71,"ead":true},{"codigo":"1104085","curso":"Pedagogia","unidade":"Vários municípios","grau":"Licenciatura","inscritos":71,"ead":true}];
+const FC=[{"curso":"Agronomia","unidade":"Aquidauana","area":"Agricultura, silvicultura, pesca e veterinária","ano":2027},{"curso":"Agronomia","unidade":"Cassilândia","area":"Agricultura, silvicultura, pesca e veterinária","ano":2027},{"curso":"Agronomia","unidade":"Maracaju","area":"Agricultura, silvicultura, pesca e veterinária","ano":2027},{"curso":"Agronomia","unidade":"Mundo Novo","area":"Agricultura, silvicultura, pesca e veterinária","ano":2027},{"curso":"Zootecnia","unidade":"Aquidauana","area":"Agricultura, silvicultura, pesca e veterinária","ano":2027},{"curso":"Enfermagem","unidade":"Dourados","area":"Saúde e bem-estar","ano":2027},{"curso":"Fonoaudiologia","unidade":"Campo Grande","area":"Saúde e bem-estar","ano":2027},{"curso":"Psicologia","unidade":"Campo Grande","area":"Ciências sociais, comunicação e informação","ano":2027},{"curso":"Psicologia","unidade":"Coxim","area":"Ciências sociais, comunicação e informação","ano":2027},{"curso":"Turismo","unidade":"Campo Grande","area":"Serviços","ano":2027},{"curso":"Turismo","unidade":"Dourados","area":"Serviços","ano":2027},{"curso":"Administração","unidade":"Maracaju","area":"Negócios, administração e direito","ano":2028},{"curso":"Administração","unidade":"Ponta Porã","area":"Negócios, administração e direito","ano":2028},{"curso":"Administração Pública","unidade":"Campo Grande","area":"Negócios, administração e direito","ano":2028},{"curso":"Ciências Contábeis","unidade":"Ponta Porã","area":"Negócios, administração e direito","ano":2028},{"curso":"Ciências Econômicas","unidade":"Ponta Porã","area":"Ciências sociais, comunicação e informação","ano":2028},{"curso":"Direito","unidade":"Aquidauana","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito","unidade":"Bataguassu","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito","unidade":"Campo Grande","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito (Caso especial - 2 turmas)","unidade":"Cassilândia","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito","unidade":"Dourados","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito","unidade":"Jardim","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito","unidade":"Naviraí","area":"Negócios, administração e direito","ano":2028},{"curso":"Direito","unidade":"Paranaíba","area":"Negócios, administração e direito","ano":2028}];
+const $=id=>document.getElementById(id);
+const opts=(arr,first)=>`<option value="">${first}</option>`+arr.map(x=>`<option>${x}</option>`).join('');
+const ord=(a,b)=>a.localeCompare(b,'pt-BR');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const arrows=(tbody,s)=>tbody.closest('table').querySelectorAll('th[data-s]').forEach(th=>th.querySelector('span').textContent=th.dataset.s===s.col?(s.dir>0?'↑':'↓'):'↕');
+const toggleSort=(tbody,get,set,fn)=>tbody.closest('table').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{const s=get();set(s.col===th.dataset.s?{col:s.col,dir:-s.dir}:{col:th.dataset.s,dir:1});fn()});
+
+/* ===== 2026 ===== */
+const total=E26.length, insc=E26.reduce((s,e)=>s+(e.inscritos||0),0);
+const grau=g=>E26.filter(e=>e.grau===g).length;
+$('t3-kpi').innerHTML=
+  `<div class="card ind"><span class="nome">Cursos participantes</span><div class="num">${total} <small>cursos</small></div><span class="ano" style="margin-top:12px">ENADE 2026</span><small>Aguardando resultado INEP</small></div>`
+ +`<div class="card ind"><span class="nome">Estudantes inscritos</span><div class="num">${insc.toLocaleString('pt-BR')} <small>estudantes</small></div><span class="ano" style="margin-top:12px">ENADE 2026</span><small>Soma dos inscritos informados</small></div>`
+ +`<div class="card ind"><span class="nome">Por grau</span><div class="kpi3"><div>Licenciatura<b>${grau('Licenciatura')}</b></div><div>Bacharelado<b>${grau('Bacharelado')}</b></div><div>Tecnológico<b>${grau('Tecnológico')}</b></div></div></div>`;
+let s3={col:'curso',dir:1};
+$('f3u').innerHTML=opts([...new Set(E26.map(e=>e.unidade))].sort(ord),'Todas');
+$('f3g').innerHTML=opts([...new Set(E26.map(e=>e.grau))].sort(ord),'Todos');
+const F3=['f3q','f3u','f3g'];
+function render3(){
+  const q=norm($('f3q').value),u=$('f3u').value,g=$('f3g').value,k=s3.col;
+  const l=E26.filter(e=>(!q||norm(e.curso).includes(q))&&(!u||e.unidade===u)&&(!g||e.grau===g));
+  l.sort((a,b)=>{const r=k==='inscritos'?(a.inscritos||0)-(b.inscritos||0):a[k].localeCompare(b[k],'pt-BR');return s3.dir*(r||a.curso.localeCompare(b.curso,'pt-BR')||a.unidade.localeCompare(b.unidade,'pt-BR'))});
+  $('c3').innerHTML=`Exibindo <b>${l.length}</b> de ${total}`;
+  $('b3').innerHTML=l.length?l.map(e=>`<tr><td><b class="nm">${e.curso}</b>${e.ead?'<span class="ead">EaD · em extinção</span>':''}<span class="cod mo">${e.unidade} · ${e.grau}</span></td><td class="un hm">${e.unidade}</td><td class="hm">${e.grau}</td><td class="num">${e.inscritos??''}</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--mudo)">Nenhum curso encontrado.</td></tr>';
+  arrows($('b3'),s3);
+}
+toggleSort($('b3'),()=>s3,v=>s3=v,render3);
+F3.forEach(i=>$(i).addEventListener(i==='f3q'?'input':'change',render3));
+$('l3').onclick=()=>{F3.forEach(i=>$(i).value='');render3()};
+render3();
+
+/* ===== 2027 e 2028 (mesmo painel, estado próprio) ===== */
+const cnt=(arr,k)=>arr.reduce((m,x)=>(m[x[k]]=(m[x[k]]||0)+1,m),{});
+function painel(ano){
+  const D=FC.filter(f=>f.ano===ano), n=D.length;
+  const un=[...new Set(D.map(f=>f.unidade))].sort(ord), ar=Object.entries(cnt(D,'area')).sort((a,b)=>b[1]-a[1]||ord(a[0],b[0]));
+  const p=`${ano}`;
+  $('p'+p).innerHTML=
+   `<div class="grid g3">`
+   +`<div class="card ind"><span class="nome">Cursos previstos</span><div class="num">${n} <small>cursos</small></div><span class="ano" style="margin-top:12px">ENADE ${ano}</span><small>Planejamento institucional</small></div>`
+   +`<div class="card ind"><span class="nome">Unidades universitárias envolvidas</span><div class="num">${un.length} <small>unidades</small></div><span class="ano" style="margin-top:12px">ENADE ${ano}</span><small>Unidades distintas</small></div>`
+   +`<div class="card ind"><span class="nome">Por área (CineBrasil)</span><div class="kpi3">${ar.map(([a,c])=>`<div>${a}<b>${c}</b></div>`).join('')}</div></div>`
+   +`</div>`
+   +`<div class="card" style="margin-top:18px"><div class="filtros">`
+   +`<label>Buscar curso<input id="f${p}q" type="search" placeholder="Digite o nome do curso" autocomplete="off"></label>`
+   +`<label>Unidade Universitária<select id="f${p}u">${opts(un,'Todas')}</select></label>`
+   +`<button type="button" class="lim" id="l${p}">Limpar filtros</button></div>`
+   +`<div class="cont" id="c${p}"></div>`
+   +`<table class="tf" style="margin-top:6px"><thead><tr><th data-s="curso" class="v1">Curso <span></span></th><th class="hm v2" data-s="unidade">Unidade <span></span></th><th data-s="area" class="v3">Área (CineBrasil) <span></span></th></tr></thead><tbody id="b${p}"></tbody></table>`
+   +`<div class="nota">Licenciaturas e Medicina são avaliadas anualmente.</div></div>`;
+  let s={col:'curso',dir:1};
+  const fq=$('f'+p+'q'),fu=$('f'+p+'u'),tb=$('b'+p);
+  function render(){
+    const q=norm(fq.value),u=fu.value,k=s.col;
+    const l=D.filter(f=>(!q||norm(f.curso).includes(q))&&(!u||f.unidade===u));
+    l.sort((x,y)=>s.dir*(x[k].localeCompare(y[k],'pt-BR')||x.curso.localeCompare(y.curso,'pt-BR')||x.unidade.localeCompare(y.unidade,'pt-BR')));
+    $('c'+p).innerHTML=`Exibindo <b>${l.length}</b> de ${n}`;
+    tb.innerHTML=l.length?l.map(f=>`<tr><td><b class="nm">${f.curso}</b><span class="cod mo">${f.unidade}</span></td><td class="un hm">${f.unidade}</td><td>${f.area}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--mudo)">Nenhum curso encontrado.</td></tr>';
+    arrows(tb,s);
+  }
+  toggleSort(tb,()=>s,v=>s=v,render);
+  fq.addEventListener('input',render);fu.addEventListener('change',render);
+  $('l'+p).onclick=()=>{fq.value='';fu.value='';render()};
+  render();
+}
+[2027,2028].forEach(painel);
+
+/* ===== sub-abas ===== */
+const tabs=[...document.querySelectorAll('.sub [role=tab]')];
+function sel(t,foco){
+  tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on});
+  if(foco)t.focus();
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>sel(t);
+  t.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();sel(tabs[(k+tabs.length)%tabs.length],true)};
+});
+</script>
+</body>
+</html>
