@@ -106,6 +106,23 @@ tr.cc td.ind-l{color:var(--navy);font-weight:900}
   .l{padding:1px 3px;font-size:8px}.l .full{display:none}.l .abr{display:inline}
 }
 @media print{.acoes,nav.abas{display:none}}
+
+/* animações suaves */
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes cresceX{from{transform:scaleX(0)}}
+@keyframes cresceY{from{transform:scaleY(0)}}
+@keyframes surge{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes fundo{from{opacity:0}}
+main h2,main .ident,main h3.sec,main .card{animation:entra .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.barra .fill,.tr i{transform-origin:left;animation:cresceX .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0ms) + 200ms)}
+.cmpb .col i{transform-origin:bottom;animation:cresceY .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0ms) + 250ms)}
+.card{transition:box-shadow .25s ease,transform .25s ease}
+button,select,input,a{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+tbody tr{transition:background-color .15s ease}
+[role=tabpanel]:not([hidden]){animation:entra .35s cubic-bezier(.2,.7,.2,1) both}
+dialog[open]{animation:surge .28s cubic-bezier(.2,.7,.2,1) both}
+dialog[open]::backdrop{animation:fundo .28s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -286,6 +303,10 @@ $('lim').onclick=()=>{
   render();
 };
 render();
+</script>
+<script>
+/* atraso escalonado da entrada (máx. 8 passos) */
+document.querySelectorAll('main h2,main .ident,main h3.sec,main .card').forEach((el,i)=>{el.style.setProperty('--d',Math.min(i,8)*60+'ms')});
 </script>
 </body>
 </html>
