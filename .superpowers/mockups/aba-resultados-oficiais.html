@@ -96,7 +96,7 @@ tbody#b1 tr:hover td{background:#f0f5ff}
 .ind .nome{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
 .ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
 .ind .num small{display:inline;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
-.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:700;color:var(--texto)}.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}
 .barra{position:relative;height:12px;background:#eef0f3;border-radius:999px;margin:18px 0 8px}
 .barra .fill{position:absolute;inset:0 auto 0 0;border-radius:999px}
 .ind>small{display:block;color:var(--mudo);font-variant-numeric:tabular-nums}
@@ -477,9 +477,9 @@ function estadoHtml(){
 function tagsChips(list){const m={};list.forEach(r=>{(m[cname(r.area,r.codigo)]??=new Set()).add(r.municipio)});
   return Object.keys(m).sort(ord).map(k=>`<span title="Unidade Universitária: ${[...m[k]].join(', ')}">${k}</span>`).join('')}
 function indCard(cls,nome,v,sub){const r=rng(v);
-  return `<div class="card ind ${cls}"><span class="nome">${nome}</span><div class="num">${fmt(v)}</div><span class="badge" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span><div class="barra"><div class="fill" style="width:${v/5*100}%;background:${COL[r]}"></div></div><small>${sub}</small></div>`}
+  return `<div class="card ind ${cls}"><span class="nome">${nome}</span><div class="num">${fmt(v)}</div><span class="badge" style="--dot:${COL[r]}">${NAME[r]}</span><div class="barra"><div class="fill" style="width:${v/5*100}%;background:${COL[r]}"></div></div><small>${sub}</small></div>`}
 function faixaCard(nome,lista,cor,rot){const p=Math.round(lista.length/R1.length*100);
-  return `<div class="card ind"><span class="nome">${nome}</span><div class="num">${lista.length} <small>cursos</small></div><span class="badge" style="background:${COL[cor]};color:${ink(cor)}">${p}% dos cursos</span><div class="barra"><div class="fill" style="width:${p}%;background:${COL[cor]}"></div></div><small>${lista.length} de ${R1.length} cursos com CPC${rot}</small><div class="chips">${tagsChips(lista)}</div></div>`}
+  return `<div class="card ind"><span class="nome">${nome}</span><div class="num">${lista.length} <small>cursos</small></div><span class="badge" style="--dot:${COL[cor]}">${p}% dos cursos</span><div class="barra"><div class="fill" style="width:${p}%;background:${COL[cor]}"></div></div><small>${lista.length} de ${R1.length} cursos com CPC${rot}</small><div class="chips">${tagsChips(lista)}</div></div>`}
 (function(){
   const hi=R1.filter(r=>r.fn===4), cr=R1.filter(r=>r.fn!=null&&r.fn<=2), I=INST;
   $('t1-ig').innerHTML=indCard('hero','Índice Geral de Cursos (IGC)',I.ig,'Média oficial UEMS · faixa '+RANGE[rng(I.ig)])

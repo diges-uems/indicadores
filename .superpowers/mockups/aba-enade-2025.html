@@ -95,7 +95,7 @@ tbody#b1 tr:hover td{background:#f0f5ff}
 .ind .nome{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
 .ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
 .ind .num small{display:inline;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
-.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:700;color:var(--texto)}.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}
 .barra{position:relative;height:12px;background:#eef0f3;border-radius:999px;margin:18px 0 8px}
 .barra .fill{position:absolute;inset:0 auto 0 0;border-radius:999px}
 .ind>small{display:block;color:var(--mudo);font-variant-numeric:tabular-nums}
@@ -354,10 +354,10 @@ const p=n=>total?Math.round(n/total*100):0;
 
 /* resumo */
 function kpi(nome,n,pp,cor,sub){
-  return `<div class="card ind"><span class="nome">${nome}</span><div class="num">${n} <small>cursos</small></div><span class="badge" style="background:${COL[cor]};color:${ink(cor)}">${pp}% dos cursos</span><div class="barra"><div class="fill" style="width:${pp}%;background:${COL[cor]}"></div></div><small>${sub}</small></div>`;
+  return `<div class="card ind"><span class="nome">${nome}</span><div class="num">${n} <small>cursos</small></div><span class="badge" style="--dot:${COL[cor]}">${pp}% dos cursos</span><div class="barra"><div class="fill" style="width:${pp}%;background:${COL[cor]}"></div></div><small>${sub}</small></div>`;
 }
 $('t2-kpi').innerHTML=
-  `<div class="card ind"><span class="nome">Cursos avaliados</span><div class="num">${total} <small>cursos</small></div><span class="ano" style="margin-top:12px">ENADE 2025</span><div class="barra"><div class="fill" style="width:100%;background:#00338c"></div></div><small>Todos os cursos com resultado em 2025</small></div>`
+  `<div class="card ind"><span class="nome">Cursos avaliados</span><div class="num">${total} <small>cursos</small></div><small>Todos os cursos com resultado em 2025</small></div>`
   +kpi('Conceito 4',cnt[4],p(cnt[4]),4,`${cnt[4]} de ${total} cursos (Bom)`)
   +kpi('Conceitos 1 e 2',cnt[1]+cnt[2],p(cnt[1]+cnt[2]),1,`${cnt[1]+cnt[2]} de ${total} cursos (Não atende / Insuficiente)`);
 

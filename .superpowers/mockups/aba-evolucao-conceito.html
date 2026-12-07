@@ -77,7 +77,7 @@ footer.rod{font-size:11px;color:var(--mudo);text-align:center;margin-top:28px}
 .curso .grid{grid-template-columns:260px 1fr}
 .ind .nome{display:block}
 .ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
-.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:700;color:var(--texto)}.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}
 .ind>small{display:block;margin-top:12px;color:var(--mudo);font-size:13px;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
 th{color:var(--texto);text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:14px 12px;border-bottom:1px solid #e2e8f0}
@@ -204,7 +204,7 @@ function final(d){
     :`Avaliação de ${cc.y}. A composição (60% CAIL + 40% ENADE) aparece quando o CAIL for informado.`;
   return `<div class="card ind"><span class="nome">Conceito do Curso</span>
     <div class="num">${String(cc.v).replace('.',',')}</div>
-    <span class="badge" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span>
+    <span class="badge" style="--dot:${COL[r]}">${NAME[r]}</span>
     <small>${det}</small></div>`;
 }
 function curso(d){
