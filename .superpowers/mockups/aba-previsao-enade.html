@@ -241,6 +241,9 @@ td.num{font-variant-numeric:tabular-nums;font-weight:900;font-size:14px}
 .sub{display:flex;gap:8px;margin:14px 0 18px}
 .sub button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:170px;padding:10px 18px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;color:var(--texto);text-align:left}
 .sub button b{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.sub button b{display:flex;align-items:center;gap:8px}
+.cic{font-style:normal;font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;line-height:1.2}
+.cic.c1{background:#fef3c7;color:#451a03}.cic.c2{background:#dbeafe;color:#172554}.cic.c3{background:#d1fae5;color:#022c22}
 .sub button span{font-size:11px;font-weight:600;color:var(--mudo);line-height:1.25}
 .sub button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .sub button[aria-selected=true] span{color:#dbe7ff}
@@ -306,9 +309,9 @@ dialog[open]::backdrop{animation:fundo .28s ease both}
   <h2>Previsão ENADE (2026-2028)</h2>
   <div class="ident"><span><b>Fonte:</b> INEP / planejamento institucional</span><span><b>Conceitos:</b> padronizados (notas inteiras)</span></div>
   <div class="sub" role="tablist" aria-label="Ano do ENADE">
-    <button type="button" role="tab" id="tab2026" aria-selected="true" aria-controls="p2026"><b>2026</b><span>Realizado · aguardando resultado</span></button>
-    <button type="button" role="tab" id="tab2027" aria-selected="false" aria-controls="p2027" tabindex="-1"><b>2027</b><span>Agrárias, Saúde e Serviços</span></button>
-    <button type="button" role="tab" id="tab2028" aria-selected="false" aria-controls="p2028" tabindex="-1"><b>2028</b><span>Sociais Aplicadas e Humanas</span></button>
+    <button type="button" role="tab" id="tab2026" aria-selected="true" aria-controls="p2026"><b>2026 <i class="cic c2">Ano II</i></b><span>Realizado · aguardando resultado</span></button>
+    <button type="button" role="tab" id="tab2027" aria-selected="false" aria-controls="p2027" tabindex="-1"><b>2027 <i class="cic c3">Ano III</i></b><span>Agrárias, Saúde e Serviços</span></button>
+    <button type="button" role="tab" id="tab2028" aria-selected="false" aria-controls="p2028" tabindex="-1"><b>2028 <i class="cic c1">Ano I</i></b><span>Sociais Aplicadas e Humanas</span></button>
   </div>
   <div role="tabpanel" id="p2026" aria-labelledby="tab2026">
     <div class="grid g3" id="t3-kpi"></div>
