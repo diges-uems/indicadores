@@ -1,110 +1,52 @@
 'use client';
 
 import { convertToRange } from '@/lib/sinaes/converters';
-import { statusConfig } from '@/lib/sinaes/status-config';
-import { ArrowUp, ArrowDown, Minus } from 'lucide-react';
+import { statusColors, statusLabels } from '@/lib/sinaes/status-config';
+import { fmt, ink } from '@/lib/sinaes/format';
+import s from './ciclo-tab.module.css';
 
-interface BadgeHtmlProps {
-  faixa: number | null;
-  valor: number | null;
-  size?: 'sm' | 'lg';
-}
-
-export function BadgeHtml({ faixa, valor, size = 'sm' }: BadgeHtmlProps) {
-  if (valor == null) {
-    return (
-      <div className="px-3 py-1 bg-slate-100 rounded-md border text-slate-950 text-base font-black">
-        -
-      </div>
-    );
-  }
-
-  const st = statusConfig[faixa ?? 0] || { label: 'S/D', cl: 'bg-slate-400' };
-  const txtColor =
-    faixa === 3 || faixa === 4 ? 'text-slate-950' : 'text-white';
-  const v = Number(valor);
-
-  if (size === 'lg') {
-    return (
-      <div className="inline-flex rounded-xl overflow-hidden border border-slate-300 shadow-md">
-        <div
-          className={`flex items-center justify-center min-w-[60px] px-6 py-4 font-black text-5xl ${txtColor} ${st.cl}`}
-        >
-          {faixa}
-        </div>
-        <div className="flex items-center justify-center min-w-[90px] px-6 py-4 font-black text-5xl bg-[#fffcf0] text-slate-900">
-          {v.toFixed(2)}
-        </div>
-      </div>
-    );
-  }
-
+/** Par "conceito + valor" (caixa colorida com o número e o valor contínuo). */
+export function ConceptPair({ faixa, valor, digits = 2 }: { faixa: number | null; valor: number | null; digits?: number }) {
+  if (valor == null || faixa == null) return <span className={s.bpNone}>–</span>;
   return (
-    <div className="inline-flex rounded-lg overflow-hidden border border-slate-300 shadow-sm">
-      <div
-        className={`flex items-center justify-center min-w-[40px] px-3 py-2 font-black text-lg ${txtColor} ${st.cl}`}
-      >
-        {faixa}
-      </div>
-      <div className="flex items-center justify-center min-w-[64px] px-3 py-2 font-black text-lg bg-[#fffcf0] text-slate-900">
-        {v.toFixed(2)}
-      </div>
-    </div>
+    <span className={s.bp}>
+      <b style={{ background: statusColors[faixa], color: ink(faixa) }}>{faixa}</b>
+      <i>{fmt(valor, digits)}</i>
+    </span>
   );
 }
 
-interface CreateBadgeProps {
-  v: number | null;
-  nV?: number | null;
+/** Par com seta ▲ ▼ = em relação à média nacional (valor contínuo, 3 casas). */
+export function CreateBadge({ v, nV }: { v: number | null; nV?: number | null }) {
+  if (v == null) return <span className={s.bpNone}>–</span>;
+  const r = convertToRange(v) ?? 1;
+  const d = nV == null ? null : v - nV;
+  const arrow =
+    d == null ? null : d > 0 ? (
+      <em className={s.up} aria-label="acima da média nacional">▲</em>
+    ) : d < 0 ? (
+      <em className={s.down} aria-label="abaixo da média nacional">▼</em>
+    ) : (
+      <em aria-label="igual à média nacional">=</em>
+    );
+  return (
+    <span className={s.bp} title={`Média nacional: ${nV == null ? 'sem referência' : fmt(nV)}`}>
+      <b style={{ background: statusColors[r], color: ink(r) }}>{r}</b>
+      <i>
+        {fmt(v, 3)}
+        {arrow}
+      </i>
+    </span>
+  );
 }
 
-export function CreateBadge({ v, nV }: CreateBadgeProps) {
-  if (v == null) {
-    return (
-      <div className="inline-flex rounded-md border border-slate-400 bg-slate-50">
-        <div className="px-3 py-1 font-black text-sm">-</div>
-      </div>
-    );
-  }
-
-  const r = convertToRange(v);
-  const st = statusConfig[r ?? 0] || { label: 'S/D', cl: 'bg-slate-400' };
-  const txtColor =
-    r === 3 || r === 4 ? 'text-slate-900' : 'text-white';
-
-  let iconEl: React.ReactNode = null;
-  if (nV != null) {
-    const diff = v - nV;
-    if (diff > 0) {
-      iconEl = (
-        <ArrowUp className="w-2.5 h-2.5 ml-1 inline text-green-700" />
-      );
-    } else if (diff < 0) {
-      iconEl = (
-        <ArrowDown className="w-2.5 h-2.5 ml-1 inline text-red-700" />
-      );
-    } else {
-      iconEl = <span className="ml-1 text-xs font-black">=</span>;
-    }
-  }
-
-  const tooltip =
-    nV != null ? `Média Nacional: ${nV.toFixed(2)}` : 'Sem Referência';
-
+/** Marcador de bolinha colorida + nome do status (sem selo). */
+export function StatusDot({ faixa }: { faixa: number | null }) {
+  if (faixa == null) return null;
   return (
-    <div
-      title={tooltip}
-      className="inline-flex rounded-lg overflow-hidden border border-slate-400 cursor-help"
-    >
-      <div
-        className={`flex items-center justify-center min-w-[32px] px-2 py-1.5 font-black text-base ${txtColor} ${st.cl}`}
-      >
-        {r}
-      </div>
-      <div className="flex items-center justify-center min-w-[50px] px-2 py-1.5 font-black text-base bg-[#fffcf0] text-slate-900">
-        {v.toFixed(3)}
-        {iconEl}
-      </div>
-    </div>
+    <span className={s.status}>
+      <span className={s.dot} style={{ background: statusColors[faixa] }} aria-hidden />
+      {statusLabels[faixa]}
+    </span>
   );
 }
