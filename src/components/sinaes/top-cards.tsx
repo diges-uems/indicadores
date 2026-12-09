@@ -1,177 +1,110 @@
 'use client';
 
 import { useMemo } from 'react';
-import { processCourseData, getCourseName, type ProcessedCourseData } from '@/lib/sinaes/use-course-data';
+import { processCourseData, getCourseName } from '@/lib/sinaes/use-course-data';
 import { convertToRange } from '@/lib/sinaes/converters';
+import { statusColors, statusLabels, statusRanges } from '@/lib/sinaes/status-config';
+import { fmt } from '@/lib/sinaes/format';
 import { institutionalData } from '@/data/institutional-data';
-import { BadgeHtml } from './badge-components';
-import { TrendingUp, CheckCircle, AlertTriangle } from 'lucide-react';
+import s from './ciclo-tab.module.css';
 
 interface TopCardsProps {
   maxYear?: number;
 }
 
+function Indicador({ hero, nome, valor, sub }: { hero?: boolean; nome: string; valor: number; sub: string }) {
+  const r = convertToRange(valor) ?? 1;
+  return (
+    <div className={`${s.card} ${s.ind} ${hero ? s.hero : s.st1}`}>
+      <span className={s.nome}>{nome}</span>
+      <div className={s.num}>{fmt(valor)}</div>
+      <span className={s.badge}>
+        <span className={s.dot} style={{ background: statusColors[r] }} aria-hidden />
+        {statusLabels[r]}
+      </span>
+      <div className={s.barra} aria-hidden>
+        <div className={s.fill} style={{ width: `${(valor / 5) * 100}%`, background: statusColors[r] }} />
+      </div>
+      <small>{sub}</small>
+    </div>
+  );
+}
+
+function FaixaCard({
+  nome,
+  lista,
+  total,
+  cor,
+  rotulo,
+}: {
+  nome: string;
+  lista: { curso: string; unidade: string }[];
+  total: number;
+  cor: number;
+  rotulo: string;
+}) {
+  const pct = total > 0 ? Math.round((lista.length / total) * 100) : 0;
+  const porCurso = new Map<string, Set<string>>();
+  lista.forEach(({ curso, unidade }) => {
+    if (!porCurso.has(curso)) porCurso.set(curso, new Set());
+    porCurso.get(curso)!.add(unidade);
+  });
+  return (
+    <div className={`${s.card} ${s.ind}`}>
+      <span className={s.nome}>{nome}</span>
+      <div className={s.num}>
+        {lista.length} <small>cursos</small>
+      </div>
+      <span className={s.badge}>
+        <span className={s.dot} style={{ background: statusColors[cor] }} aria-hidden />
+        {pct}% dos cursos
+      </span>
+      <div className={s.barra} aria-hidden>
+        <div className={s.fill} style={{ width: `${pct}%`, background: statusColors[cor] }} />
+      </div>
+      <small>
+        {lista.length} de {total} cursos com CPC{rotulo}
+      </small>
+      <div className={s.chips}>
+        {[...porCurso.keys()]
+          .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+          .map((c) => (
+            <span key={c} title={`Unidade Universitária: ${[...porCurso.get(c)!].join(', ')}`}>
+              {c}
+            </span>
+          ))}
+      </div>
+    </div>
+  );
+}
+
 export function TopCards({ maxYear = 2025 }: TopCardsProps) {
-  const allData = useMemo(() => processCourseData(maxYear, true), [maxYear]);
-
-  const { highlightCount, criticalCount, highlightPercentage, criticalPercentage, highlightMap, criticalMap } = useMemo(() => {
-    let hl = 0;
-    let cr = 0;
-    const hlMap: Record<string, string[]> = {};
-    const crMap: Record<string, string[]> = {};
-
-    allData.forEach(r => {
-      const cn = getCourseName(r.area, r.codigo);
-
-      if (r.fn != null && r.fn >= 4) {
-        hl++;
-        if (!hlMap[cn]) hlMap[cn] = [];
-        hlMap[cn].push(r.municipio);
-      }
-      if (r.fn != null && r.fn <= 2) {
-        cr++;
-        if (!crMap[cn]) crMap[cn] = [];
-        crMap[cn].push(r.municipio);
-      }
-    });
-
+  const { destaque, criticos, total } = useMemo(() => {
+    const all = processCourseData(maxYear, true);
+    const mk = (r: (typeof all)[number]) => ({ curso: getCourseName(r.area, r.codigo), unidade: r.municipio });
     return {
-      highlightCount: hl,
-      criticalCount: cr,
-      highlightPercentage: allData.length > 0 ? Math.round((hl / allData.length) * 100) : 0,
-      criticalPercentage: allData.length > 0 ? Math.round((cr / allData.length) * 100) : 0,
-      highlightMap: hlMap,
-      criticalMap: crMap,
+      // UEMS não tem conceito 5: a faixa alta é apenas o conceito 4
+      destaque: all.filter((r) => r.fn === 4).map(mk),
+      criticos: all.filter((r) => r.fn != null && r.fn <= 2).map(mk),
+      total: all.length,
     };
-  }, [allData]);
+  }, [maxYear]);
 
-  const igRange = convertToRange(institutionalData.ig);
-  const enadeRange = convertToRange(institutionalData.enade);
-  const iddRange = convertToRange(institutionalData.idd);
-  const cpcRange = convertToRange(institutionalData.cpc);
-
-  const renderTags = (mapObj: Record<string, string[]>, colorClass: string) => {
-    return Object.keys(mapObj)
-      .sort()
-      .map((course) => {
-        const campuses = [...new Set(mapObj[course])].join(', ');
-        return (
-          <span
-            key={course}
-            title={`Unidade Universitária: ${campuses}`}
-            className={`inline-block px-2.5 py-1 bg-white ${colorClass} text-[10px] font-black rounded-lg border border-slate-200 shadow-sm uppercase truncate max-w-[180px] cursor-help hover:bg-slate-50 transition-colors`}
-          >
-            {course}
-          </span>
-        );
-      });
-  };
+  const I = institutionalData;
+  const faixa = (v: number) => `Faixa ${statusRanges[convertToRange(v) ?? 1]}`;
 
   return (
-    <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {/* Média Institucional */}
-      <div className="bg-white rounded-[2rem] p-6 bento-shadow border border-gray-100 flex flex-col justify-between overflow-hidden">
-        <div>
-          <div className="flex justify-between items-start mb-4">
-            <div className="w-10 h-10 rounded-[0.8rem] bg-[#F0F5FF] text-[#2563EB] flex items-center justify-center shadow-sm">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <span className="bg-[#F0F5FF] text-[#2563EB] text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest border border-blue-50">
-              Média Oficial UEMS
-            </span>
-          </div>
-          <p className="text-xs font-black text-slate-950 uppercase tracking-widest mb-3">
-            Índice Geral de Cursos (IGC)
-          </p>
-          <BadgeHtml faixa={igRange} valor={institutionalData.ig} size="lg" />
-        </div>
-        <div className="mt-5 grid grid-cols-3 gap-2">
-          <div className="bg-slate-50 rounded-xl py-2.5 px-1 text-center border border-gray-100 shadow-sm flex flex-col items-center justify-center gap-1">
-            <p className="text-[10px] text-slate-950 font-black uppercase tracking-widest">ENADE</p>
-            <div className="w-full flex justify-center">
-              <BadgeHtml faixa={enadeRange} valor={institutionalData.enade} />
-            </div>
-          </div>
-          <div className="bg-slate-50 rounded-xl py-2.5 px-1 text-center border border-gray-100 shadow-sm flex flex-col items-center justify-center gap-1">
-            <p className="text-[10px] text-slate-950 font-black uppercase tracking-widest">IDD</p>
-            <div className="w-full flex justify-center">
-              <BadgeHtml faixa={iddRange} valor={institutionalData.idd} />
-            </div>
-          </div>
-          <div className="bg-slate-50 rounded-xl py-2.5 px-1 text-center border border-gray-100 shadow-sm flex flex-col items-center justify-center gap-1">
-            <p className="text-[10px] text-slate-950 font-black uppercase tracking-widest">CPC</p>
-            <div className="w-full flex justify-center">
-              <BadgeHtml faixa={cpcRange} valor={institutionalData.cpc} />
-            </div>
-          </div>
-        </div>
+    <>
+      <div className={s.vi}>
+        <Indicador hero nome="Índice Geral de Cursos (IGC)" valor={I.ig} sub={`Média oficial UEMS · ${faixa(I.ig).toLowerCase()}`} />
+        <Indicador nome="ENADE" valor={I.enade} sub={faixa(I.enade)} />
+        <Indicador nome="IDD" valor={I.idd} sub={faixa(I.idd)} />
+        <Indicador nome="CPC" valor={I.cpc} sub={faixa(I.cpc)} />
       </div>
-
-      {/* CONCEITOS 4 E 5 */}
-      <div className="bg-white rounded-[2rem] p-6 bento-shadow border border-gray-100 flex flex-col justify-between overflow-hidden">
-        <div>
-          <div className="flex justify-between items-start mb-3">
-            <div className="w-10 h-10 rounded-[0.8rem] bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-inner">
-              <CheckCircle className="w-5 h-5" />
-            </div>
-            <span className="bg-[#16A34A] text-white text-base font-black px-3 py-1 rounded-full shadow-lg shadow-green-100">
-              {highlightPercentage}%
-            </span>
-          </div>
-          <p className="text-xs font-black text-slate-950 uppercase tracking-widest mb-1 leading-tight">
-            CONCEITOS 4 E 5 CPC
-          </p>
-          <div className="flex items-baseline gap-2">
-            <p className="text-6xl font-black text-slate-950 tracking-tighter leading-none">
-              {highlightCount}
-            </p>
-            <p className="text-sm font-semibold text-slate-950 uppercase">cursos</p>
-          </div>
-        </div>
-        <div className="mt-5 pt-4 border-t border-gray-100">
-          <p className="text-[10px] text-slate-950 font-black uppercase mb-2 tracking-widest">
-            Cursos na faixa
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {renderTags(highlightMap, 'text-emerald-700')}
-          </div>
-        </div>
+      <div className={`${s.grid} ${s.g2}`} style={{ marginTop: 18 }}>
+        <FaixaCard nome="Conceito 4 CPC" lista={destaque} total={total} cor={4} rotulo=" (Bom)" />
+        <FaixaCard nome="Conceitos 1 e 2 CPC" lista={criticos} total={total} cor={1} rotulo=" (Não atende / Insuficiente)" />
       </div>
-
-      {/* CONCEITOS 1 E 2 */}
-      <div className="bg-white rounded-[2rem] p-6 bento-shadow border border-gray-100 flex flex-col justify-between overflow-hidden">
-        <div>
-          <div className="flex justify-between items-start mb-3">
-            <div className="w-10 h-10 rounded-[0.8rem] bg-red-50 text-red-600 flex items-center justify-center shadow-inner relative">
-              <span className="absolute top-0 right-0 flex h-2.5 w-2.5 -mt-1 -mr-1">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600" />
-              </span>
-              <AlertTriangle className="w-5 h-5" />
-            </div>
-            <span className="bg-[#DC2626] text-white text-base font-black px-3 py-1 rounded-full shadow-lg shadow-red-100">
-              {criticalPercentage}%
-            </span>
-          </div>
-          <p className="text-xs font-black text-slate-950 uppercase tracking-widest mb-1 leading-tight">
-            CONCEITOS 1 E 2 CPC
-          </p>
-          <div className="flex items-baseline gap-2">
-            <p className="text-6xl font-black text-slate-950 tracking-tighter leading-none">
-              {criticalCount}
-            </p>
-            <p className="text-sm font-semibold text-slate-950 uppercase">cursos</p>
-          </div>
-        </div>
-        <div className="mt-5 pt-4 border-t border-gray-100">
-          <p className="text-[10px] text-red-700 font-black uppercase mb-2 tracking-widest">
-            Cursos na faixa
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {renderTags(criticalMap, 'text-red-700')}
-          </div>
-        </div>
-      </div>
-    </section>
+    </>
   );
 }
