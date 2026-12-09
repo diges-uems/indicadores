@@ -20,7 +20,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 header.top{display:flex;gap:20px;max-width:1180px;margin:0 auto;padding:28px 16px 6px;align-items:flex-start}
 header.top .tit{flex:1 1 0;min-width:0}
 header.top h1{margin:0;font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
-header.top h1 span{color:var(--navy)}
 header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;max-width:330px;justify-content:flex-end;margin-left:auto;flex:0 0 auto}
 header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
@@ -216,7 +215,6 @@ header.top{position:relative;width:100%;max-width:none;min-height:340px;margin:0
 header.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,34,85,.95) 0%,rgba(0,51,140,.6) 55%,rgba(0,51,140,0) 100%)}
 header.top>*{position:relative;z-index:1}
 header.top h1{color:#fff;font-size:48px;line-height:1.08;max-width:680px}
-header.top h1 span{background:linear-gradient(90deg,#93c5fd,#dbeafe,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 header.top .tit p{color:#dbeafe;font-size:18px;font-weight:500;margin-top:14px;max-width:560px}
 header.top .acoes{align-self:flex-start}
 header.top p#aviso-exp{color:#dbeafe}
@@ -246,7 +244,7 @@ dialog[open]::backdrop{animation:fundo .28s ease both}
 <body>
 <header class="top">
   <div class="tit">
-    <h1>Portal de Indicadores de Ensino <span>SINAES</span></h1>
+    <h1>Portal de Indicadores de Ensino</h1>
     <p>Monitoramento Estratégico Institucional para Gestão de Qualidade · UEMS</p>
   </div>
   <div class="acoes"><button type="button">Atualizar dados</button>
@@ -303,7 +301,7 @@ dialog[open]::backdrop{animation:fundo .28s ease both}
     <div class="nota">Setas: ▲ acima · ▼ abaixo · = igual à média nacional da área (passe o cursor sobre o valor). Clique em um curso para ver o detalhe.</div>
   </div>
 </section>
-<footer class="rod">Portal de Indicadores de Ensino — SINAES / UEMS · Dados oficiais INEP/MEC · Última atualização: 2025 · Mockup da aba Ciclo 2021-2023</footer>
+<footer class="rod">Portal de Indicadores de Ensino — UEMS · Dados oficiais INEP/MEC · Última atualização: 2025 · Mockup da aba Ciclo 2021-2023</footer>
 </main>
 
 <dialog id="dlg-curso" aria-labelledby="mc-tit"><div class="mbox" id="mc"></div></dialog>
@@ -619,7 +617,7 @@ function relHtml(r){
    <table style="border:1px solid #e5e7eb"><thead><tr style="background:#f3f4f6"><th style="background:#f3f4f6;color:#0f172a;text-align:left">Indicador</th><th style="background:#f3f4f6;color:#0f172a">2021</th><th style="background:#f3f4f6;color:#0f172a">2022</th><th style="background:#f3f4f6;color:#0f172a">2023</th><th style="background:#f3f4f6;color:#0f172a">2024</th><th style="background:#f3f4f6;color:#0f172a">2025</th><th style="background:#f3f4f6;color:#0f172a;text-align:right">Variação</th></tr></thead><tbody>${hl('ENADE','enade')}${hl('IDD','idd')}${hl('CPC','cpc')}</tbody></table>
    <p style="margin:16px 0 6px;font-weight:700;text-transform:uppercase;font-size:11px;color:#6b7280">Legenda oficial (INEP)</p>
    <table style="border:1px solid #e5e7eb"><thead><tr><th style="background:#f9fafb;color:#4b5563;text-align:left">Conceito</th><th style="background:#f9fafb;color:#4b5563;text-align:right">Faixa de nota contínua</th></tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${COL[n]};margin-right:8px"></span>${n} - ${NAME[n]}</td><td style="text-align:right">${RANGE[n]}</td></tr>`).join('')}</tbody></table>
-   <div class="ft">Documento gerado automaticamente pelo Portal de Indicadores de Ensino (SINAES/UEMS) para fins estritamente institucionais.</div></div>`;
+   <div class="ft">Documento gerado automaticamente pelo Portal de Indicadores de Ensino (UEMS) para fins estritamente institucionais.</div></div>`;
 }
 async function pdfA4(el,arquivo,msg){
   if(!window.html2canvas||!window.jspdf){msg('Bibliotecas de PDF indisponíveis; usando impressão.');window.print();return}

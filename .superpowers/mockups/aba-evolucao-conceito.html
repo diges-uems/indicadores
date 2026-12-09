@@ -19,7 +19,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 header.top{display:flex;gap:20px;max-width:1180px;margin:0 auto;padding:28px 16px 6px;align-items:flex-start}
 header.top .tit{flex:1 1 0;min-width:0}
 header.top h1{margin:0;font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
-header.top h1 span{color:var(--navy)}
 header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;max-width:330px;justify-content:flex-end;margin-left:auto;flex:0 0 auto}
 header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
@@ -113,7 +112,6 @@ header.top{position:relative;width:100%;max-width:none;min-height:340px;margin:0
 header.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,34,85,.95) 0%,rgba(0,51,140,.6) 55%,rgba(0,51,140,0) 100%)}
 header.top>*{position:relative;z-index:1}
 header.top h1{color:#fff;font-size:48px;line-height:1.08;max-width:680px}
-header.top h1 span{background:linear-gradient(90deg,#93c5fd,#dbeafe,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 header.top .tit p{color:#dbeafe;font-size:18px;font-weight:500;margin-top:14px;max-width:560px}
 header.top .acoes{align-self:flex-start}
 header.top p#aviso-exp{color:#dbeafe}
@@ -140,7 +138,7 @@ dialog[open]::backdrop{animation:fundo .28s ease both}
 <body>
 <header class="top">
   <div class="tit">
-    <h1>Portal de Indicadores de Ensino <span>SINAES</span></h1>
+    <h1>Portal de Indicadores de Ensino</h1>
     <p>Monitoramento Estratégico Institucional para Gestão de Qualidade · UEMS</p>
   </div>
   <div class="acoes"><button type="button">Atualizar dados</button>
@@ -191,7 +189,7 @@ dialog[open]::backdrop{animation:fundo .28s ease both}
 
   <div id="courses"></div>
 </main>
-<footer class="rod">Portal de Indicadores de Ensino — SINAES / UEMS · Dados oficiais INEP/MEC · Mockup da aba Evolução dos Conceitos</footer>
+<footer class="rod">Portal de Indicadores de Ensino — UEMS · Dados oficiais INEP/MEC · Mockup da aba Evolução dos Conceitos</footer>
 
 <script>
 const Y=[1999, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025, 2026];
