@@ -15,7 +15,7 @@ import { CourseModal } from '@/components/sinaes/course-modal';
 import { SectionModal } from '@/components/sinaes/section-modal';
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<TabType>('results');
+  const [activeTab, setActiveTab] = useState<TabType>('enade2025');
   const [courseModalCodigo, setCourseModalCodigo] = useState<string | null>(null);
   const [courseModalOpen, setCourseModalOpen] = useState(false);
   const [sectionModalOpen, setSectionModalOpen] = useState(false);
@@ -49,7 +49,7 @@ export default function Home() {
         <Header />
         <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
 
-        <main className="px-4 sm:px-8 py-2">
+        <main className="max-w-[1180px] mx-auto px-4 pt-5 pb-10" role="tabpanel" key={activeTab}>
           {/* Results Tab (up to 2023) */}
           {activeTab === 'results' && (
             <div className="animate-fade-in space-y-5">
@@ -97,14 +97,14 @@ export default function Home() {
         </main>
 
         {/* Footer */}
-        <footer className="px-4 sm:px-8 py-8 mt-10 border-t border-gray-200">
+        <footer className="max-w-[1180px] mx-auto px-4 py-8 mt-10 border-t border-gray-200">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-[#00338C] flex items-center justify-center text-white font-black text-sm">
                 U
               </div>
               <p className="text-sm text-slate-500 font-medium">
-                Portal de Indicadores de Ensino — SINAES / UEMS
+                Portal de Indicadores de Ensino — UEMS
               </p>
             </div>
             <p className="text-xs text-slate-400">
