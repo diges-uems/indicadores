@@ -230,6 +230,18 @@ td.c .cod{text-transform:none;font-weight:700}
 .mini i{display:block;height:100%;border-radius:999px}
 @media (max-width:700px){.nu{font-size:12px}.cq{width:26px;height:26px;font-size:13px;border-radius:8px}.mini{max-width:100%}}
 
+
+/* capa (mesma do portal: src/components/sinaes/header.tsx) */
+header.top{position:relative;width:calc(100% - 32px);max-width:1180px;min-height:320px;margin:24px auto 0;padding:40px 48px;border-radius:2rem;overflow:hidden;align-items:flex-end;flex-wrap:wrap;background:#00338c url("capa.jpg") center/cover no-repeat;box-shadow:0 24px 60px -10px rgba(0,34,85,.08)}
+header.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,34,85,.95) 0%,rgba(0,51,140,.6) 55%,rgba(0,51,140,0) 100%)}
+header.top>*{position:relative;z-index:1}
+header.top h1{color:#fff;font-size:48px;line-height:1.08;max-width:680px}
+header.top h1 span{background:linear-gradient(90deg,#93c5fd,#dbeafe,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top .tit p{color:#dbeafe;font-size:18px;font-weight:500;margin-top:14px;max-width:560px}
+header.top .acoes{align-self:flex-start}
+header.top p#aviso-exp{color:#dbeafe}
+@media (max-width:700px){header.top{min-height:240px;padding:26px 22px;width:calc(100% - 20px)}header.top h1{font-size:30px}header.top .tit p{font-size:14.5px}header.top .acoes{order:-1;align-self:flex-end;margin-left:auto}}
+
 /* animações suaves */
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}
 @keyframes cresceX{from{transform:scaleX(0)}}
