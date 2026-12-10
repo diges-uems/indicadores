@@ -111,6 +111,13 @@ function ComparisonCard({
   );
 }
 
+// Variation between the first and the last year with data (e.g. 2022 → 2025 for bacharelados)
+function computeVariation(values: (number | undefined)[]): { d: number; hasVar: boolean } {
+  const idx = values.map((v, i) => (v != null ? i : -1)).filter(i => i >= 0);
+  if (idx.length < 2) return { d: 0, hasVar: false };
+  return { d: values[idx[idx.length - 1]]! - values[idx[0]]!, hasVar: true };
+}
+
 function HistoricalRow({
   label,
   record,
@@ -122,7 +129,7 @@ function HistoricalRow({
 }) {
   const years = [2021, 2022, 2023, 2024, 2025];
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
-  const d = values[0] != null && values[4] != null ? values[4]! - values[0]! : 0;
+  const { d } = computeVariation(values);
 
   return (
     <tr>
@@ -200,10 +207,10 @@ function PrintHistoricalRow({
 }) {
   const years = [2021, 2022, 2023, 2024, 2025];
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
-  const d = values[0] != null && values[4] != null ? values[4]! - values[0]! : 0;
+  const { d, hasVar } = computeVariation(values);
 
   let varHtml = '-';
-  if (values[0] != null && values[4] != null) {
+  if (hasVar) {
     if (d > 0) varHtml = `↑ +${d.toFixed(3).replace('.', ',')}`;
     else if (d < 0) varHtml = `↓ ${d.toFixed(3).replace('.', ',')}`;
     else varHtml = '= 0,000';

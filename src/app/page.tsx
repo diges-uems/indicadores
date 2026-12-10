@@ -87,7 +87,7 @@ export default function Home() {
           )}
 
           {/* ENADE 2025 Tab */}
-          {activeTab === 'enade2025' && <Enade2025Tab />}
+          {activeTab === 'enade2025' && <Enade2025Tab onCourseClick={handleCourseClick} />}
 
           {/* ENADE Evolution Tab */}
           {activeTab === 'evolution' && <EnadeEvolutionTab />}

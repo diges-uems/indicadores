@@ -17,7 +17,11 @@ interface ChartDataItem {
   concept: number;
 }
 
-export function Enade2025Tab() {
+interface Enade2025TabProps {
+  onCourseClick?: (codigo: string) => void;
+}
+
+export function Enade2025Tab({ onCourseClick }: Enade2025TabProps = {}) {
   const [filterArea, setFilterArea] = useState('');
   const [filterCampus, setFilterCampus] = useState('');
   const [filterConceito, setFilterConceito] = useState('');
@@ -386,7 +390,9 @@ export function Enade2025Tab() {
                 return (
                   <tr
                     key={d.codigo}
-                    className="hover:bg-blue-50 transition-colors border-b border-slate-100"
+                    className={`hover:bg-blue-50 transition-colors border-b border-slate-100 ${onCourseClick ? 'cursor-pointer' : ''}`}
+                    onClick={() => onCourseClick?.(d.codigo)}
+                    title={onCourseClick ? 'Ver histórico de conceitos do curso' : undefined}
                   >
                     <td className="py-3 px-3">
                       <div className="flex flex-col">
