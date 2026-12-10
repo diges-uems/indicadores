@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolução dos Conceitos</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#2563eb;--navy:#00338c;--texto:#0f172a;--mudo:#64748b;--fundo:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--texto);background:var(--fundo)}
+button{font:inherit;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.05)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+/* cabeçalho */
+header.top{display:flex;gap:20px;max-width:1180px;margin:0 auto;padding:28px 16px 6px;align-items:flex-start}
+header.top .tit{flex:1 1 0;min-width:0}
+header.top h1{margin:0;font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;max-width:330px;justify-content:flex-end;margin-left:auto;flex:0 0 auto}
+header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
+details.menu{position:relative}
+details.menu summary{list-style:none;cursor:pointer;border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;background:var(--navy);color:#fff;border:1px solid var(--navy);user-select:none}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu summary::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;vertical-align:-1px}
+details.menu[open] summary::after{border-top-color:transparent;border-bottom-color:currentColor;vertical-align:3px}
+.menu-opcoes{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:6px;box-shadow:0 12px 30px -8px rgba(15,23,42,.16);display:flex;flex-direction:column}
+header.top .acoes .menu-opcoes button{border:0;border-radius:9px;text-align:left;background:none;padding:9px 12px;white-space:nowrap;color:var(--texto)}
+header.top .acoes .menu-opcoes button:hover{background:#f0f5ff}
+.menu-opcoes small{display:block;font-weight:500;color:var(--mudo);font-size:11px}
+header.top p#aviso-exp{flex-basis:100%;font-size:12px;color:var(--mudo);text-align:right;margin:4px 0 0;min-height:1em}
+/* abas */
+nav.abas{display:flex;overflow-x:auto;max-width:1180px;margin:22px auto 0;padding:0 16px;gap:28px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 0 0 100vmax var(--fundo);clip-path:inset(0 -100vmax);scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--texto);padding:12px 0}
+nav.abas button.ativa{color:var(--navy);font-weight:800;border-bottom-color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+/* tipografia */
+h2{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:4px 0 6px}
+.ident{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px;color:var(--mudo)}
+.ident b{color:var(--texto);font-weight:700}
+h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+h3.sec{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);margin:34px 0 16px}
+h2+.ident+h3.sec{margin-top:4px}
+.card h3,.ind .nome{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+/* cards */
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid #f1f5f9;border-radius:2rem;padding:24px 26px;box-shadow:0 24px 60px -10px rgba(0,34,85,.08);position:relative}
+.nota{font-size:13px;color:var(--mudo);margin-top:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mudo);margin-top:12px}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+footer.rod{font-size:11px;color:var(--mudo);text-align:center;margin-top:28px}
+.vazio{color:var(--mudo);font-size:13px;margin:0}
+/* filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.filtros label,.filtros .lbl{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.filtros select,.filtros input{font:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:9px 12px;min-width:160px;max-width:100%}
+.filtros .lim{border:1px solid #dbe3ef;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.fl{display:flex;flex-direction:column;gap:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #dbe3ef;border-radius:999px;background:#fff;color:var(--mudo);padding:9px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cont{margin:16px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.cont b{color:var(--navy)}
+/* como ler */
+.explica p{margin:6px 0}
+.formula{font-size:32px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+/* curso */
+.curso{margin-top:34px}
+.curso h3.cn{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--texto);margin:0 0 6px}
+.curso .grid{grid-template-columns:260px 1fr}
+.ind .nome{display:block}
+.ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:700;color:var(--texto)}.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}
+.ind>small{display:block;margin-top:12px;color:var(--mudo);font-size:13px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{color:var(--texto);text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:14px 12px;border-bottom:1px solid #e2e8f0}
+td{padding:12px;border-bottom:1px solid #f1f5f9;vertical-align:middle;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+th.a,td.a{text-align:center;font-variant-numeric:tabular-nums;padding-left:1px;padding-right:1px}
+th.a{font-size:10px;letter-spacing:0}
+td.ind-l{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--mudo)}
+tr.cc td{background:#f0f5ff}
+tr.cc td.ind-l{color:var(--navy);font-weight:900}
+.c{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;color:#fff}
+.c.sc{background:#e2e8f0;color:#64748b;font-size:10px}
+.l{display:inline-block;max-width:100%;padding:2px 8px;border-radius:999px;background:#f1f5f9;font-size:10.5px;font-weight:800;color:#475569;line-height:1.15;text-align:center}
+.l .abr{display:none}
+@media (max-width:900px){.g2{grid-template-columns:1fr}.curso .grid{grid-template-columns:1fr}}
+@media (max-width:700px){
+  header.top{flex-wrap:wrap;padding:20px 16px 4px}header.top .tit{flex-basis:100%}header.top h1{font-size:28px}
+  .acoes{margin-left:0;justify-content:flex-start;max-width:none}.menu-opcoes{right:auto;left:0}
+  nav.abas{gap:20px}nav.abas button{font-size:13px}
+  h2{font-size:26px}h3.sec{font-size:18px}.curso h3.cn{font-size:21px}
+  .ind .num{font-size:38px}.card{padding:18px}.formula{font-size:24px}
+  .filtros select,.filtros input{min-width:0;width:100%}.filtros label,.filtros .fl{width:100%}
+  th{font-size:8px;letter-spacing:0;padding:8px 0}th.a{font-size:8px}
+  td{padding:6px 0}td.ind-l{font-size:9px;letter-spacing:0}
+  .c{width:18px;height:18px;font-size:9px}.c.sc{font-size:7px}
+  .l{padding:1px 3px;font-size:8px}.l .full{display:none}.l .abr{display:inline}
+}
+@media print{.acoes,nav.abas{display:none}}
+
+
+/* capa (mesma do portal: src/components/sinaes/header.tsx) */
+header.top{position:relative;width:100%;max-width:none;min-height:340px;margin:0;padding:40px max(16px,calc((100% - 1180px)/2 + 16px));border-radius:0;overflow:hidden;align-items:flex-end;flex-wrap:wrap;background:#00338c url("capa.jpg") center/cover no-repeat;box-shadow:0 24px 60px -10px rgba(0,34,85,.08)}
+header.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,34,85,.95) 0%,rgba(0,51,140,.6) 55%,rgba(0,51,140,0) 100%)}
+header.top>*{position:relative;z-index:1}
+header.top h1{color:#fff;font-size:48px;line-height:1.08;max-width:680px}
+header.top .tit p{color:#dbeafe;font-size:18px;font-weight:500;margin-top:14px;max-width:560px}
+header.top .acoes{align-self:flex-start}
+header.top p#aviso-exp{color:#dbeafe}
+@media (max-width:700px){header.top{min-height:240px;padding:26px 16px}header.top h1{font-size:30px}header.top .tit p{font-size:14.5px}header.top .acoes{order:-1;align-self:flex-end;margin-left:auto}}
+
+/* animações suaves */
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes cresceX{from{transform:scaleX(0)}}
+@keyframes cresceY{from{transform:scaleY(0)}}
+@keyframes surge{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes fundo{from{opacity:0}}
+main h2,main .ident,main h3.sec,main .card{animation:entra .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.barra .fill,.tr i{transform-origin:left;animation:cresceX .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0ms) + 200ms)}
+.cmpb .col i{transform-origin:bottom;animation:cresceY .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0ms) + 250ms)}
+.card{transition:box-shadow .25s ease,transform .25s ease}
+button,select,input,a{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+tbody tr{transition:background-color .15s ease}
+[role=tabpanel]:not([hidden]){animation:entra .35s cubic-bezier(.2,.7,.2,1) both}
+dialog[open]{animation:surge .28s cubic-bezier(.2,.7,.2,1) both}
+dialog[open]::backdrop{animation:fundo .28s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="tit">
+    <h1>Portal de Indicadores de Ensino</h1>
+    <p>Monitoramento Estratégico Institucional para Gestão de Qualidade · UEMS</p>
+  </div>
+  <div class="acoes"><button type="button">Atualizar dados</button>
+    <details class="menu" id="menu-exp">
+      <summary>Exportar</summary>
+      <div class="menu-opcoes">
+        <button type="button" data-exp="pdf">PDF<small>Aba atual como está na tela</small></button>
+        <button type="button" data-exp="csv">CSV<small>Conceitos por ano, cursos filtrados</small></button>
+      </div>
+    </details>
+    <p id="aviso-exp" aria-live="polite"></p></div>
+</header>
+<nav class="abas" aria-label="Seções do portal">
+  <button type="button" onclick="location.href='aba-enade-2025.html'">ENADE 2025</button>
+  <button type="button" onclick="location.href='aba-resultados-oficiais.html'">Ciclo 2021-2023</button>
+  <button type="button" onclick="location.href='aba-previsao-enade.html'">Previsão ENADE (2026-2028)</button>
+  <button class="ativa" type="button" aria-current="page">Evolução dos Conceitos</button>
+</nav>
+<main>
+  <h2>Evolução dos Conceitos</h2>
+  <div class="ident"><span><b>Fonte:</b> Setor de Avaliação de Cursos de Graduação / INEP</span><span><b>Conceitos:</b> escala de 1 a 5</span></div>
+
+  <h3 class="sec">Como ler</h3>
+  <div class="grid g2">
+    <div class="card explica"><h3>Entendendo os indicadores</h3>
+      <p><b>CC:</b> Conceito do Curso.</p>
+      <p><b>CAIL:</b> Conceito Final da Avaliação in loco.</p>
+      <p><b>ENADE:</b> Exame Nacional de Desempenho dos Estudantes; avalia o desempenho dos concluintes em relação às Diretrizes Curriculares Nacionais, habilidades e competências.</p>
+      <p><b>CPC:</b> Conceito Preliminar de Curso; combina ENADE, IDD, corpo docente (titulação e regime de trabalho) e percepção dos estudantes sobre o processo formativo.</p>
+      <p><b>IDD:</b> Indicador de Diferença entre os Desempenhos Observado e Esperado; mede o valor agregado pelo curso, comparando o ENADE e o ENEM do mesmo estudante.</p></div>
+    <div class="card"><h3>Conceito do Curso (CC)</h3>
+      <div class="formula">60% CAIL + 40% ENADE</div>
+      <div class="nota">O resultado é enquadrado em faixas: 1 (abaixo de 1,945) · 2 (1,945 a 2,944) · 3 (2,945 a 3,944) · 4 (3,945 a 4,944) · 5 (a partir de 4,945).</div>
+      <div class="nota">Conforme o Instrumento de Avaliação: CAIL da avaliação mais recente e o último ENADE até o ano dessa avaliação. Um ENADE posterior só entra na próxima avaliação. Em avaliações anteriores ao Instrumento atual, o CC vem só da avaliação in loco.</div>
+      <div class="legenda" id="leg"></div></div>
+  </div>
+
+  <h3 class="sec">Histórico por curso</h3>
+  <div class="card"><div class="filtros">
+    <label>Buscar curso<input id="fc" type="search" placeholder="Digite o nome do curso" autocomplete="off"></label>
+    <label>Unidade Universitária<select id="fu"></select></label>
+    <label>Grau<select id="fg"></select></label>
+    <div class="fl"><span class="lbl">Indicador</span>
+      <div class="seg" id="seg"><button type="button" class="on" data-f="all">Todos</button><button type="button" data-f="CC">CC</button><button type="button" data-f="CAIL">CAIL</button><button type="button" data-f="ENADE">ENADE</button><button type="button" data-f="CPC">CPC</button><button type="button" data-f="IDD">IDD</button></div></div>
+    <button type="button" class="lim" id="lim">Limpar filtros</button>
+  </div>
+  <div class="cont" id="cont"></div></div>
+
+  <div id="courses"></div>
+</main>
+<footer class="rod">Portal de Indicadores de Ensino — UEMS · Dados oficiais INEP/MEC · Mockup da aba Evolução dos Conceitos</footer>
+
+<script>
+const Y=[1999, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025, 2026];
+const COL={1:'#DC2626',2:'#F87171',3:'#EAB308',4:'#4ADE80',5:'#16A34A'};
+const NAME={1:'Não atende',2:'Insuficiente',3:'Suficiente',4:'Bom',5:'Muito bom'};
+const ink=n=>n==3||n==4?'#0f172a':'#fff';
+const D=[{"u": "Amambai", "c": "Ciências Sociais", "CC": {"2010": 3, "2014": 3}, "CAIL": {"2010": 3, "2014": 3}, "ENADE": {"2007": "Em extinção", "2011": 4, "2014": 2, "2017": 2, "2021": 1, "2025": 1}, "CPC": {"2011": 3, "2014": 2, "2017": 3, "2021": 2}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 1, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Amambai", "c": "História", "CC": {"2005": "CB", "2010": 3}, "CAIL": {"2005": "CB", "2010": 3}, "ENADE": {"2007": "Em extinção", "2011": 3, "2014": 2, "2017": 2, "2021": 1, "2025": 2}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Aquidauana", "c": "Agronomia", "CC": {"2008": "CB", "2013": 4, "2023": 4}, "CAIL": {"2008": "CB", "2013": 4, "2023": 4}, "ENADE": {"2010": 3, "2013": 3, "2016": 3, "2019": 3, "2023": 3}, "CPC": {"2010": 3, "2013": 4, "2016": 3, "2019": 3, "2023": 3}, "IDD": {"2010": "SC", "2013": "SC", "2016": 3, "2019": 3, "2023": 2}, "g": "Bacharelado"}, {"u": "Aquidauana", "c": "Engenharia Florestal", "CC": {"2012": 3, "2019": 3}, "CAIL": {"2012": 3, "2019": 3}, "ENADE": {"2014": 2, "2017": 1, "2019": 2, "2023": 2}, "CPC": {"2014": 2, "2017": 2, "2019": 3, "2023": 3}, "IDD": {"2014": "SC", "2017": 2, "2019": 2, "2023": 2}, "g": "Bacharelado"}, {"u": "Aquidauana", "c": "Zootecnia", "CC": {"2010": 3, "2023": 4}, "CAIL": {"2010": 3, "2023": 4}, "ENADE": {"2007": 4, "2010": 3, "2016": 2, "2019": 3, "2023": 1}, "CPC": {"2007": 4, "2010": 3, "2016": 3, "2019": 3, "2023": 2}, "IDD": {"2007": 4, "2010": "SC", "2016": 3, "2019": 4, "2023": 1}, "g": "Bacharelado"}, {"u": "Campo Grande", "c": "Administração Pública", "CC": {"2026": 4}, "CAIL": {"2026": 4}, "ENADE": {}, "CPC": {}, "IDD": {}, "g": "Bacharelado"}, {"u": "Campo Grande", "c": "Ciências Biológicas", "CC": {"2026": 4}, "CAIL": {"2026": 4}, "ENADE": {}, "CPC": {}, "IDD": {}, "g": "Licenciatura"}, {"u": "Campo Grande", "c": "Geografia - Bacharelado", "CC": {"2019": 4}, "CAIL": {"2019": 4}, "ENADE": {"2021": 3}, "CPC": {"2021": 4}, "IDD": {"2021": 3}, "g": "Bacharelado"}, {"u": "Campo Grande", "c": "Geografia", "CC": {"2019": 4}, "CAIL": {"2019": 4}, "ENADE": {"2014": 4, "2017": 3, "2021": 3, "2025": 4}, "CPC": {"2014": 3, "2017": 3, "2021": 4}, "IDD": {"2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Campo Grande", "c": "Letras - Bacharelado", "CC": {"2023": 4}, "CAIL": {"2023": 4}, "ENADE": {"2017": 2}, "CPC": {"2017": 2}, "IDD": {"2017": 2}, "g": "Bacharelado"}, {"u": "Campo Grande", "c": "Letras, Português e Espanhol", "CC": {"2013": 4, "2017": 4}, "CAIL": {"2013": 4, "2017": 4}, "ENADE": {"2014": 3, "2017": 3, "2021": 2, "2025": 3}, "CPC": {"2017": 3, "2021": 3}, "IDD": {"2014": "SC", "2017": 3, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Campo Grande", "c": "Letras, Português e Inglês", "CC": {"2017": 3}, "CAIL": {"2017": 3}, "ENADE": {"2014": 3, "2017": 3, "2021": 3, "2025": 2}, "CPC": {"2017": 3, "2021": 3}, "IDD": {"2014": "SC", "2017": 2, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Campo Grande", "c": "Medicina", "CC": {"2023": 4}, "CAIL": {"2023": 4}, "ENADE": {"2023": 4, "2025": 4}, "CPC": {"2023": 4}, "IDD": {"2023": 3, "2025": "SC"}, "g": "Bacharelado"}, {"u": "Campo Grande", "c": "Pedagogia", "CC": {"2011": 4, "2015": 4, "2023": 5}, "CAIL": {"2011": 4, "2015": 4, "2023": 5}, "ENADE": {"2011": 4, "2014": 4, "2017": 4, "2021": 4, "2025": 3}, "CPC": {"2011": 4, "2014": 4, "2017": 4, "2021": 4}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Campo Grande", "c": "Turismo", "CC": {"2014": 3, "2019": 3}, "CAIL": {"2014": 3, "2019": 3}, "ENADE": {"2015": 3, "2018": 2, "2022": 3}, "CPC": {"2015": 3, "2018": 3, "2022": 3}, "IDD": {"2015": "SC", "2018": 2, "2022": 1}, "g": "Bacharelado"}, {"u": "Cassilândia", "c": "Agronomia", "CC": {"2019": 4}, "CAIL": {"2019": 4}, "ENADE": {"2010": 3, "2013": 3, "2016": 3, "2019": 3, "2023": 3}, "CPC": {"2010": 3, "2013": 3, "2016": 4, "2019": 4, "2023": 3}, "IDD": {"2010": "SC", "2013": "SC", "2016": 4, "2019": 3, "2023": 2}, "g": "Bacharelado"}, {"u": "Cassilândia", "c": "Letras, Português e Inglês", "CC": {"2004": "CB", "2006": "CB", "2010": 3, "2014": 3, "2019": 4}, "CAIL": {"2004": "CB", "2006": "CB", "2010": 3, "2014": 3, "2019": 4}, "ENADE": {"2011": 3, "2014": 2, "2017": 3, "2021": 2, "2025": 1}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 2}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 1, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Cassilândia", "c": "Matemática", "CC": {"2004": "CB", "2010": 3, "2014": 3, "2023": 3}, "CAIL": {"2004": "CB", "2010": 3, "2014": 3, "2023": 3}, "ENADE": {"2011": 3, "2014": 2, "2017": 2, "2021": 2, "2025": 4}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Ciências Biológicas - Bacharelado", "CC": {"2017": 4, "2023": 3}, "CAIL": {"2017": 4, "2023": 3}, "ENADE": {"2017": 3, "2021": 2}, "CPC": {"2017": 3, "2021": 3}, "IDD": {"2017": 3, "2021": 2}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Ciências Biológicas", "CC": {"2004": "CB", "2008": "CS", "2013": 4, "2023": 3}, "CAIL": {"2004": "CB", "2008": "CS", "2013": 4, "2023": 3}, "ENADE": {"2011": 3, "2014": 4, "2017": 3, "2021": 3, "2025": 3}, "CPC": {"2011": 3, "2014": 4, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Ciência da Computação", "CC": {"1999": "C", "2005": "CS", "2010": 2, "2013": 4, "2019": 3}, "CAIL": {"1999": "C", "2005": "CS", "2010": 2, "2013": 4, "2019": 3}, "ENADE": {"2008": 3, "2011": 3, "2014": 2, "2017": 2, "2021": 3}, "CPC": {"2008": 3, "2011": 3, "2014": 3, "2017": 3, "2021": 4}, "IDD": {"2008": 3, "2011": "SC", "2014": "SC", "2017": 2, "2021": 3}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Direito", "CC": {"2004": "CB", "2010": 3, "2023": 3}, "CAIL": {"2004": "CB", "2010": 3, "2023": 3}, "ENADE": {"2009": 5, "2012": 4, "2015": 4, "2018": 4, "2022": 4}, "CPC": {"2009": 4, "2012": 4, "2015": 3, "2018": 3, "2022": 3}, "IDD": {"2009": 5, "2012": "SC", "2015": "SC", "2018": 3, "2022": 3}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Enfermagem", "CC": {"1999": "B", "2004": "CB", "2010": 4, "2015": 4, "2023": 4}, "CAIL": {"1999": "B", "2004": "CB", "2010": 4, "2015": 4, "2023": 4}, "ENADE": {"2010": 4, "2013": 4, "2016": 4, "2019": 4, "2023": 3}, "CPC": {"2010": 3, "2013": 4, "2016": 4, "2019": 4, "2023": 3}, "IDD": {"2010": "SC", "2013": "SC", "2016": 4, "2019": 4, "2023": 3}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Engenharia Ambiental e Sanitária", "CC": {"2013": 3, "2019": 3}, "CAIL": {"2013": 3, "2019": 3}, "ENADE": {"2014": 3, "2017": 3, "2019": 3, "2023": 2}, "CPC": {"2014": 3, "2017": 3, "2019": 3, "2023": 3}, "IDD": {"2014": "SC", "2017": 3, "2019": 3, "2023": 1}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Engenharia Física", "CC": {"2013": 3, "2019": 3}, "CAIL": {"2013": 3, "2019": 3}, "ENADE": {"2017": 3}, "CPC": {"2017": 3}, "IDD": {"2017": 3}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Física", "CC": {"2005": "CS", "2008": "CS", "2011": 3, "2015": 3, "2023": 4}, "CAIL": {"2005": "CS", "2008": "CS", "2011": 3, "2015": 3, "2023": 4}, "ENADE": {"2011": 2, "2014": 2, "2017": 1, "2021": 3, "2025": 2}, "CPC": {"2011": 3, "2014": 2, "2017": 2, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 2, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Letras, Português e Espanhol", "CC": {"2004": "CB", "2006": "CB", "2011": 4, "2017": 5, "2023": 3}, "CAIL": {"2004": "CB", "2006": "CB", "2011": 4, "2017": 5, "2023": 3}, "ENADE": {"2011": 2, "2014": 2, "2017": 2, "2021": 1, "2025": 1}, "CPC": {"2011": 2, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Letras, Português e Inglês", "CC": {"1999": "C", "2004": "CB", "2006": "CB", "2017": 4, "2023": 4}, "CAIL": {"1999": "C", "2004": "CB", "2006": "CB", "2017": 4, "2023": 4}, "ENADE": {"2011": 2, "2014": 2, "2017": 3, "2021": 2, "2025": 1}, "CPC": {"2011": 2, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Matemática", "CC": {"2004": "CB", "2010": 3, "2017": 4}, "CAIL": {"2004": "CB", "2010": 3, "2017": 4}, "ENADE": {"2011": 2, "2014": 3, "2017": 2, "2021": 2, "2025": 1}, "CPC": {"2011": 2, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 2, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Pedagogia", "CC": {"2011": 4.4, "2017": 5}, "CAIL": {"2011": 4.4, "2017": 5}, "ENADE": {"2011": 3, "2014": 4, "2017": 4, "2021": 3, "2025": 3}, "CPC": {"2011": 3, "2014": 4, "2017": 4, "2021": 4}, "IDD": {"2011": "SC", "2014": "SC", "2017": 4, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Química", "CC": {"2005": "CB", "2008": "CB", "2013": 4, "2023": 4}, "CAIL": {"2005": "CB", "2008": "CB", "2013": 4, "2023": 4}, "ENADE": {"2011": 4, "2014": 3, "2017": 3, "2021": 4, "2025": 2}, "CPC": {"2011": 4, "2014": 3, "2017": 3, "2021": 4}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 5, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Dourados", "c": "Química Industrial", "CC": {"2012": 3, "2017": 4, "2025": 4}, "CAIL": {"2012": 3, "2017": 4, "2025": 4}, "ENADE": {"2014": 3, "2017": 3}, "CPC": {"2014": 3, "2017": 3}, "IDD": {"2014": "SC", "2017": 3}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Sistemas de Informação", "CC": {"2008": "CS", "2012": 3, "2019": 4}, "CAIL": {"2008": "CS", "2012": 3, "2019": 4}, "ENADE": {"2011": 3, "2014": 2, "2017": 4, "2021": 4}, "CPC": {"2011": 2, "2014": 2, "2017": 4, "2021": 4}, "IDD": {"2011": "SC", "2014": "SC", "2017": 4, "2021": 4}, "g": "Bacharelado"}, {"u": "Dourados", "c": "Turismo", "CC": {"2008": "CB", "2013": 4, "2023": 4}, "CAIL": {"2008": "CB", "2013": 4, "2023": 4}, "ENADE": {"2009": 4, "2012": 1, "2015": 2, "2018": 3, "2022": 3}, "CPC": {"2009": 4, "2012": 2, "2015": 3, "2018": 3, "2022": 4}, "IDD": {"2009": 5, "2012": "SC", "2015": "SC", "2018": 2, "2022": 4}, "g": "Bacharelado"}, {"u": "Ivinhema", "c": "Ciências Biológicas", "CC": {"2004": "CS", "2006": "CB", "2011": 4, "2023": 3}, "CAIL": {"2004": "CS", "2006": "CB", "2011": 4, "2023": 3}, "ENADE": {"2011": 3, "2014": 2, "2017": 3, "2021": 2, "2025": 2}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Ivinhema", "c": "Produção Sucroalcooleira", "CC": {"2025": 4}, "CAIL": {"2025": 4}, "ENADE": {}, "CPC": {}, "IDD": {}, "g": "Tecnológico"}, {"u": "Jardim", "c": "Letras, Português e Inglês", "CC": {"2004": "CB", "2006": "CB", "2015": 4, "2023": 4}, "CAIL": {"2004": "CB", "2006": "CB", "2015": 4, "2023": 4}, "ENADE": {"2011": 3, "2014": 1, "2017": 2, "2021": 2, "2025": 2}, "CPC": {"2011": 3, "2014": 2, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Jardim", "c": "Geografia", "CC": {"2009": 3, "2014": 3, "2023": 3}, "CAIL": {"2009": 3, "2014": 3, "2023": 3}, "ENADE": {"2011": 4, "2014": 3, "2017": 3, "2021": 2, "2025": 2}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Maracaju", "c": "Administração", "CC": {"2011": 4, "2015": 4, "2023": 4}, "CAIL": {"2011": 4, "2015": 4, "2023": 4}, "ENADE": {"2009": 3, "2012": 3, "2015": 3, "2018": 2, "2022": 2}, "CPC": {"2009": 3, "2012": 3, "2015": 3, "2018": 2, "2022": 2}, "IDD": {"2009": 3, "2012": "SC", "2015": "SC", "2018": 2, "2022": 1}, "g": "Bacharelado"}, {"u": "Maracaju", "c": "Agronomia", "CC": {"2026": 4}, "CAIL": {"2026": 4}, "ENADE": {}, "CPC": {}, "IDD": {}, "g": "Bacharelado"}, {"u": "Maracaju", "c": "Pedagogia", "CC": {}, "CAIL": {}, "ENADE": {"2011": 3, "2014": 2, "2017": 3, "2021": 2, "2025": 2}, "CPC": {"2011": 3, "2014": 2, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Mundo Novo", "c": "Ciências Biológicas", "CC": {}, "CAIL": {}, "ENADE": {"2011": 3, "2014": 3, "2017": 3, "2021": 2, "2025": 3}, "CPC": {"2011": 4, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Mundo Novo", "c": "Gestão Ambiental", "CC": {}, "CAIL": {}, "ENADE": {"2013": 5, "2016": 2, "2019": 2, "2023": 4}, "CPC": {"2016": 4, "2019": 3, "2023": 4}, "IDD": {"2013": "SC", "2016": 3, "2019": 2, "2023": 4}, "g": "Tecnológico"}, {"u": "Naviraí", "c": "Direito", "CC": {}, "CAIL": {}, "ENADE": {"2009": 3, "2012": 5, "2015": 3, "2018": 3, "2022": 4}, "CPC": {"2009": 3, "2012": 3, "2015": 3, "2018": 2, "2022": 3}, "IDD": {"2009": 3, "2012": "SC", "2015": "SC", "2018": 2, "2022": 4}, "g": "Bacharelado"}, {"u": "Naviraí", "c": "Química", "CC": {}, "CAIL": {}, "ENADE": {"2011": 3, "2014": 3, "2017": 3, "2021": 2, "2025": 3}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 2, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Naviraí", "c": "Engenharia de Alimentos", "CC": {}, "CAIL": {}, "ENADE": {"2019": 2}, "CPC": {"2019": 2}, "IDD": {"2020": 2}, "g": "Bacharelado"}, {"u": "Nova Andradina", "c": "Matemática", "CC": {}, "CAIL": {}, "ENADE": {"2011": 3, "2014": 2, "2017": 3, "2021": 2, "2025": 3}, "CPC": {"2011": 3, "2014": 3, "2017": 3, "2021": 3}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 2, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Paranaíba", "c": "Ciências Sociais - Bacharelado", "CC": {}, "CAIL": {}, "ENADE": {"2021": 1}, "CPC": {"2021": 3}, "IDD": {"2021": 4}, "g": "Bacharelado"}, {"u": "Paranaíba", "c": "Ciências Sociais", "CC": {}, "CAIL": {}, "ENADE": {"2014": 3, "2017": 5, "2021": 3, "2025": 4}, "CPC": {"2014": 3, "2017": 4, "2021": 4}, "IDD": {"2014": "SC", "2017": 4, "2021": 4, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Paranaíba", "c": "Direito", "CC": {}, "CAIL": {}, "ENADE": {"2009": 4, "2012": 3, "2015": 3, "2018": 4, "2022": 3}, "CPC": {"2009": 3, "2012": 3, "2015": 3, "2018": 3, "2022": 3}, "IDD": {"2009": 4, "2012": "SC", "2015": "SC", "2018": 3, "2022": 2}, "g": "Bacharelado"}, {"u": "Paranaíba", "c": "Pedagogia", "CC": {}, "CAIL": {}, "ENADE": {"2011": 4, "2014": 4, "2017": 3, "2021": 3, "2025": 3}, "CPC": {"2011": 4, "2014": 3, "2017": 3, "2021": 4}, "IDD": {"2011": "SC", "2014": "SC", "2017": 3, "2021": 3, "2025": "SC"}, "g": "Licenciatura"}, {"u": "Ponta Porã", "c": "Administração", "CC": {}, "CAIL": {}, "ENADE": {"2009": 3, "2012": 3, "2015": 4, "2018": 3, "2022": 3}, "CPC": {"2009": 2, "2012": 3, "2015": 3, "2018": 3, "2022": 3}, "IDD": {"2009": 3, "2012": "SC", "2015": "SC", "2018": 3, "2022": 3}, "g": "Bacharelado"}, {"u": "Ponta Porã", "c": "Ciências Contábeis", "CC": {}, "CAIL": {}, "ENADE": {"2009": 4, "2012": 3, "2015": 4, "2018": 3, "2022": 3}, "CPC": {"2009": 3, "2012": 3, "2015": 4, "2018": 3, "2022": 3}, "IDD": {"2009": 4, "2012": "SC", "2015": "SC", "2018": 3, "2022": 2}, "g": "Bacharelado"}, {"u": "Ponta Porã", "c": "Ciências Econômicas", "CC": {}, "CAIL": {}, "ENADE": {"2009": 2, "2012": 2, "2015": 3, "2018": 2, "2022": 2}, "CPC": {"2009": 2, "2012": 3, "2015": 3, "2018": 3, "2022": 3}, "IDD": {"2009": 2, "2012": "SC", "2015": "SC", "2018": 2, "2022": 3}, "g": "Bacharelado"}, {"u": "Polos", "c": "Administração Pública (EaD)", "CC": {}, "CAIL": {}, "ENADE": {"2015": 2}, "CPC": {"2015": 3}, "IDD": {"2015": "SC"}, "g": "Bacharelado"}, {"u": "Polos", "c": "Ciências Sociais (EaD)", "CC": {}, "CAIL": {}, "ENADE": {"2025": 2}, "CPC": {}, "IDD": {"2025": "SC"}, "g": "Licenciatura"}, {"u": "Polos", "c": "Pedagogia (EaD)", "CC": {}, "CAIL": {}, "ENADE": {"2025": 1}, "CPC": {}, "IDD": {"2025": "SC"}, "g": "Licenciatura"}];
+const lastNum=o=>{const k=Object.keys(o).map(Number).filter(y=>typeof o[y]==='number').sort((a,b)=>a-b);const y=k[k.length-1];return y?{y,v:o[y]}:null};
+const fmt=n=>n.toFixed(2).replace('.',',');
+const $=id=>document.getElementById(id);
+
+function cell(v){
+  if(v==null) return '';
+  if(v==='SC') return '<span class="c sc">SC</span>';
+  if(COL[v]) return `<span class="c" style="background:${COL[v]};color:${ink(v)}">${v}</span>`;
+  if(typeof v==='string'&&v.length>3) return `<span class="l" title="${v}"><span class="full">${v}</span><span class="abr">Ext.</span></span>`;
+  return `<span class="l">${v}</span>`;
+}
+$('leg').innerHTML=
+  [1,2,3,4,5].map(n=>`<span style="--c:${COL[n]}">${n} ${NAME[n]}</span>`).join('')+
+  '<span style="--c:#e2e8f0">SC — sem conceito</span><span style="--c:#f1f5f9">Letra — avaliação antiga</span>';
+
+const IND=['CC','CAIL','ENADE','CPC','IDD'];
+// Faixas do Instrumento de Avaliação (valor contínuo -> conceito 1..5)
+const faixa=v=>v<1.945?1:v<2.945?2:v<3.945?3:v<4.945?4:5;
+// CC oficial (planilha). Composição = CAIL do mesmo ano + último ENADE até esse ano (ENADE posterior não entra)
+function calcCC(d){
+  const cc=lastNum(d.CC);
+  const cail=cc&&typeof d.CAIL[cc.y]==='number'?d.CAIL[cc.y]:null;
+  const en=cc?lastNum(Object.fromEntries(Object.entries(d.ENADE).filter(([y])=>+y<=cc.y))):null;
+  return {cc,cail,en,comp:cail!=null&&en?0.6*cail+0.4*en.v:null};
+}
+function final(d){
+  const {cc,cail,en,comp}=calcCC(d);
+  if(!cc) return `<div class="card ind"><span class="nome">Conceito do Curso</span><p class="vazio" style="margin-top:12px">Sem CC numérico registrado.</p></div>`;
+  const r=Math.min(5,Math.max(1,Math.round(cc.v)));
+  const det=comp!=null
+    ?`60% × CAIL ${cail} + 40% × ENADE ${en.v} (${en.y}) = ${fmt(comp)}, faixa do conceito ${faixa(comp)}`
+    :`Avaliação de ${cc.y}. A composição (60% CAIL + 40% ENADE) aparece quando o CAIL for informado.`;
+  return `<div class="card ind"><span class="nome">Conceito do Curso</span>
+    <div class="num">${String(cc.v).replace('.',',')}</div>
+    <span class="badge" style="--dot:${COL[r]}">${NAME[r]}</span>
+    <small>${det}</small></div>`;
+}
+function curso(d){
+  // só os anos em que o curso tem algum conceito
+  const Yc=Y.filter(y=>IND.some(k=>d[k][y]!=null));
+  // larguras: 18% + n × (82/n)% = 100%
+  const w=(82/Yc.length).toFixed(3);
+  const cols=`<colgroup><col style="width:18%">${Yc.map(()=>`<col style="width:${w}%">`).join('')}</colgroup>`;
+  const rows=IND.map(k=>
+    `<tr data-indicator="${k}"${k==='CC'?' class="cc"':''}><td class="ind-l">${k}</td>${Yc.map(y=>`<td class="a">${cell(d[k][y])}</td>`).join('')}</tr>`).join('');
+  return `<section class="curso"><h3 class="cn">${d.c}</h3>
+    <div class="ident"><span><b>Grau:</b> ${d.g}</span><span><b>Unidade:</b> ${d.u}</span></div>
+    <div class="grid">${final(d)}
+      <div class="card"><h3>Conceitos por ano</h3><table>${cols}
+        <thead><tr><th>Indicador</th>${Yc.map(y=>`<th class="a">${y}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+    </div></section>`;
+}
+
+let ind='all', list=D;
+
+// ===== Exportar (CSV direto; PDF pelo diálogo de impressão do navegador) =====
+const aviso=t=>{$('aviso-exp').textContent=t};
+async function salvar(filename,data){
+  try{const dl=window.claude?await claude.use('downloads'):null;if(dl){await dl.save({filename,data});aviso('Arquivo salvo.');return}}catch(e){if(e&&e.code&&e.code!=='unavailable'){aviso('Download cancelado.');return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  aviso('Arquivo salvo.');
+}
+function csv(){
+  const val=v=>v==null?'':String(v);
+  const head=['Unidade','Curso','Grau','Indicador',...Y];
+  const rows=[];
+  list.forEach(d=>{
+    IND.filter(k=>ind==='all'||k===ind).forEach(k=>
+      rows.push([d.u,d.c,d.g,k,...Y.map(y=>val(d[k][y]))]));
+  });
+  const q=s=>/[;"\n]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':s;
+  return '﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n');
+}
+document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{
+  $('menu-exp').open=false;
+  if(b.dataset.exp==='csv') salvar('evolucao-conceito.csv',csv());
+  else window.print();
+}));
+
+// ===== Filtros =====
+const sel={fu:'u',fg:'g'};
+// busca por digitação: ignora acentos e maiúsculas
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+$('fc').oninput=render;
+Object.entries(sel).forEach(([id,k])=>{
+  const s=$(id);
+  const ops=k==='g'?['Licenciatura','Bacharelado','Tecnológico']:[...new Set(D.map(d=>d[k]))].sort((a,b)=>a.localeCompare(b,'pt'));
+  s.innerHTML=`<option value="">${k==='g'?'Todos':'Todas'}</option>`+ops.map(x=>`<option>${x}</option>`).join('');
+  s.onchange=render;
+});
+function render(){
+  const f=Object.entries(sel).map(([id,k])=>[k,$(id).value]);
+  const q=norm($('fc').value);
+  list=D.filter(d=>f.every(([k,v])=>!v||d[k]===v)&&(!q||norm(d.c).includes(q)));
+  $('cont').innerHTML=`Exibindo <b>${list.length}</b> de ${D.length}`;
+  $('courses').innerHTML=list.length?list.map(curso).join(''):'<p class="vazio" style="margin-top:26px">Nenhum curso encontrado.</p>';
+  applyInd();
+}
+function applyInd(){
+  document.querySelectorAll('[data-indicator]').forEach(r=>r.style.display=(ind==='all'||r.dataset.indicator===ind)?'':'none');
+}
+function setInd(b){
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));
+  ind=b.dataset.f;
+}
+$('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  setInd(b); applyInd();
+});
+$('lim').onclick=()=>{
+  $('fc').value='';Object.keys(sel).forEach(id=>$(id).value='');
+  setInd(document.querySelector('#seg button[data-f="all"]'));
+  render();
+};
+render();
+</script>
+<script>
+/* atraso escalonado da entrada (máx. 8 passos) */
+document.querySelectorAll('main h2,main .ident,main h3.sec,main .card').forEach((el,i)=>{el.style.setProperty('--d',Math.min(i,8)*60+'ms')});
+</script>
+</body>
+</html>

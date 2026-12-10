@@ -1,0 +1,817 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Indicadores</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --verde:#1e8a3a; --azul:#2563eb; --navy:#00338c; --texto:#0f172a; --mudo:#64748b;
+  --borda:#eef1f5; --fundo:#f8fafc; --card:#fff; --c1:#c0392b; --c5:#1e7b34;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--texto);background:var(--fundo)}
+button{font:inherit;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+/* cabeçalho */
+header.top{display:flex;gap:20px;max-width:1180px;margin:0 auto;padding:28px 16px 6px;align-items:flex-start;flex-wrap:nowrap}
+header.top .tit{flex:1 1 0;min-width:0}
+header.top h1{margin:0;color:var(--texto);font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+header.top h1 span{color:var(--navy)}
+header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;max-width:330px;justify-content:flex-end;margin-left:auto;flex:0 0 auto;align-self:flex-start}
+header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
+details.menu{position:relative}
+details.menu summary{list-style:none;cursor:pointer;border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;background:var(--navy);color:#fff;border:1px solid var(--navy);user-select:none}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu summary::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;vertical-align:-1px}
+details.menu[open] summary::after{border-top-color:transparent;border-bottom-color:currentColor;vertical-align:3px}
+.menu-opcoes{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:6px;box-shadow:0 12px 30px -8px rgba(0,34,85,.18);display:flex;flex-direction:column}
+header.top .acoes .menu-opcoes button{border:0;border-radius:9px;text-align:left;background:none;padding:9px 12px;white-space:nowrap;color:var(--texto)}
+header.top .acoes .menu-opcoes button:hover{background:#f0f5ff}
+.menu-opcoes small{display:block;font-weight:500;color:var(--mudo);font-size:11px}
+header.top p#aviso-exp{flex-basis:100%;font-size:12px;color:var(--mudo);text-align:right;margin:4px 0 0;min-height:1em}
+/* abas */
+nav.abas{display:flex;overflow-x:auto;max-width:1180px;margin:22px auto 0;padding:0 16px;gap:28px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 0 0 100vmax var(--fundo);clip-path:inset(0 -100vmax);scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--texto);padding:12px 0}
+nav.abas button.ativa{color:var(--navy);font-weight:800;border-bottom-color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+section.pagina{display:none}
+section.pagina.ativa{display:block}
+/* tipografia */
+h2{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--texto);margin:4px 0 6px}
+.ident{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px;color:var(--mudo)}
+.ident b{color:var(--texto);font-weight:700}
+h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+h3.sec{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);margin:34px 0 16px}
+h2+.ident+h3.sec{margin-top:4px}
+.card h3,.ind .nome,.kpi .rot{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+/* cards bento */
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid #f1f5f9;border-radius:2rem;padding:24px 26px;box-shadow:0 24px 60px -10px rgba(0,34,85,.08)}
+.kpi .val,.ind .num{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
+.kpi .var{font-size:13px;font-weight:600;color:var(--mudo);margin-top:6px}
+.kpi .val small{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.up{color:var(--c5)} .down{color:var(--c1)}
+.ind .linha{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;color:#fff;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.ano{display:inline-block;background:#f0f5ff;color:var(--azul);border:1px solid #e0eaff;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;padding:3px 9px;text-transform:uppercase;white-space:nowrap}
+.barra{position:relative;height:12px;background:#eef0f3;border-radius:999px;margin:18px 0 8px}
+.barra .fill{position:absolute;inset:0 auto 0 0;border-radius:999px}
+.ind small{color:var(--mudo)}
+.nota{font-size:13px;color:var(--mudo);margin-top:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mudo);margin-top:12px}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.chart{position:relative;height:300px}
+.aviso{background:#fffbeb;border:1px solid #fde68a;border-radius:2rem;padding:22px 26px}
+.aviso h3{font-size:16px;font-weight:900;color:#92400e}
+.vazio{color:var(--mudo);font-size:13px;margin:0}
+footer.rod{font-size:11px;color:var(--mudo);text-align:center;margin-top:28px}
+/* badges de conceito (faixa + valor) */
+.bp{display:inline-flex;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;font-weight:900;font-variant-numeric:tabular-nums;vertical-align:middle;max-width:100%}
+.bp b{min-width:28px;padding:5px 7px;text-align:center;font-size:14px}
+.bp i{font-style:normal;padding:5px 8px;background:#fffcf0;color:var(--texto);font-size:14px;white-space:nowrap}
+.bp em{font-style:normal;font-size:9px;margin-left:4px}
+.bp.nd i{background:#f1f5f9}
+.bp.lg{border-radius:14px}.bp.lg b{min-width:56px;padding:10px 18px;font-size:40px}.bp.lg i{padding:10px 18px;font-size:40px}
+.st{display:inline-block;padding:4px 9px;border-radius:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.cq{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;font-weight:900;font-size:15px}
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:13px}
+table.tf{table-layout:fixed}
+th{background:none;color:var(--texto);text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:14px 12px;border-bottom:1px solid #e2e8f0}
+td{padding:12px 12px;border-bottom:1px solid #f1f5f9;vertical-align:middle;overflow-wrap:anywhere}
+th.c,td.c{text-align:center}
+th[data-s]{cursor:pointer;user-select:none}
+th[data-s]:hover{color:var(--navy)}
+td .cod{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);margin-top:2px}
+td.un{font-weight:800;font-size:12px;text-transform:uppercase}
+td b.nm{color:var(--navy);font-weight:800}
+tr:last-child td{border-bottom:0}
+.mo{display:none}
+/* filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.filtros select{font:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:9px 12px;min-width:160px;max-width:100%}
+.filtros .lim{border:1px solid #dbe3ef;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.cont{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.cont b{color:var(--navy)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #dbe3ef;border-radius:999px;background:#fff;color:var(--mudo);padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+/* específicos */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.mini div{background:#f8fafc;border:1px solid #eef1f5;border-radius:14px;padding:10px 4px;text-align:center}
+.mini span{display:block;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:10px;font-weight:900;text-transform:uppercase;padding:4px 9px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .sep{margin-top:16px;padding-top:12px;border-top:1px solid #f1f5f9}
+.pct{float:right;color:#fff;font-size:16px;font-weight:900;padding:3px 12px;border-radius:999px}
+.dist{display:flex;flex-direction:column;gap:10px}
+.dist div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #f1f5f9;border-radius:16px}
+.dist .l{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:900;text-transform:uppercase}
+.dist .l b{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.dist .r{text-align:right;font-size:20px;font-weight:900;line-height:1.1}
+.dist .r small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.hb{display:flex;align-items:center;gap:12px;margin:10px 0}
+.hb .n{width:120px;text-align:right;font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.1;flex:none}
+.hb .n small{display:block;font-size:10px;font-weight:700;color:var(--mudo)}
+.hb .t{flex:1;height:26px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+.hb .t div{height:100%;background:linear-gradient(90deg,#1d4ed8,#06b6d4);border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:12px;font-weight:900}
+.est td.un{font-size:20px;font-weight:900;text-transform:none}
+.pb{height:6px;background:#f1f5f9;border-radius:999px;overflow:hidden;max-width:80px;margin:4px auto 0}
+.pb div{height:100%}
+.pill{display:inline-block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+.fc .val{font-size:44px}
+.fc .sep{display:flex;align-items:baseline;gap:8px}
+.fc .sep b{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.fc .sep span{font-size:12px;font-weight:900;text-transform:uppercase}
+.yb{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:900;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+/* ===== Evolução Conceito ===== */
+.kpi .val.formula{font-size:32px;font-weight:900;margin-top:6px;letter-spacing:-.03em}
+.card.explica p{margin:6px 0}
+.curso{margin-top:34px}
+.curso h2{font-size:24px}
+.curso .grid{grid-template-columns:250px 1fr}
+.ind .nome{display:block}
+.ind .badge{margin-top:12px}
+.ind small{display:block;font-variant-numeric:tabular-nums}
+#p4 .tabela table{width:100%;table-layout:fixed}
+#p4 .tabela th:first-child,#p4 .tabela td:first-child{width:62px;padding-left:8px;padding-right:4px}
+#p4 .tabela th.a,#p4 .tabela td.a{text-align:center;font-variant-numeric:tabular-nums;padding:12px 1px}
+#p4 .tabela th.a{font-size:10px;letter-spacing:0}
+#p4 .tabela td.ind-l{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--mudo)}
+#p4 .tabela tr.cc td{background:#f0f5ff}
+#p4 .tabela tr.cc td.ind-l{color:var(--navy);font-weight:900}
+.c{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;color:#fff}
+.c.sc{background:#e2e8f0;color:#64748b;font-size:10px}
+.l{display:inline-block;padding:2px 8px;border-radius:999px;background:#f1f5f9;font-size:10.5px;font-weight:800;color:#475569}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.curso .grid{grid-template-columns:1fr}}
+@media (max-width:700px){
+  header.top{flex-wrap:wrap;padding:20px 16px 4px}header.top .tit{flex-basis:100%}header.top h1{font-size:28px;white-space:normal}
+  .acoes{margin-left:0;justify-content:flex-start;max-width:none}.menu-opcoes{right:auto;left:0}
+  nav.abas{gap:20px}nav.abas button{font-size:13px}
+  h2{font-size:26px}h3.sec{font-size:18px}
+  .ind .num,.kpi .val{font-size:38px}.card{padding:18px 18px}.fc .val,.fc .sep b{font-size:34px}
+  .g4{grid-template-columns:1fr}
+  .hm{display:none}.mo{display:block}
+  th,td{padding:8px 4px}th{font-size:9px;letter-spacing:.02em}
+  .bp b{min-width:20px;padding:3px 4px;font-size:11px}.bp i{padding:3px 4px;font-size:11px}.bp.lg b,.bp.lg i{font-size:28px;padding:8px 12px}
+  .st{font-size:8px;padding:3px 5px}.cq{width:26px;height:26px;font-size:13px}
+  .hb .n{width:84px}
+  .est td.un{font-size:15px}
+  #p4 .tabela th.a{font-size:8px;padding:8px 0}#p4 .tabela td.a{padding:6px 0}#p4 .tabela .c{width:18px;height:18px;font-size:9px}#p4 .tabela th:first-child,#p4 .tabela td:first-child{width:44px;font-size:9px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="tit">
+    <h1>Portal de <span>Indicadores</span></h1>
+    <p>Divisão de Gestão do ENADE e Indicadores da Educação Superior · UEMS</p>
+  </div>
+  <div class="acoes"><button type="button">Atualizar dados</button>
+    <details class="menu" id="menu-exp">
+      <summary>Exportar</summary>
+      <div class="menu-opcoes">
+        <button type="button" data-exp="pdf">PDF<small>Aba atual como está na tela</small></button>
+        <button type="button" data-exp="csv">CSV<small>Tabela da aba atual, com filtros</small></button>
+      </div>
+    </details>
+    <p id="aviso-exp" aria-live="polite"></p></div>
+</header>
+<nav class="abas" id="abas" aria-label="Seções do portal">
+  <button class="ativa" data-t="1">Resultados Oficiais (2021-2023)</button>
+  <button data-t="2">ENADE 2025</button>
+  <button data-t="3">Previsão ENADE (2026-2028)</button>
+  <button data-t="4">Evolução Conceito</button>
+</nav>
+<main>
+
+<!-- ===== 1. Resultados Oficiais ===== -->
+<section class="pagina ativa" id="p1">
+  <h2>Resultados Oficiais (2021-2023)</h2>
+  <div class="ident"><span><b>Fonte:</b> INEP/MEC</span><span><b>Ciclos:</b> 2021, 2022 e 2023</span><span><b>Escala:</b> conceitos de 1 a 5</span></div>
+
+  <h3 class="sec">Visão institucional</h3>
+  <div class="grid g3" id="t1-cards"></div>
+
+  <h3 class="sec">Desempenho ENADE</h3>
+  <div class="grid g2">
+    <div class="card"><h3>Distribuição percentual dos conceitos</h3><div class="dist" id="t1-dist"></div></div>
+    <div class="card"><h3>Conceitos ENADE dos cursos</h3><div class="chart"><canvas id="t1-pie"></canvas></div></div>
+  </div>
+
+  <h3 class="sec">Unidades e comparativo estadual</h3>
+  <div class="grid g2">
+    <div class="card"><h3>Qualidade por Unidade Universitária</h3><div class="nota" style="margin:-4px 0 8px">Média institucional (1 a 5)</div><div id="t1-campus"></div></div>
+    <div class="card est"><h3>Comparativo Estadual</h3><div class="nota" style="margin:-4px 0 8px">IES públicas de MS</div>
+      <table class="tf"><thead><tr><th>IES</th><th class="c">ENADE</th><th class="c">IDD</th><th class="c">CPC</th><th class="c">IGC</th></tr></thead><tbody id="t1-est"></tbody></table></div>
+  </div>
+
+  <h3 class="sec">Monitoramento de cursos (2021-2023)</h3>
+  <div class="card">
+    <div class="filtros">
+      <label>Curso<select id="f1c"></select></label>
+      <label>Grau<select id="f1g"><option value="">Todos</option><option>Licenciatura</option><option>Bacharelado</option><option>Tecnológico</option></select></label>
+      <label>Unidade Universitária<select id="f1u"></select></label>
+      <label>Status<select id="f1s"><option value="">Todos</option><option value="BOM">Bom / Muito bom (4-5)</option><option value="SUF">Suficiente (3)</option><option value="INS">Não atende / Insuficiente (1-2)</option></select></label>
+      <button type="button" class="lim" id="l1">Limpar filtros</button>
+    </div>
+    <div class="cont" id="c1"></div>
+    <table class="tf" style="margin-top:6px"><thead><tr><th>Curso</th><th class="hm" style="width:15%">Unid. Univ.</th><th class="c" data-s="en" style="width:26%">ENADE <span></span></th><th class="c" data-s="id" style="width:26%">IDD <span></span></th><th class="c" data-s="cp" style="width:26%">CPC <span></span></th><th class="c hm" style="width:12%">Status</th></tr></thead><tbody id="b1"></tbody></table>
+    <div class="legenda" id="leg1"></div>
+    <div class="nota">Setas: ▲ acima · ▼ abaixo · = igual à média nacional da área (passe o cursor sobre o valor).</div>
+  </div>
+</section>
+
+<!-- ===== 2. ENADE 2025 ===== -->
+<section class="pagina" id="p2">
+  <h2>ENADE 2025</h2>
+  <div class="ident"><span><b>Fonte:</b> dados oficiais INEP</span><span><b>Conceitos:</b> padronizados (notas inteiras)</span></div>
+
+  <h3 class="sec">Resumo</h3>
+  <div class="grid g3" id="t2-kpi"></div>
+
+  <h3 class="sec">Distribuição ENADE 2025</h3>
+  <div class="grid g2">
+    <div class="card"><h3>Conceitos dos cursos avaliados</h3><div class="dist" id="t2-dist"></div></div>
+    <div class="card"><h3>Participação por conceito</h3><div class="chart"><canvas id="t2-pie"></canvas></div></div>
+  </div>
+
+  <h3 class="sec">Monitoramento ENADE 2025</h3>
+  <div class="card">
+    <div class="filtros">
+      <label>Curso<select id="f2a"></select></label>
+      <label>Unidade Universitária<select id="f2u"></select></label>
+      <label>Conceito<select id="f2c"><option value="">Todos</option><option value="5">5 — Muito bom</option><option value="4">4 — Bom</option><option value="3">3 — Suficiente</option><option value="2">2 — Insuficiente</option><option value="1">1 — Não atende</option></select></label>
+      <button type="button" class="lim" id="l2">Limpar filtros</button>
+    </div>
+    <div class="cont" id="c2"></div>
+    <table class="tf" style="margin-top:6px"><thead><tr><th data-s="area">Curso <span></span></th><th class="hm" data-s="municipio" style="width:14%">Unid. Univ. <span></span></th><th class="c" data-s="conceito" style="width:11%">Conceito <span></span></th><th class="c hm" style="width:12%">Status</th><th class="c hm" style="width:9%">Inscritos</th><th class="c" style="width:12%">Partic.</th><th class="c hm" style="width:10%">Acima básico</th><th class="c" data-s="pct" style="width:13%">% acima padrão 1 <span></span></th></tr></thead><tbody id="b2"></tbody></table>
+    <div class="nota">Dados oficiais INEP — conceitos padronizados e indicadores de desempenho dos concluintes. Verde ≥ 70% · amarelo ≥ 50% · vermelho abaixo de 50%.</div>
+  </div>
+</section>
+
+<!-- ===== 3. Previsão ENADE ===== -->
+<section class="pagina" id="p3">
+  <h2>Calendário de Avaliação (2026-2028)</h2>
+  <div class="ident"><span><b>Ciclo trienal</b> INEP / CineBrasil</span></div>
+
+  <h3 class="sec">Ciclo por ano</h3>
+  <div class="grid g4" id="t3-cards"></div>
+
+  <h3 class="sec">Lista de cursos previstos</h3>
+  <div class="card">
+    <div class="filtros"><label>Ano previsto<select id="f3y"><option value="">Todos os anos</option><option>Anual</option><option>2026</option><option>2027</option><option>2028</option></select></label></div>
+    <div class="cont" id="c3"></div>
+    <table class="tf" style="margin-top:6px"><thead><tr><th style="width:30%">Curso</th><th style="width:20%">Unid. Universitária</th><th class="hm" style="width:32%">Área (CineBrasil)</th><th class="c" style="width:18%">Ano previsto</th></tr></thead><tbody id="b3"></tbody></table>
+  </div>
+</section>
+
+<!-- ===== 4. Evolução Conceito ===== -->
+<section class="pagina" id="p4">
+  <h2>Evolução Conceito</h2>
+  <div class="ident"><span>Conceito de Curso, ENADE, CPC e IDD por curso</span></div>
+  <h3 class="sec">Como ler</h3>
+  <div class="grid g2">
+    <div class="card explica"><h3>Entendendo os indicadores</h3>
+      <p><b>CC:</b> avaliação in loco do MEC (Conceito de Curso).</p>
+      <p><b>ENADE:</b> prova dos concluintes.</p>
+      <p><b>CPC:</b> ENADE + insumos do curso.</p>
+      <p><b>IDD:</b> valor agregado ao estudante.</p></div>
+    <div class="card kpi"><h3>Conceito final</h3>
+      <div class="val formula">60% CC + 40% ENADE</div>
+      <div class="nota">Usa o CC mais recente e o ENADE vigente na época dele (o último até o ano do CC). Um ENADE posterior só entra quando sair um novo CC. SC e notas antigas em letra não entram.</div>
+      <div class="legenda" id="leg"></div></div>
+  </div>
+
+  <h3 class="sec">Histórico por curso</h3>
+  <div class="card"><div class="filtros">
+    <label>Unidade<select id="fu"></select></label>
+    <label>Curso<select id="fc"></select></label>
+    <label>Grau<select id="fg"></select></label>
+    <div><label style="margin-bottom:4px">Indicador</label>
+      <div class="seg" id="seg"><button class="on" data-f="all">Todos</button><button data-f="CC">CC</button><button data-f="ENADE">ENADE</button><button data-f="CPC">CPC</button><button data-f="IDD">IDD</button></div></div>
+  </div></div>
+  <div id="courses"></div>
+</section>
+
+<footer class="rod">Mockup — visual do painel completo no estilo Análise Projeto Piloto.</footer>
+</main>
+
+<script>
+const COURSES=[
+  { area: 'Ciências Biológicas (extinto)', codigo: '45711', municipio: 'Coxim', idd2021: 2.819, cpc2021: 2.574, enade2021: 2.265 },
+  { area: 'Ciências Sociais (em extinção)', codigo: '113050', municipio: 'Amambai', idd2021: 0.603, cpc2021: 1.589, enade2021: 0, enade2025: 0.472 },
+  { area: 'História (em extinção)', codigo: '68265', municipio: 'Amambai', idd2021: 2.447, cpc2021: 2.863, enade2021: 0.886, enade2025: 1.445 },
+  { area: 'Ciência da Computação', codigo: '68321', municipio: 'Dourados', idd2021: 2.728, cpc2021: 3.035, enade2021: 2.053 },
+  { area: 'Ciência da Computação', codigo: '150102', municipio: 'Nova Andradina', idd2021: 0, cpc2021: 1.569, enade2021: 1.42 },
+  { area: 'Ciências Biológicas', codigo: '45713', municipio: 'Ivinhema', idd2021: 2.272, cpc2021: 2.398, enade2021: 1.737, enade2025: 1.445 },
+  { area: 'Ciências Biológicas', codigo: '45715', municipio: 'Mundo Novo', idd2021: 2.297, cpc2021: 2.837, enade2021: 1.814, enade2025: 2.445 },
+  { area: 'Ciências Biológicas', codigo: '50933', municipio: 'Dourados', idd2021: 2.067, cpc2021: 2.940, enade2021: 2.305, enade2025: 2.445 },
+  { area: 'Ciências Biológicas', codigo: '1190630', municipio: 'Ivinhema', idd2021: 2.283, cpc2021: 2.866, enade2021: 1.972 },
+  { area: 'Ciências Biológicas', codigo: '1190631', municipio: 'Dourados', idd2021: 1.911, cpc2021: 2.662, enade2021: 1.625 },
+  { area: 'Ciências Sociais', codigo: '123588', municipio: 'Paranaíba', idd2021: 3.101, cpc2021: 2.991, enade2021: 2.598, enade2025: 3.445 },
+  { area: 'Ciências Sociais', codigo: '1265863', municipio: 'Paranaíba', idd2021: 2.978, cpc2021: 2.604, enade2021: 0.788 },
+  { area: 'Ciências Sociais', codigo: '1642682', municipio: 'EaD', enade2025: 1.445 },
+  { area: 'Física', codigo: '105928', municipio: 'Dourados', idd2021: 2.774, cpc2021: 2.909, enade2021: 1.993, enade2025: 1.445 },
+  { area: 'Geografia', codigo: '105780', municipio: 'Jardim', idd2021: 2.421, cpc2021: 2.670, enade2021: 1.870, enade2025: 1.445 },
+  { area: 'Geografia', codigo: '150104', municipio: 'Campo Grande', idd2021: 2.049, cpc2021: 2.975, enade2021: 2.532, enade2025: 3.445 },
+  { area: 'Geografia', codigo: '1313326', municipio: 'Campo Grande', idd2021: 2.523, cpc2021: 3.062, enade2021: 2.042 },
+  { area: 'Letras-Português e Espanhol', codigo: '89022', municipio: 'Dourados', idd2021: 1.237, cpc2021: 2.078, enade2021: 0.840, enade2025: 0.472 },
+  { area: 'Letras-Português e Espanhol', codigo: '150105', municipio: 'Campo Grande', idd2021: 1.370, cpc2021: 2.199, enade2021: 1.657, enade2025: 2.445 },
+  { area: 'Letras-Português e Inglês', codigo: '89018', municipio: 'Dourados', idd2021: 1.484, cpc2021: 2.295, enade2021: 1.190, enade2025: 0.472 },
+  { area: 'Letras-Português e Inglês', codigo: '89024', municipio: 'Cassilândia', idd2021: 0.210, cpc2021: 1.580, enade2021: 1.406, enade2025: 0.472 },
+  { area: 'Letras-Português e Inglês', codigo: '89029', municipio: 'Jardim', idd2021: 2.029, cpc2021: 2.389, enade2021: 1.873, enade2025: 1.445 },
+  { area: 'Letras-Português e Inglês', codigo: '150106', municipio: 'Campo Grande', idd2021: 1.344, cpc2021: 2.410, enade2021: 2.855, enade2025: 1.445 },
+  { area: 'Matemática', codigo: '45701', municipio: 'Cassilândia', idd2021: 1.128, cpc2021: 1.959, enade2021: 1.584, enade2025: 3.445 },
+  { area: 'Matemática', codigo: '45703', municipio: 'Nova Andradina', idd2021: 1.502, cpc2021: 2.155, enade2021: 1.181, enade2025: 2.445 },
+  { area: 'Matemática', codigo: '68313', municipio: 'Dourados', idd2021: 1.372, cpc2021: 2.368, enade2021: 1.358, enade2025: 0.472 },
+  { area: 'Pedagogia', codigo: '1104085', municipio: 'EaD', enade2025: 0.472 },
+  { area: 'Pedagogia', codigo: '113052', municipio: 'Campo Grande', idd2021: 2.562, cpc2021: 3.135, enade2021: 3.397, enade2025: 2.445 },
+  { area: 'Pedagogia', codigo: '113054', municipio: 'Maracaju', idd2021: 2.030, cpc2021: 2.354, enade2021: 1.732, enade2025: 1.445 },
+  { area: 'Pedagogia', codigo: '113056', municipio: 'Paranaíba', idd2021: 2.260, cpc2021: 3.112, enade2021: 2.527, enade2025: 2.445 },
+  { area: 'Pedagogia', codigo: '113058', municipio: 'Dourados', idd2021: 2.632, cpc2021: 3.133, enade2021: 2.656, enade2025: 2.445 },
+  { area: 'Química', codigo: '50935', municipio: 'Dourados', idd2021: 4.045, cpc2021: 3.554, enade2021: 3.142, enade2025: 1.445 },
+  { area: 'Química', codigo: '51044', municipio: 'Naviraí', idd2021: 2.303, cpc2021: 2.323, enade2021: 1.629, enade2025: 2.445 },
+  { area: 'Sistemas de Informação', codigo: '95706', municipio: 'Dourados', idd2021: 3.848, cpc2021: 3.602, enade2021: 3.564 },
+  { area: 'Direito', codigo: '17762', municipio: 'Paranaíba', idd2022: 1.540, cpc2022: 2.320, enade2022: 2.571 },
+  { area: 'Direito', codigo: '17766', municipio: 'Dourados', idd2022: 2.345, cpc2022: 2.509, enade2022: 3.286 },
+  { area: 'Turismo', codigo: '45605', municipio: 'Dourados', idd2022: 3.328, cpc2022: 3.281, enade2022: 2.686 },
+  { area: 'Direito', codigo: '68315', municipio: 'Naviraí', idd2022: 3.111, cpc2022: 2.887, enade2022: 3.241 },
+  { area: 'Ciências Econômicas', codigo: '68319', municipio: 'Ponta Porã', idd2022: 2.161, cpc2022: 2.437, enade2022: 1.292 },
+  { area: 'Ciências Contábeis', codigo: '95708', municipio: 'Ponta Porã', idd2022: 1.823, cpc2022: 2.437, enade2022: 2.442 },
+  { area: 'Administração', codigo: '113045', municipio: 'Ponta Porã', idd2022: 1.946, cpc2022: 2.208, enade2022: 2.024 },
+  { area: 'Administração', codigo: '113047', municipio: 'Maracaju', idd2022: 0.128, cpc2022: 1.755, enade2022: 1.409 },
+  { area: 'Turismo', codigo: '5000476', municipio: 'Campo Grande', idd2022: 0.900, cpc2022: 2.169, enade2022: 2.284 },
+  { area: 'Engenharia Florestal', codigo: '123562', municipio: 'Aquidauana', idd2023: 1.891, cpc2023: 2.182, enade2023: 1.399 },
+  { area: 'Zootecnia', codigo: '17735', municipio: 'Aquidauana', idd2023: 0.150, cpc2023: 1.574, enade2023: 0.401 },
+  { area: 'Agronomia', codigo: '45598', municipio: 'Aquidauana', idd2023: 1.491, cpc2023: 2.539, enade2023: 2.099 },
+  { area: 'Agronomia', codigo: '51042', municipio: 'Cassilândia', idd2023: 1.699, cpc2023: 2.578, enade2023: 2.301 },
+  { area: 'Engenharia Ambiental e Sanitária', codigo: '1117933', municipio: 'Dourados', idd2023: 0.857, cpc2023: 2.180, enade2023: 1.806 },
+  { area: 'Medicina', codigo: '1313341', municipio: 'Campo Grande', idd2023: 2.897, cpc2023: 3.215, enade2023: 3.774, enade2025: 3.445 },
+  { area: 'Engenharia de Alimentos', codigo: '1314210', municipio: 'Naviraí', idd2023: 2.924, cpc2023: 2.656, enade2023: 0.942 },
+  { area: 'Tecnologia em Gestão Ambiental', codigo: '5000475', municipio: 'Mundo Novo', idd2023: 2.994, cpc2023: 3.516, enade2023: 3.101 },
+  { area: 'Enfermagem', codigo: '17768', municipio: 'Dourados', idd2023: 2.408, cpc2023: 2.789, enade2023: 2.770 },
+];
+const E25=[
+  { area: 'Matemática', codigoArea: 702, codigo: '45701', municipio: 'Cassilândia', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 7, concluintesParticipantes: 6, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.833 },
+  { area: 'Geografia', codigoArea: 3002, codigo: '150104', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 40, concluintesParticipantes: 26, concluinteAcimaBasico: 22, percentualAcimaPadrao1: 0.846 },
+  { area: 'Ciências Sociais', codigoArea: 5402, codigo: '123588', municipio: 'Paranaíba', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 7, concluintesParticipantes: 6, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.833 },
+  { area: 'Medicina', codigoArea: 12, codigo: '1313341', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 35, concluintesParticipantes: 35, concluinteAcimaBasico: 27, percentualAcimaPadrao1: 0.771 },
+  { area: 'Matemática', codigoArea: 702, codigo: '45703', municipio: 'Nova Andradina', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 7, concluintesParticipantes: 7, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.714 },
+  { area: 'Letras-Português e Espanhol', codigoArea: 906, codigo: '150105', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 32, concluintesParticipantes: 22, concluinteAcimaBasico: 15, percentualAcimaPadrao1: 0.682 },
+  { area: 'Química', codigoArea: 1502, codigo: '51044', municipio: 'Naviraí', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 12, concluintesParticipantes: 6, concluinteAcimaBasico: 4, percentualAcimaPadrao1: 0.667 },
+  { area: 'Ciências Biológicas', codigoArea: 1602, codigo: '45715', municipio: 'Mundo Novo', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 17, concluintesParticipantes: 17, concluinteAcimaBasico: 11, percentualAcimaPadrao1: 0.647 },
+  { area: 'Ciências Biológicas', codigoArea: 1602, codigo: '50933', municipio: 'Dourados', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 27, concluintesParticipantes: 23, concluinteAcimaBasico: 17, percentualAcimaPadrao1: 0.739 },
+  { area: 'Pedagogia', codigoArea: 2001, codigo: '113052', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 28, concluintesParticipantes: 23, concluinteAcimaBasico: 17, percentualAcimaPadrao1: 0.739 },
+  { area: 'Pedagogia', codigoArea: 2001, codigo: '113056', municipio: 'Paranaíba', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 29, concluintesParticipantes: 26, concluinteAcimaBasico: 19, percentualAcimaPadrao1: 0.731 },
+  { area: 'Pedagogia', codigoArea: 2001, codigo: '113058', municipio: 'Dourados', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 26, concluintesParticipantes: 23, concluinteAcimaBasico: 17, percentualAcimaPadrao1: 0.739 },
+  { area: 'Letras-Português e Inglês', codigoArea: 905, codigo: '89029', municipio: 'Jardim', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 23, concluintesParticipantes: 16, concluinteAcimaBasico: 7, percentualAcimaPadrao1: 0.438 },
+  { area: 'Letras-Português e Inglês', codigoArea: 905, codigo: '150106', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 37, concluintesParticipantes: 27, concluinteAcimaBasico: 11, percentualAcimaPadrao1: 0.407 },
+  { area: 'Física', codigoArea: 1402, codigo: '105928', municipio: 'Dourados', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 15, concluintesParticipantes: 12, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.417 },
+  { area: 'Química', codigoArea: 1502, codigo: '50935', municipio: 'Dourados', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 5, concluintesParticipantes: 4, concluinteAcimaBasico: 2, percentualAcimaPadrao1: 0.5 },
+  { area: 'Ciências Biológicas', codigoArea: 1602, codigo: '45713', municipio: 'Ivinhema', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 8, concluintesParticipantes: 7, concluinteAcimaBasico: 4, percentualAcimaPadrao1: 0.571 },
+  { area: 'Pedagogia', codigoArea: 2001, codigo: '113054', municipio: 'Maracaju', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 19, concluintesParticipantes: 17, concluinteAcimaBasico: 10, percentualAcimaPadrao1: 0.588 },
+  { area: 'História', codigoArea: 2402, codigo: '68265', municipio: 'Amambaí', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 13, concluintesParticipantes: 12, concluinteAcimaBasico: 6, percentualAcimaPadrao1: 0.5 },
+  { area: 'Geografia', codigoArea: 3002, codigo: '105780', municipio: 'Jardim', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 19, concluintesParticipantes: 7, concluinteAcimaBasico: 4, percentualAcimaPadrao1: 0.571 },
+  { area: 'Ciências Sociais', codigoArea: 5402, codigo: '1642682', municipio: 'EaD', modalidade: 'EaD', conceito: 2, concluintesInscritos: 20, concluintesParticipantes: 15, concluinteAcimaBasico: 8, percentualAcimaPadrao1: 0.533 },
+  { area: 'Matemática', codigoArea: 702, codigo: '68313', municipio: 'Dourados', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 6, concluintesParticipantes: 5, concluinteAcimaBasico: 1, percentualAcimaPadrao1: 0.2 },
+  { area: 'Letras-Português e Inglês', codigoArea: 905, codigo: '89018', municipio: 'Dourados', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 22, concluintesParticipantes: 20, concluinteAcimaBasico: 7, percentualAcimaPadrao1: 0.35 },
+  { area: 'Letras-Português e Inglês', codigoArea: 905, codigo: '89024', municipio: 'Cassilândia', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 16, concluintesParticipantes: 13, concluinteAcimaBasico: 3, percentualAcimaPadrao1: 0.231 },
+  { area: 'Letras-Português e Espanhol', codigoArea: 906, codigo: '89022', municipio: 'Dourados', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 13, concluintesParticipantes: 10, concluinteAcimaBasico: 3, percentualAcimaPadrao1: 0.3 },
+  { area: 'Pedagogia', codigoArea: 2001, codigo: '1104085', municipio: 'EaD', modalidade: 'EaD', conceito: 1, concluintesInscritos: 8, concluintesParticipantes: 6, concluinteAcimaBasico: 2, percentualAcimaPadrao1: 0.333 },
+  { area: 'Ciências Sociais', codigoArea: 5402, codigo: '113050', municipio: 'Amambaí', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 23, concluintesParticipantes: 11, concluinteAcimaBasico: 4, percentualAcimaPadrao1: 0.364 },
+];
+const FORE=[
+  { curso: 'Medicina', campus: 'Campo Grande', area: 'Saúde e bem-estar', ano: 'Anual' },
+  { curso: 'Geografia (Licenciatura)', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
+  { curso: 'História', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
+  { curso: 'Letras (Português/Inglês/Espanhol)', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
+  { curso: 'Pedagogia', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
+  { curso: 'Letras', campus: 'Cassilândia', area: 'Educação', ano: 'Anual' },
+  { curso: 'Matemática', campus: 'Cassilândia', area: 'Educação', ano: 'Anual' },
+  { curso: 'Física', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
+  { curso: 'Letras', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
+  { curso: 'Matemática', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
+  { curso: 'Pedagogia', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
+  { curso: 'Ciências Biológicas (Licenciatura)', campus: 'Ivinhema', area: 'Educação', ano: 'Anual' },
+  { curso: 'Geografia (Licenciatura)', campus: 'Jardim', area: 'Educação', ano: 'Anual' },
+  { curso: 'Letras', campus: 'Jardim', area: 'Educação', ano: 'Anual' },
+  { curso: 'Pedagogia', campus: 'Maracaju', area: 'Educação', ano: 'Anual' },
+  { curso: 'Ciências Biológicas (Licenciatura)', campus: 'Mundo Novo', area: 'Educação', ano: 'Anual' },
+  { curso: 'Química (Licenciatura)', campus: 'Naviraí', area: 'Educação', ano: 'Anual' },
+  { curso: 'Matemática', campus: 'Nova Andradina', area: 'Educação', ano: 'Anual' },
+  { curso: 'Ciências Sociais', campus: 'Paranaíba', area: 'Educação', ano: 'Anual' },
+  { curso: 'Pedagogia', campus: 'Paranaíba', area: 'Educação', ano: 'Anual' },
+  { curso: 'Ciências Biológicas (Bacharelado)', campus: 'Campo Grande', area: 'Ciências naturais, matemática e estatística', ano: 2026 },
+  { curso: 'Ciências Biológicas (Bacharelado)', campus: 'Dourados', area: 'Ciências naturais, matemática e estatística', ano: 2026 },
+  { curso: 'Química / Química Industrial', campus: 'Dourados', area: 'Ciências naturais, matemática e estatística', ano: 2026 },
+  { curso: 'Gestão Ambiental', campus: 'Mundo Novo', area: 'Engenharia, produção e construção', ano: 2026 },
+  { curso: 'Ciência da Computação', campus: 'Dourados', area: 'Computação e TIC', ano: 2026 },
+  { curso: 'Sistemas de Informação', campus: 'Dourados', area: 'Computação e TIC', ano: 2026 },
+  { curso: 'Sistemas de Informação', campus: 'Nova Andradina', area: 'Computação e TIC', ano: 2026 },
+  { curso: 'Engenharia Ambiental e Sanitária', campus: 'Dourados', area: 'Engenharia, produção e construção', ano: 2026 },
+  { curso: 'Engenharia Civil', campus: 'Nova Andradina', area: 'Engenharia, produção e construção', ano: 2026 },
+  { curso: 'Engenharia de Alimentos', campus: 'Naviraí', area: 'Engenharia, produção e construção', ano: 2026 },
+  { curso: 'Engenharia Florestal', campus: 'Aquidauana', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2026 },
+  { curso: 'Agronomia', campus: 'Aquidauana', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
+  { curso: 'Agronomia', campus: 'Cassilândia', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
+  { curso: 'Agronomia', campus: 'Maracaju', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
+  { curso: 'Agronomia', campus: 'Mundo Novo', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
+  { curso: 'Zootecnia', campus: 'Aquidauana', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
+  { curso: 'Enfermagem', campus: 'Dourados', area: 'Saúde e bem-estar', ano: 2027 },
+  { curso: 'Fonoaudiologia', campus: 'Campo Grande', area: 'Saúde e bem-estar', ano: 2027 },
+  { curso: 'Psicologia', campus: 'Campo Grande', area: 'Ciências sociais, comunicação e informação', ano: 2027 },
+  { curso: 'Psicologia', campus: 'Coxim', area: 'Ciências sociais, comunicação e informação', ano: 2027 },
+  { curso: 'Turismo', campus: 'Campo Grande', area: 'Serviços', ano: 2027 },
+  { curso: 'Turismo', campus: 'Dourados', area: 'Serviços', ano: 2027 },
+  { curso: 'Administração', campus: 'Maracaju', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Administração', campus: 'Ponta Porã', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Administração Pública', campus: 'Campo Grande', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Ciências Contábeis', campus: 'Ponta Porã', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Ciências Econômicas', campus: 'Ponta Porã', area: 'Ciências sociais, comunicação e informação', ano: 2028 },
+  { curso: 'Direito', campus: 'Aquidauana', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito', campus: 'Bataguassu', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito', campus: 'Campo Grande', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito (Caso especial - 2 turmas)', campus: 'Cassilândia', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito', campus: 'Dourados', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito', campus: 'Jardim', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito', campus: 'Naviraí', area: 'Negócios, administração e direito', ano: 2028 },
+  { curso: 'Direito', campus: 'Paranaíba', area: 'Negócios, administração e direito', ano: 2028 },
+];
+const BENCH={
+  'Administração': { enade: 2.63, cpc: 3.23, idd: 2.83 },
+  'Agronomia': { enade: 2.81, cpc: 3.50, idd: 3.04 },
+  'Ciência da Computação': { enade: 2.20, cpc: 3.35, idd: 3.09 },
+  'Ciências Biológicas': { enade: 2.57, cpc: 3.51, idd: 2.98 },
+  'Ciências Contábeis': { enade: 2.69, cpc: 3.27, idd: 3.03 },
+  'Ciências Econômicas': { enade: 2.28, cpc: 3.29, idd: 2.80 },
+  'Ciências Sociais': { enade: 2.68, cpc: 3.52, idd: 2.97 },
+  'Direito': { enade: 2.69, cpc: 3.27, idd: 3.07 },
+  'Enfermagem': { enade: 2.63, cpc: 3.38, idd: 3.09 },
+  'Engenharia Ambiental e Sanitária': { enade: 2.77, cpc: 3.50, idd: 3.04 },
+  'Engenharia de Alimentos': { enade: 2.40, cpc: 3.35, idd: 2.88 },
+  'Engenharia Florestal': { enade: 2.66, cpc: 3.66, idd: 3.08 },
+  'Física': { enade: 2.40, cpc: 3.40, idd: 3.05 },
+  'Geografia': { enade: 2.45, cpc: 3.45, idd: 2.95 },
+  'História': { enade: 2.50, cpc: 3.51, idd: 3.13 },
+  'Letras-Português e Espanhol': { enade: 2.22, cpc: 3.26, idd: 2.66 },
+  'Letras-Português e Inglês': { enade: 2.66, cpc: 3.40, idd: 3.01 },
+  'Matemática': { enade: 2.24, cpc: 3.34, idd: 3.00 },
+  'Medicina': { enade: 2.88, cpc: 3.36, idd: 2.88 },
+  'Pedagogia': { enade: 2.35, cpc: 3.33, idd: 3.02 },
+  'Química': { enade: 2.41, cpc: 3.52, idd: 3.04 },
+  'Sistemas de Informação': { enade: 2.25, cpc: 3.29, idd: 2.98 },
+  'Tecnologia em Gestão Ambiental': { enade: 2.74, cpc: 3.32, idd: 2.76 },
+  'Turismo': { enade: 2.69, cpc: 3.24, idd: 2.65 },
+  'Zootecnia': { enade: 2.64, cpc: 3.55, idd: 2.99 },
+};
+const STATE=[
+  { ies: 'UEMS', en: [3, 2.01], idd: [3, 2.02], cp: [3, 2.57], ig: [3, 2.87] },
+  { ies: 'UFGD', en: [3, 2.56], idd: [3, 2.72], cp: [4, 3.20], ig: [4, 3.65] },
+  { ies: 'UFMS', en: [3, 2.59], idd: [3, 2.36], cp: [4, 3.16], ig: [4, 3.58] },
+];
+const GRAU={
+  '45711': 'Licenciatura',
+  '113050': 'Licenciatura',
+  '68265': 'Licenciatura',
+  '45713': 'Licenciatura',
+  '45715': 'Licenciatura',
+
+  '50933': 'Licenciatura',
+  '123588': 'Licenciatura',
+  '105780': 'Licenciatura',
+  '105928': 'Licenciatura',
+  '89022': 'Licenciatura',
+  '150105': 'Licenciatura',
+  '89018': 'Licenciatura',
+  '89024': 'Licenciatura',
+  '89029': 'Licenciatura',
+  '150106': 'Licenciatura',
+  '45701': 'Licenciatura',
+  '45703': 'Licenciatura',
+  '68313': 'Licenciatura',
+  '113052': 'Licenciatura',
+  '113054': 'Licenciatura',
+  '113056': 'Licenciatura',
+  '113058': 'Licenciatura',
+  '1104085': 'Licenciatura',
+  '50935': 'Licenciatura',
+  '51044': 'Licenciatura',
+  '95706': 'Bacharelado',
+  '1190630': 'Bacharelado',
+  '1190631': 'Bacharelado',
+  '1265863': 'Bacharelado',
+  '1313326': 'Bacharelado',
+  '68321': 'Bacharelado',
+  '150102': 'Licenciatura',
+  '1642682': 'Licenciatura',
+  '17762': 'Bacharelado',
+  '17766': 'Bacharelado',
+  '68315': 'Bacharelado',
+  '68319': 'Bacharelado',
+  '95708': 'Bacharelado',
+  '113045': 'Bacharelado',
+  '113047': 'Bacharelado',
+  '123562': 'Bacharelado',
+  '1117933': 'Bacharelado',
+  '1313341': 'Bacharelado',
+  '17735': 'Bacharelado',
+  '45598': 'Bacharelado',
+  '51042': 'Bacharelado',
+  '45605': 'Bacharelado',
+  '5000476': 'Bacharelado',
+  '5000475': 'Tecnológico',
+  '1314210': 'Bacharelado',
+  '17768': 'Bacharelado',
+  '150104': 'Licenciatura',
+};
+const INST={
+  ig: 2.87,
+  enade: 2.01,
+  idd: 2.02,
+  cpc: 2.57,
+};
+</script>
+<script>
+const COL={1:'#DC2626',2:'#F87171',3:'#EAB308',4:'#4ADE80',5:'#16A34A'};
+const NAME={1:'Não atende',2:'Insuficiente',3:'Suficiente',4:'Bom',5:'Muito bom'};
+const RANGE={1:'0,000 a 0,944',2:'0,945 a 1,944',3:'1,945 a 2,944',4:'2,945 a 3,944',5:'3,945 a 5,000'};
+const ink=n=>n==3||n==4?'#0f172a':'#fff';
+const fmt=(n,d=2)=>Number(n).toFixed(d).replace('.',',');
+const $=id=>document.getElementById(id);
+const rng=v=>v==null?null:v<0.945?1:v<1.945?2:v<2.945?3:v<3.945?4:5;
+const latest=(r,p,max)=>{for(const y of [2025,2024,2023,2022,2021]){if(y>max)continue;const v=r[p+y];if(v!=null)return v}return null};
+const clean=a=>a.replace(' (extinto)','').replace(' (em extinção)','').trim();
+const cname=(a,c)=>a+(GRAU[c]?` (${GRAU[c]})`:'');
+const opts=(arr,first)=>`<option value="">${first}</option>`+arr.map(x=>`<option>${x}</option>`).join('');
+const pair=(r,txt,big)=>`<span class="bp${big?' lg':''}"><b style="background:${COL[r]};color:${ink(r)}">${r}</b><i>${txt}</i></span>`;
+const stat=r=>r==null?'<span class="st" style="background:#94a3b8;color:#fff">S/D</span>':`<span class="st" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span>`;
+function cb(v,nv){
+  if(v==null) return '<span class="bp nd"><i>-</i></span>';
+  const r=rng(v), d=nv==null?null:v-nv;
+  const a=d==null?'':d>0?'<em class="up">▲</em>':d<0?'<em class="down">▼</em>':'<em>=</em>';
+  return `<span class="bp" title="Média nacional: ${nv==null?'sem referência':fmt(nv)}"><b style="background:${COL[r]};color:${ink(r)}">${r}</b><i>${fmt(v,3)}${a}</i></span>`;
+}
+const ord=(a,b)=>a.localeCompare(b,'pt-BR');
+const sortArrow=(sel,col,dir)=>sel.forEach(th=>{th.querySelector('span').textContent=th.dataset.s===col?(dir>0?'↑':'↓'):'↕'});
+
+/* ---------- Tab 1 ---------- */
+const R1=COURSES.map(r=>{const en=latest(r,'enade',2023),cp=latest(r,'cpc',2023),id=latest(r,'idd',2023);return {...r,en,cp,id,fn:rng(cp)??rng(en)}}).filter(r=>r.en!=null||r.cp!=null||r.id!=null);
+const ativo=r=>!r.area.includes('extinto')&&!r.area.includes('extinção');
+function tags(list){const m={};list.forEach(r=>{(m[cname(r.area,r.codigo)]??=new Set()).add(r.municipio)});
+  return Object.keys(m).sort(ord).map(k=>`<span title="Unidade Universitária: ${[...m[k]].join(', ')}">${k}</span>`).join('')}
+(function(){
+  const hi=R1.filter(r=>r.fn>=4), cr=R1.filter(r=>r.fn!=null&&r.fn<=2), p=n=>Math.round(n/R1.length*100);
+  const I=INST, ig=rng(I.ig);
+  $('t1-cards').innerHTML=`
+   <div class="card kpi"><div class="linha ind" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="rot">Índice Geral de Cursos (IGC)</div><span class="ano">Média oficial UEMS</span></div>
+     <div style="margin-top:14px">${pair(ig,fmt(I.ig),true)}</div>
+     <div class="mini"><div><span>ENADE</span>${pair(rng(I.enade),fmt(I.enade))}</div><div><span>IDD</span>${pair(rng(I.idd),fmt(I.idd))}</div><div><span>CPC</span>${pair(rng(I.cpc),fmt(I.cpc))}</div></div></div>
+   <div class="card kpi"><span class="pct" style="background:${COL[5]}">${p(hi.length)}%</span><div class="rot">Conceitos 4 e 5 CPC</div>
+     <div class="val">${hi.length} <small>cursos</small></div><div class="sep"><div class="rot" style="color:#15803d">Cursos na faixa</div><div class="tags">${tags(hi)}</div></div></div>
+   <div class="card kpi"><span class="pct" style="background:${COL[1]}">${p(cr.length)}%</span><div class="rot">Conceitos 1 e 2 CPC</div>
+     <div class="val">${cr.length} <small>cursos</small></div><div class="sep"><div class="rot" style="color:#b91c1c">Cursos na faixa</div><div class="tags">${tags(cr)}</div></div></div>`;
+  // distribuição ENADE
+  const cnt={1:0,2:0,3:0,4:0,5:0};let tot=0;
+  R1.filter(ativo).forEach(r=>{const g=rng(r.en);if(g){cnt[g]++;tot++}});
+  $('t1-dist').innerHTML=dist(cnt,tot,true);
+  pie('t1-pie',cnt,tot);
+  // campus
+  const m={};R1.filter(r=>ativo(r)&&r.municipio!=='Amambai').forEach(r=>{const g=rng(r.en);if(!g)return;(m[r.municipio]??={s:0,c:0});m[r.municipio].s+=g;m[r.municipio].c++});
+  $('t1-campus').innerHTML=Object.entries(m).map(([k,v])=>({k,v:v.s/v.c,c:v.c})).sort((a,b)=>b.v-a.v)
+    .map(o=>`<div class="hb"><div class="n">${o.k}<small>${o.c} cursos</small></div><div class="t"><div style="width:${o.v/5*100}%">${fmt(o.v)}</div></div></div>`).join('');
+  $('t1-est').innerHTML=STATE.map(d=>`<tr><td class="un">${d.ies}</td>${[d.en,d.idd,d.cp,d.ig].map(x=>`<td class="c">${pair(x[0],fmt(x[1]))}</td>`).join('')}</tr>`).join('');
+  $('leg1').innerHTML=[1,2,3,4,5].map(n=>`<span style="--c:${COL[n]}">${NAME[n]}: ${RANGE[n]}</span>`).join('');
+})();
+function dist(cnt,tot,faixa){return [5,4,3,2,1].map(i=>`<div><span class="l"><b style="background:${COL[i]};color:${ink(i)}">${i}</b><span>${NAME[i]}${faixa?`<small style="display:block;font-size:10px;color:var(--mudo);font-weight:700">${RANGE[i]}</small>`:''}</span></span><span class="r">${tot?Math.round(cnt[i]/tot*100):0}%<small>${cnt[i]} cursos</small></span></div>`).join('')}
+function pie(id,cnt,tot){new Chart($(id),{type:'pie',data:{labels:[1,2,3,4,5].map(i=>NAME[i]),datasets:[{data:[1,2,3,4,5].map(i=>cnt[i]),backgroundColor:[1,2,3,4,5].map(i=>COL[i]),borderColor:'#fff',borderWidth:3}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>`${t.label}: ${tot?Math.round(t.raw/tot*100):0}% dos cursos (${t.raw})`}}}}})}
+
+let s1={col:'cp',dir:-1}, l1=[];
+$('f1c').innerHTML=opts([...new Set(R1.map(r=>cname(r.area,r.codigo)))].sort(ord),'Todos');
+$('f1u').innerHTML=opts([...new Set(R1.map(r=>r.municipio))].sort(ord),'Todas');
+function render1(){
+  const fc=$('f1c').value,fg=$('f1g').value,fu=$('f1u').value,fs=$('f1s').value;
+  l1=R1.filter(r=>(!fc||cname(r.area,r.codigo)===fc)&&(!fg||GRAU[r.codigo]===fg)&&(!fu||r.municipio===fu)&&
+    (!fs||(fs==='BOM'&&r.fn>=4)||(fs==='SUF'&&r.fn===3)||(fs==='INS'&&r.fn!=null&&r.fn<=2)));
+  l1.sort((a,b)=>{const x=a[s1.col]??-1,y=b[s1.col]??-1;return x!==y?s1.dir*(x-y):ord(a.area,b.area)});
+  $('c1').innerHTML=`Exibindo <b>${l1.length}</b> de ${R1.length}`;
+  $('b1').innerHTML=l1.map(r=>{const b=BENCH[clean(r.area)]||{};
+    return `<tr><td><b class="nm">${cname(r.area,r.codigo)}</b><span class="cod">Cód: ${r.codigo}<span class="mo"> · ${r.municipio}</span></span></td><td class="un hm">${r.municipio}</td>
+    <td class="c">${cb(r.en,b.enade)}</td><td class="c">${cb(r.id,b.idd)}</td><td class="c">${cb(r.cp,b.cpc)}</td><td class="c hm">${stat(r.fn)}</td></tr>`}).join('');
+  sortArrow(document.querySelectorAll('#p1 th[data-s]'),s1.col,-s1.dir);
+}
+document.querySelectorAll('#p1 th[data-s]').forEach(th=>th.onclick=()=>{s1=s1.col===th.dataset.s?{col:s1.col,dir:-s1.dir}:{col:th.dataset.s,dir:-1};render1()});
+['f1c','f1g','f1u','f1s'].forEach(i=>$(i).onchange=render1);
+$('l1').onclick=()=>{['f1c','f1g','f1u','f1s'].forEach(i=>$(i).value='');render1()};
+render1();
+
+/* ---------- Tab 2 ---------- */
+let s2={col:'conceito',dir:1}, l2=[], pie2=false;
+$('f2a').innerHTML=opts([...new Set(E25.map(d=>d.area))].sort(ord),'Todos');
+$('f2u').innerHTML=opts([...new Set(E25.map(d=>d.municipio))].sort(ord),'Todas');
+const pc=p=>p>=.7?'#16A34A':p>=.5?'#EAB308':'#DC2626';
+(function(){
+  const c={1:0,2:0,3:0,4:0,5:0};E25.forEach(d=>c[d.conceito]++);const t=E25.length,bom=c[4]+c[5],ins=c[1]+c[2],p=n=>Math.round(n/t*100);
+  $('t2-kpi').innerHTML=`
+   <div class="card kpi"><span class="pct" style="background:var(--navy)">ENADE 2025</span><div class="rot">Cursos avaliados</div><div class="val">${t} <small>cursos</small></div></div>
+   <div class="card kpi"><span class="pct" style="background:${COL[5]}">${p(bom)}%</span><div class="rot">Conceitos 4 e 5</div><div class="val">${bom} <small>cursos</small></div></div>
+   <div class="card kpi"><span class="pct" style="background:${COL[1]}">${p(ins)}%</span><div class="rot">Conceitos 1 e 2</div><div class="val">${ins} <small>cursos</small></div></div>`;
+  $('t2-dist').innerHTML=dist(c,t,false);
+  window.build2=()=>{if(!pie2){pie('t2-pie',c,t);pie2=true}};
+})();
+function render2(){
+  const a=$('f2a').value,u=$('f2u').value,c=$('f2c').value;
+  l2=E25.filter(d=>(!a||d.area===a)&&(!u||d.municipio===u)&&(!c||d.conceito===+c));
+  const k={area:d=>d.area,municipio:d=>d.municipio,conceito:d=>d.conceito,pct:d=>d.percentualAcimaPadrao1};
+  l2.sort((x,y)=>{const f=k[s2.col],p=f(x),q=f(y);return s2.dir*(typeof p==='string'?ord(p,q):p-q)});
+  $('c2').innerHTML=`Exibindo <b>${l2.length}</b> de ${E25.length}`;
+  $('b2').innerHTML=l2.map(d=>{const g=GRAU[d.codigo]?` (${GRAU[d.codigo]})`:'',cl=pc(d.percentualAcimaPadrao1);
+    return `<tr><td><b class="nm">${d.area}${g}</b><span class="cod">Cód: ${d.codigo} · ${d.modalidade}<span class="mo"> · ${d.municipio}</span></span></td><td class="un hm">${d.municipio}</td>
+    <td class="c"><span class="cq" style="background:${COL[d.conceito]};color:${ink(d.conceito)}">${d.conceito}</span></td><td class="c hm">${stat(d.conceito)}</td>
+    <td class="c hm"><b>${d.concluintesInscritos}</b></td>
+    <td class="c"><b>${d.concluintesParticipantes}</b><span class="cod">(${Math.round(d.concluintesParticipantes/d.concluintesInscritos*100)}%)</span></td>
+    <td class="c hm"><b>${d.concluinteAcimaBasico}</b></td>
+    <td class="c"><b style="color:${cl}">${fmt(d.percentualAcimaPadrao1*100,1)}%</b><div class="pb"><div style="width:${d.percentualAcimaPadrao1*100}%;background:${cl}"></div></div></td></tr>`}).join('');
+  sortArrow(document.querySelectorAll('#p2 th[data-s]'),s2.col,s2.dir);
+}
+document.querySelectorAll('#p2 th[data-s]').forEach(th=>th.onclick=()=>{s2=s2.col===th.dataset.s?{col:s2.col,dir:-s2.dir}:{col:th.dataset.s,dir:1};render2()});
+['f2a','f2u','f2c'].forEach(i=>$(i).onchange=render2);
+$('l2').onclick=()=>{['f2a','f2u','f2c'].forEach(i=>$(i).value='');render2()};
+render2();
+
+/* ---------- Tab 3 ---------- */
+const YC={Anual:['#f3e8ff','#581c87'],'2026':['#dbeafe','#1e3a8a'],'2027':['#d1fae5','#064e3b'],'2028':['#fef3c7','#78350f']};
+let l3=FORE;
+(function(){
+  const n=k=>FORE.filter(f=>String(f.ano)===k).length;
+  const defs=[['Anual','Contínuo','Anual','Licenciaturas e Medicina'],['2026','Ano II','2026','Naturais, Tecnologia da Informação e Comunicação e Engenharias'],['2027','Ano III','2027','Agrárias, Saúde e Serviços'],['2028','Ano I','2028','Sociais Aplicadas e Humanas']];
+  $('t3-cards').innerHTML=defs.map(([k,p,v,d])=>`<div class="card kpi fc" style="border-color:${YC[k][0]}"><span class="pill" style="background:${YC[k][0]};color:${YC[k][1]}">${p}</span>
+    <div class="val" style="color:${YC[k][1]}">${v}</div><div class="var" style="text-transform:uppercase;font-weight:800;color:var(--texto)">${d}</div>
+    <div class="sep" style="border-top-color:${YC[k][0]}"><b>${n(k)}</b><span>cursos</span></div></div>`).join('');
+})();
+function render3(){
+  const y=$('f3y').value;l3=FORE.filter(f=>!y||String(f.ano)===y);
+  $('c3').innerHTML=`Exibindo <b>${l3.length}</b> de ${FORE.length}`;
+  $('b3').innerHTML=l3.map(f=>{const k=String(f.ano);return `<tr><td><b class="nm">${f.curso}</b><span class="cod mo">${f.area}</span></td><td class="un">${f.campus}</td><td class="hm">${f.area}</td>
+    <td class="c"><span class="yb" style="background:${YC[k][0]};color:${YC[k][1]}">${k}</span></td></tr>`}).join('');
+}
+$('f3y').onchange=render3;render3();
+
+/* ---------- Tab 4: Evolução Conceito ---------- */
+const Y=[1999,2004,2005,2008,2010,2011,2013,2014,2015,2016,2017,2019,2021,2023,2025];
+const D=[
+{c:'Medicina',u:'Campo Grande',g:'Bacharelado',
+ CC:{2023:4},ENADE:{2023:4,2025:4},CPC:{2023:4},IDD:{2023:3,2025:'SC'}},
+{c:'Pedagogia',u:'Campo Grande',g:'Licenciatura',
+ CC:{2011:4,2015:4,2023:5},ENADE:{2011:4,2014:4,2017:4,2021:4,2025:3},CPC:{2011:4,2014:4,2017:4,2021:4},IDD:{2011:'SC',2014:'SC',2017:3,2021:3,2025:'SC'}},
+{c:'Ciência da Computação',u:'Dourados',g:'Bacharelado',
+ CC:{1999:'C',2005:'CS',2010:2,2013:4,2019:3},ENADE:{2008:3,2011:3,2014:2,2017:2,2021:3},CPC:{2008:3,2011:3,2014:3,2017:3,2021:4},IDD:{2008:3,2011:'SC',2014:'SC',2017:2,2021:3}},
+{c:'Agronomia',u:'Aquidauana',g:'Bacharelado',
+ CC:{2008:'CB',2013:4,2023:4},ENADE:{2010:3,2013:3,2016:3,2019:3,2023:3},CPC:{2010:3,2013:4,2016:3,2019:3,2023:3},IDD:{2010:'SC',2013:'SC',2016:3,2019:3,2023:2}}
+];
+const lastNum=o=>{const k=Object.keys(o).map(Number).filter(y=>typeof o[y]==='number').sort((a,b)=>a-b);const y=k[k.length-1];return y?{y,v:o[y]}:null};
+function cell(v){
+  if(v==null) return '';
+  if(v==='SC') return '<span class="c sc">SC</span>';
+  if(COL[v]) return `<span class="c" style="background:${COL[v]};color:${ink(v)}">${v}</span>`;
+  return `<span class="l">${v}</span>`;
+}
+$('leg').innerHTML=
+  [1,2,3,4,5].map(n=>`<span style="--c:${COL[n]}">${n} ${NAME[n]}</span>`).join('')+
+  '<span style="--c:#e2e8f0">SC — sem conceito</span><span style="--c:#f1f5f9">Letra — avaliação antiga</span>';
+function calcFinal(d){
+  const cc=lastNum(d.CC);
+  const en=cc?lastNum(Object.fromEntries(Object.entries(d.ENADE).filter(([y])=>+y<=cc.y))):null;
+  return {cc,en,v:cc&&en?0.6*cc.v+0.4*en.v:null};
+}
+function final(d){
+  const {cc,en}=calcFinal(d);
+  if(!cc||!en){
+    const f=!cc?'CC numérico':'ENADE até '+cc.y;
+    return `<div class="card ind"><span class="nome">Conceito final</span><div class="num">—</div><p class="vazio" style="margin-top:12px">Indisponível: falta ${f}.</p></div>`;
+  }
+  const v=0.6*cc.v+0.4*en.v, r=Math.min(5,Math.max(1,Math.round(v)));
+  return `<div class="card ind"><span class="nome">Conceito final</span>
+    <div class="num">${fmt(v)}</div>
+    <span class="badge" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span>
+    <div class="barra"><div class="fill" style="width:${v/5*100}%;background:${COL[r]}"></div></div>
+    <small>60% × CC ${cc.v} (${cc.y}) + 40% × ENADE ${en.v} (${en.y})</small></div>`;
+}
+function curso(d){
+  const Yc=Y.filter(y=>['CC','ENADE','CPC','IDD'].some(k=>d[k][y]!=null));
+  const rows=['CC','ENADE','CPC','IDD'].map(k=>
+    `<tr data-indicator="${k}"${k==='CC'?' class="cc"':''}><td class="ind-l">${k}</td>${Yc.map(y=>`<td class="a">${cell(d[k][y])}</td>`).join('')}</tr>`).join('');
+  return `<section class="curso"><h2>${d.c}</h2>
+    <div class="ident"><span><b>Grau:</b> ${d.g}</span><span><b>Unidade:</b> ${d.u}</span><span><b>Código INEP:</b> —</span></div>
+    <div class="grid">${final(d)}
+      <div class="card"><h3>Conceitos por ano</h3><div class="tabela"><table>
+        <thead><tr><th>Indicador</th>${Yc.map(y=>`<th class="a">${y}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>
+    </div></section>`;
+}
+let ind='all', list=D;
+function csv4(){
+  const val=v=>v==null?'':String(v);
+  const head=['Unidade','Curso','Grau','Indicador',...Y,'Conceito final'];
+  const rows=[];
+  list.forEach(d=>{
+    const {v:fv}=calcFinal(d);
+    const fin=fv==null?'':fmt(fv);
+    ['CC','ENADE','CPC','IDD'].filter(k=>ind==='all'||k===ind).forEach(k=>
+      rows.push([d.u,d.c,d.g,k,...Y.map(y=>val(d[k][y])),k==='CC'?fin:'']));
+  });
+  return [head,...rows];
+}
+const sel={fu:'u',fc:'c',fg:'g'};
+Object.entries(sel).forEach(([id,k])=>{
+  const s=$(id);
+  s.innerHTML='<option value="">Todos</option>'+[...new Set(D.map(d=>d[k]))].map(x=>`<option>${x}</option>`).join('');
+  s.onchange=render4;
+});
+function render4(){
+  const f=Object.entries(sel).map(([id,k])=>[k,$(id).value]);
+  list=D.filter(d=>f.every(([k,v])=>!v||d[k]===v));
+  $('courses').innerHTML=list.length?list.map(curso).join(''):'<p class="vazio" style="margin-top:26px">Nenhum curso encontrado.</p>';
+  applyInd();
+}
+function applyInd(){
+  document.querySelectorAll('[data-indicator]').forEach(r=>r.style.display=(ind==='all'||r.dataset.indicator===ind)?'':'none');
+}
+$('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));
+  ind=b.dataset.f; applyInd();
+});
+render4();
+
+/* ---------- Abas ---------- */
+let aba=1;
+const SLUG={1:'resultados-oficiais',2:'enade-2025',3:'previsao-enade',4:'evolucao-conceito'};
+document.querySelectorAll('#abas button').forEach(b=>b.onclick=()=>{
+  aba=+b.dataset.t;
+  document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('ativa',x===b));
+  document.querySelectorAll('section.pagina').forEach(s=>s.classList.toggle('ativa',s.id==='p'+aba));
+  if(aba===2) build2();
+  aviso('');
+});
+
+/* ---------- Exportar ---------- */
+const aviso=t=>{$('aviso-exp').textContent=t};
+async function salvar(filename,data){
+  const d=window.claude&&claude.use?await claude.use('downloads'):null;
+  if(d){
+    try{await d.save({filename,data});aviso('Arquivo salvo.');}
+    catch(e){aviso(e&&e.code==='declined'?'Exportação cancelada.':'Não foi possível salvar o arquivo aqui.');}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function tabelaCsv(){
+  if(aba===4) return csv4();
+  if(aba===1) return [['Curso','Código','Unidade','Grau','ENADE','IDD','CPC','Faixa','Status'],
+    ...l1.map(r=>[r.area,r.codigo,r.municipio,GRAU[r.codigo]||'',r.en==null?'':fmt(r.en,3),r.id==null?'':fmt(r.id,3),r.cp==null?'':fmt(r.cp,3),r.fn??'',r.fn?NAME[r.fn]:'S/D'])];
+  if(aba===2) return [['Curso','Código','Unidade','Modalidade','Conceito','Inscritos','Participantes','Acima do básico','% acima padrão 1'],
+    ...l2.map(d=>[d.area,d.codigo,d.municipio,d.modalidade,d.conceito,d.concluintesInscritos,d.concluintesParticipantes,d.concluinteAcimaBasico,fmt(d.percentualAcimaPadrao1*100,1)])];
+  return [['Curso','Unidade','Área (CineBrasil)','Ano previsto'],...l3.map(f=>[f.curso,f.campus,f.area,f.ano])];
+}
+function csv(){
+  const q=s=>/[;"\n]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':s;
+  return '﻿'+tabelaCsv().map(r=>r.map(x=>q(String(x))).join(';')).join('\r\n');
+}
+async function pdf(){
+  if(!window.html2canvas||!window.jspdf){window.print();return;}
+  aviso('Gerando PDF…');
+  const alvo=document.querySelector('section.pagina.ativa');
+  const cv=await html2canvas(alvo,{scale:2,backgroundColor:'#f8fafc'});
+  const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});
+  const W=190,pageH=277,h=cv.height*W/cv.width;
+  const img=cv.toDataURL('image/jpeg',0.92);
+  for(let y=0;y<h;y+=pageH){ if(y) doc.addPage(); doc.addImage(img,'JPEG',10,10-y,W,h); }
+  await salvar('portal-indicadores-'+SLUG[aba]+'.pdf',doc.output('blob'));
+}
+document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',async()=>{
+  $('menu-exp').open=false;
+  if(b.dataset.exp==='csv') await salvar('portal-indicadores-'+SLUG[aba]+'.csv',csv());
+  else await pdf();
+}));
+</script>
+</body>
+</html>
+
+</body></html>

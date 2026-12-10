@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Portal de Indicadores de Ensino — SINAES/UEMS",
+  title: "Portal de Indicadores de Ensino — UEMS",
   description:
-    "Monitoramento Estratégico Institucional para Gestão de Qualidade. Portal de Indicadores de Ensino SINAES UEMS.",
+    "Monitoramento Estratégico Institucional para Gestão de Qualidade. Portal de Indicadores de Ensino UEMS.",
   keywords: ["SINAES", "UEMS", "ENADE", "IDD", "CPC", "IGC", "Indicadores", "Ensino Superior"],
   icons: {
     icon: "https://www.uems.br/favicon.ico",

@@ -1,42 +1,12 @@
+/** Previsão dos ciclos 2027 e 2028 (2026 está em enade-2026-data.ts). */
 export interface ForecastItem {
   curso: string;
   campus: string;
   area: string;
-  ano: string | number;
+  ano: 2027 | 2028;
 }
 
 export const forecastData: ForecastItem[] = [
-  { curso: 'Medicina', campus: 'Campo Grande', area: 'Saúde e bem-estar', ano: 'Anual' },
-  { curso: 'Geografia (Licenciatura)', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
-  { curso: 'História', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
-  { curso: 'Letras (Português/Inglês/Espanhol)', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
-  { curso: 'Pedagogia', campus: 'Campo Grande', area: 'Educação', ano: 'Anual' },
-  { curso: 'Letras', campus: 'Cassilândia', area: 'Educação', ano: 'Anual' },
-  { curso: 'Matemática', campus: 'Cassilândia', area: 'Educação', ano: 'Anual' },
-  { curso: 'Física', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
-  { curso: 'Letras', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
-  { curso: 'Matemática', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
-  { curso: 'Pedagogia', campus: 'Dourados', area: 'Educação', ano: 'Anual' },
-  { curso: 'Ciências Biológicas (Licenciatura)', campus: 'Ivinhema', area: 'Educação', ano: 'Anual' },
-  { curso: 'Geografia (Licenciatura)', campus: 'Jardim', area: 'Educação', ano: 'Anual' },
-  { curso: 'Letras', campus: 'Jardim', area: 'Educação', ano: 'Anual' },
-  { curso: 'Pedagogia', campus: 'Maracaju', area: 'Educação', ano: 'Anual' },
-  { curso: 'Ciências Biológicas (Licenciatura)', campus: 'Mundo Novo', area: 'Educação', ano: 'Anual' },
-  { curso: 'Química (Licenciatura)', campus: 'Naviraí', area: 'Educação', ano: 'Anual' },
-  { curso: 'Matemática', campus: 'Nova Andradina', area: 'Educação', ano: 'Anual' },
-  { curso: 'Ciências Sociais', campus: 'Paranaíba', area: 'Educação', ano: 'Anual' },
-  { curso: 'Pedagogia', campus: 'Paranaíba', area: 'Educação', ano: 'Anual' },
-  { curso: 'Ciências Biológicas (Bacharelado)', campus: 'Campo Grande', area: 'Ciências naturais, matemática e estatística', ano: 2026 },
-  { curso: 'Ciências Biológicas (Bacharelado)', campus: 'Dourados', area: 'Ciências naturais, matemática e estatística', ano: 2026 },
-  { curso: 'Química / Química Industrial', campus: 'Dourados', area: 'Ciências naturais, matemática e estatística', ano: 2026 },
-  { curso: 'Gestão Ambiental', campus: 'Mundo Novo', area: 'Engenharia, produção e construção', ano: 2026 },
-  { curso: 'Ciência da Computação', campus: 'Dourados', area: 'Computação e TIC', ano: 2026 },
-  { curso: 'Sistemas de Informação', campus: 'Dourados', area: 'Computação e TIC', ano: 2026 },
-  { curso: 'Sistemas de Informação', campus: 'Nova Andradina', area: 'Computação e TIC', ano: 2026 },
-  { curso: 'Engenharia Ambiental e Sanitária', campus: 'Dourados', area: 'Engenharia, produção e construção', ano: 2026 },
-  { curso: 'Engenharia Civil', campus: 'Nova Andradina', area: 'Engenharia, produção e construção', ano: 2026 },
-  { curso: 'Engenharia de Alimentos', campus: 'Naviraí', area: 'Engenharia, produção e construção', ano: 2026 },
-  { curso: 'Engenharia Florestal', campus: 'Aquidauana', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2026 },
   { curso: 'Agronomia', campus: 'Aquidauana', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
   { curso: 'Agronomia', campus: 'Cassilândia', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },
   { curso: 'Agronomia', campus: 'Maracaju', area: 'Agricultura, silvicultura, pesca e veterinária', ano: 2027 },

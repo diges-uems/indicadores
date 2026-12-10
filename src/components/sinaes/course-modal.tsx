@@ -1,18 +1,14 @@
 'use client';
 
 import { useMemo } from 'react';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/dialog';
 import { processCourseData, getCourseName, getCleanArea, type ProcessedCourseData } from '@/lib/sinaes/use-course-data';
-import { grauMap } from '@/data/grau-map';
 import { nationalBenchmarks } from '@/data/national-benchmarks';
 import { convertToRange } from '@/lib/sinaes/converters';
-import { statusConfig } from '@/lib/sinaes/status-config';
-import { Printer, X } from 'lucide-react';
+import { statusColors } from '@/lib/sinaes/status-config';
+import { fmt, ink } from '@/lib/sinaes/format';
+import { MODAL_CLASS } from './section-modal';
+import s from './ciclo-tab.module.css';
 
 interface CourseModalProps {
   codigo: string | null;
@@ -30,82 +26,45 @@ function ComparisonCard({
   n: number | null | undefined;
 }) {
   if (v == null) {
-    return (
-      <div className="bg-slate-50 rounded-xl p-4 border text-center text-xs font-black uppercase text-slate-500 flex items-center justify-center break-inside-avoid">
-        {title} Indisponível
-      </div>
-    );
+    return <div className={`${s.cmp} ${s.nd}`}>{title} indisponível</div>;
   }
-
   const d = n != null ? v - n : 0;
-  const isP = d >= 0;
-  const faixa = convertToRange(v);
-  const faixaClass = statusConfig[faixa ?? 0]?.cl || 'bg-slate-400';
-
+  const pos = d >= 0;
+  const f = convertToRange(v) ?? 1;
   return (
-    <div className="bg-white rounded-2xl p-6 border border-slate-300 shadow-sm relative overflow-hidden break-inside-avoid">
-      <div className="flex justify-between items-start mb-4">
-        <h4 className="text-xs font-black uppercase text-slate-500 tracking-widest">
-          {title}
-        </h4>
+    <div className={s.cmp}>
+      <div className={s.top}>
+        <h4>{title}</h4>
         {n != null ? (
-          <span
-            className={`inline-block ${
-              isP ? 'text-green-800 bg-green-100' : 'text-red-800 bg-red-100'
-            } px-2 py-0.5 rounded shadow-sm border font-black text-[10px] uppercase`}
-          >
-            {isP ? '↑' : '↓'} {Math.abs(d).toFixed(2)} vs Nac.
+          <span className={`${s.dl} ${pos ? s.p : s.n}`}>
+            {pos ? '↑' : '↓'} {fmt(Math.abs(d))} vs Nac.
           </span>
         ) : (
-          <span className="text-[10px] font-black text-slate-500 uppercase">
-            Sem Ref.
-          </span>
+          <span className={`${s.dl} ${s.s}`}>Sem ref.</span>
         )}
       </div>
-      <div className="flex justify-between items-end mb-2">
-        <div className="flex flex-col items-start gap-1">
-          <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-            Contínuo
-          </span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-4xl font-black text-slate-900" title="Nota Contínua">
-              {v.toFixed(3)}
-            </span>
-            <span className="text-sm font-black text-slate-400">/ 5.0</span>
+      <div className={s.mid}>
+        <div>
+          <small>Contínuo</small>
+          <div className={s.big} title="Nota contínua">
+            {fmt(v, 3)}
+            <span>/ 5,0</span>
           </div>
         </div>
-        <div className="text-right flex flex-col items-center">
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">
-            Conceito
-          </p>
-          <div
-            className={`flex items-center justify-center w-10 h-10 rounded-2xl text-white font-black text-2xl shadow-lg border border-white/20 ${faixaClass}`}
-          >
-            {faixa}
+        <div>
+          <small>Conceito</small>
+          <div className={s.cqb} style={{ background: statusColors[f], color: ink(f) }}>
+            {f}
           </div>
         </div>
       </div>
-      <div className="h-2 bg-slate-200 rounded-full mt-4 overflow-hidden relative w-full">
-        <div
-          className={`absolute top-0 left-0 h-full ${faixaClass}`}
-          style={{ width: `${(v / 5) * 100}%` }}
-        />
-        {n != null && (
-          <div
-            className="absolute top-[-2px] bottom-[-2px] w-1.5 bg-slate-900 rounded-full shadow-md z-10 border border-white"
-            style={{ left: `${(n / 5) * 100}%` }}
-          />
-        )}
+      <div className={s.bar}>
+        <i style={{ width: `${(v / 5) * 100}%`, background: statusColors[f] }} />
+        {n != null && <u style={{ left: `${(n / 5) * 100}%` }} />}
       </div>
-      <div className="flex justify-between mt-2">
-        <span className="text-[10px] font-black text-slate-500 uppercase">
-          Seu Curso
-        </span>
-        {n != null && (
-          <span className="text-[10px] font-black text-slate-500 uppercase">
-            Média Nac. ({n.toFixed(2)})
-          </span>
-        )}
+      <div className={s.lab}>
+        <span>Seu curso</span>
+        {n != null && <span>Média Nac. ({fmt(n)})</span>}
       </div>
     </div>
   );
@@ -133,46 +92,24 @@ function HistoricalRow({
 
   return (
     <tr>
-      <td className="font-black py-5 px-10 uppercase text-sm text-slate-950 text-left">
-        {label}
-      </td>
-      {values.map((v, idx) => {
-        const faixa = v != null ? convertToRange(v) : null;
-        const faixaClass = faixa != null ? statusConfig[faixa]?.cl || '' : '';
-        const textColor =
-          faixa === 3 || faixa === 4 ? 'text-slate-950' : 'text-white';
-
+      <td>{label}</td>
+      {values.map((v, i) => {
+        const f = v != null ? convertToRange(v) ?? 1 : null;
         return (
-          <td
-            key={idx}
-            className={`py-3 px-1 sm:py-5 sm:px-3 ${idx >= 3 ? 'bg-slate-200' : ''}`}
-          >
-            <span
-              className={`inline-block px-1.5 py-1 sm:px-3 sm:py-1.5 rounded-lg font-black text-sm border border-slate-300 ${
-                v != null
-                  ? `${faixaClass} ${textColor} shadow-md`
-                  : 'bg-slate-100 text-slate-950'
-              }`}
-            >
-              {v == null ? '-' : Number(v).toFixed(3)}
-            </span>
+          <td key={i} className={i >= 3 ? s.sh : undefined}>
+            {v != null && f != null && (
+              <span className={s.v} style={{ background: statusColors[f], color: ink(f) }}>
+                {fmt(v, 3)}
+              </span>
+            )}
           </td>
         );
       })}
-      <td
-        className={`text-center py-3 px-1 sm:py-5 sm:px-3 font-black text-sm ${
-          d > 0
-            ? 'text-green-800'
-            : d < 0
-            ? 'text-red-800'
-            : 'text-slate-950'
-        }`}
-      >
-        {d ? (d > 0 ? '+' : '') + d.toFixed(3) : '-'}
-      </td>
+      <td className={`${s.va} ${d > 0 ? s.up : d < 0 ? s.down : ''}`}>{d ? (d > 0 ? '+' : '') + fmt(d, 3) : ''}</td>
     </tr>
   );
 }
+
 
 function formatNum(v: number | null | undefined): string {
   return v == null ? '-' : Number(v).toFixed(3).replace('.', ',');
@@ -256,77 +193,60 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent
-        className="bg-white rounded-[2rem] shadow-2xl flex flex-col overflow-hidden border border-slate-300 w-full max-w-[98vw] sm:max-w-[98vw] md:max-w-[98vw] h-[96vh] p-0 gap-0"
-        showCloseButton={false}
-      >
-        <DialogTitle className="sr-only">{cursoNome}</DialogTitle>
-        <DialogDescription className="sr-only">
-          Detalhes do curso {cursoNome}
-        </DialogDescription>
-
-        {/* Header */}
-        <div className="p-5 border-b border-gray-200 flex items-center justify-between bg-slate-100 z-10 shadow-sm">
-          <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-blue-100 text-blue-800 text-xs font-black uppercase tracking-widest mb-2 shadow-sm border border-blue-200">
-              CÓD: {codigo}
+      <DialogContent className={MODAL_CLASS} showCloseButton={false}>
+        <div className={s.mbox}>
+          <div className={s.mh}>
+            <div>
+              <span className={s.tag}>Cód: {codigo}</span>
+              <DialogTitle asChild>
+                <h2>{cursoNome}</h2>
+              </DialogTitle>
+              <DialogDescription asChild>
+                <p>Unidade Universitária: {record.municipio}</p>
+              </DialogDescription>
             </div>
-            <h2 className="text-3xl font-black text-gray-900 tracking-tight leading-tight">
-              {cursoNome}
-            </h2>
-            <p className="text-slate-700 font-black mt-1 uppercase text-sm tracking-widest">
-              Unidade Universitária: {record.municipio}
-            </p>
+            <div className={s.bt}>
+              <button type="button" onClick={handlePrint} title="Gerar relatório em PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" />
+                </svg>
+                <span className={s.tx}>Relatório PDF</span>
+              </button>
+              <DialogClose asChild>
+                <button type="button" className={s.x} aria-label="Fechar">
+                  &times;
+                </button>
+              </DialogClose>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handlePrint}
-              className="w-14 h-14 bg-white rounded-full flex items-center justify-center text-[#00338C] hover:bg-blue-50 hover:text-blue-800 border-2 border-blue-100 shadow-sm transition-transform hover:scale-105 shrink-0"
-              title="Gerar Relatório em PDF"
-            >
-              <Printer className="w-6 h-6" />
-            </button>
-            <button
-              onClick={onClose}
-              className="w-14 h-14 bg-white rounded-full flex items-center justify-center text-red-600 hover:bg-red-50 hover:text-red-700 border-2 border-red-100 shadow-sm transition-transform hover:rotate-90 shrink-0"
-            >
-              <X className="w-8 h-8" />
-            </button>
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 bg-slate-50 relative overflow-y-auto overflow-x-hidden p-8">
-          <h3 className="text-base font-black text-slate-950 uppercase tracking-widest mb-6">
-            Comparativo Institucional vs. Média Nacional
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <ComparisonCard title="ENADE" v={record.en} n={b.enade} />
-            <ComparisonCard title="IDD" v={record.id} n={b.idd} />
-            <ComparisonCard title="CPC" v={record.cp} n={b.cpc} />
-          </div>
-          <h3 className="text-base font-black text-slate-950 uppercase tracking-widest mb-6 text-center mt-4">
-            Histórico Detalhado
-          </h3>
-          <div className="history-wrapper w-full overflow-x-auto overflow-y-visible rounded-[2rem] border border-slate-300 shadow-sm break-inside-avoid bg-white mb-8">
-            <table className="w-full text-sm text-center min-w-[800px]">
-              <thead>
-                <tr className="bg-slate-200 text-slate-950 text-sm font-black border-b border-slate-400 uppercase tracking-widest">
-                  <th className="text-left py-6 px-10">Indicador</th>
-                  <th>21</th>
-                  <th>22</th>
-                  <th>23</th>
-                  <th>24</th>
-                  <th>25</th>
-                  <th className="px-10">Var</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-300 bg-white">
-                <HistoricalRow label="ENADE" record={record} prefix="enade" />
-                <HistoricalRow label="IDD" record={record} prefix="idd" />
-                <HistoricalRow label="CPC" record={record} prefix="cpc" />
-              </tbody>
-            </table>
+          <div className={s.mb}>
+            <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
+            <div className={s.cmps}>
+              <ComparisonCard title="ENADE" v={record.en} n={b.enade} />
+              <ComparisonCard title="IDD" v={record.id} n={b.idd} />
+              <ComparisonCard title="CPC" v={record.cp} n={b.cpc} />
+            </div>
+            <h3 className={`${s.t} ${s.cen}`}>Histórico detalhado</h3>
+            <div className={s.hist}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Indicador</th>
+                    <th>21</th>
+                    <th>22</th>
+                    <th>23</th>
+                    <th>24</th>
+                    <th>25</th>
+                    <th>Var</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <HistoricalRow label="ENADE" record={record} prefix="enade" />
+                  <HistoricalRow label="IDD" record={record} prefix="idd" />
+                  <HistoricalRow label="CPC" record={record} prefix="cpc" />
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </DialogContent>
@@ -500,7 +420,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0.944</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#f97316', marginRight: '0.5rem', borderRadius: '50%' }}></span>2 - Insuficiente</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#F87171', marginRight: '0.5rem', borderRadius: '50%' }}></span>2 - Insuficiente</td>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0.945 a 1.944</td>
                   </tr>
                   <tr style={{ backgroundColor: '#f0fdf4', fontWeight: 600, color: '#166534' }}>
@@ -508,11 +428,11 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>1.945 a 2.944</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#22c55e', marginRight: '0.5rem', borderRadius: '50%' }}></span>4 - Bom</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#4ADE80', marginRight: '0.5rem', borderRadius: '50%' }}></span>4 - Bom</td>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>2.945 a 3.944</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#15803d', marginRight: '0.5rem', borderRadius: '50%' }}></span>5 - Muito bom</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#16A34A', marginRight: '0.5rem', borderRadius: '50%' }}></span>5 - Muito bom</td>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>3.945 a 5.000</td>
                   </tr>
                 </tbody>

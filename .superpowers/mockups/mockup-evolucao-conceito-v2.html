@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolução Conceito — Portal de Indicadores</title>
+<link rel="icon" href="https://nkqzmawfofgnynvywzbd.supabase.co/storage/v1/object/public/icon/Artboard%206(2).png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1e8a3a; --azul:#1a7fae; --navy:#0f3c5f; --texto:#1f2937; --mudo:#6b7280;
+  --borda:#e5e7eb; --fundo:#f4f6f8; --card:#fff;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo)}
+button{font:inherit;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button.prim{background:var(--navy);color:#fff}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+header.top{display:flex;gap:20px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+nav.abas{display:flex;overflow-x:auto}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+.ident{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px;color:var(--mudo)}
+.ident b{color:var(--texto)}
+h2{font-size:22px;color:var(--navy);margin:4px 0 6px}
+h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+h3.sec{font-size:17px;margin:26px 0 12px}
+.tabela{overflow:visible}
+.grid{display:grid;gap:14px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:14px 16px}
+.kpi .val{font-size:28px;font-weight:700;color:var(--navy);margin-top:2px}
+.ind .nome{font-weight:700;font-size:16px;color:var(--navy)}
+.ind .num{font-size:26px;font-weight:700;color:var(--navy)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;color:#fff;font-size:12px;font-weight:700}
+.barra{position:relative;height:10px;background:#eef0f3;border-radius:5px;margin:12px 0 6px}
+.barra .fill{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.ind small{color:var(--mudo)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:6px 8px;border-bottom:1px solid var(--borda)}
+.nota{font-size:12px;color:var(--mudo);margin-top:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mudo)}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+footer.rod{font-size:11px;color:var(--mudo);text-align:center;margin-top:18px}
+@media (max-width:900px){.g2{grid-template-columns:1fr}}
+
+/* ===== Visual do Portal de Indicadores: Inter, #00338C, cards arredondados ===== */
+:root{--navy:#00338c;--azul:#2563eb;--texto:#0f172a;--mudo:#64748b;--borda:#eef1f5;--fundo:#f8fafc}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;color:var(--texto);background:var(--fundo)}
+header.top{max-width:1180px;margin:0 auto;padding:28px 16px 6px;background:none;border:0;gap:20px;align-items:flex-start;flex-wrap:nowrap}
+header.top img{height:52px}
+header.top .logo,header.top .acoes{align-self:flex-start}
+header.top .logo{margin-top:-7px}
+header.top .tit{flex:1 1 0;min-width:0}
+header.top h1{margin:0;color:var(--texto);font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+header.top h1 span{color:var(--navy)}
+header.top p{color:var(--mudo);font-size:13.5px;font-weight:500;margin:6px 0 0}
+header.top .acoes{flex:0 0 auto;flex-wrap:nowrap;margin-left:auto;justify-content:flex-end}
+header.top .acoes button{border-radius:999px;font-weight:700;font-size:12.5px;padding:9px 16px;border:1px solid #dbe3ef;color:var(--navy);background:#fff}
+header.top .acoes button.prim{background:var(--navy);border-color:var(--navy);color:#fff}
+nav.abas{max-width:1180px;margin:22px auto 0;padding:0 16px;gap:28px;border-bottom:1px solid #e2e8f0;
+  position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 0 0 100vmax var(--fundo);clip-path:inset(0 -100vmax);scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--texto);padding:12px 0}
+nav.abas button.ativa{color:var(--navy);font-weight:800;border-bottom-color:var(--navy)}
+h2{font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--texto)}
+.ident{color:var(--mudo)} .ident b{color:var(--texto);font-weight:700}
+h3.sec{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);margin:34px 0 16px}
+.card h3,.ind .nome{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
+.grid{gap:18px}
+.card{border:1px solid #f1f5f9;border-radius:2rem;padding:24px 26px;box-shadow:0 24px 60px -10px rgba(0,34,85,.08)}
+.ind .num,.kpi .val{font-size:54px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--texto);margin-top:10px}
+.badge{border-radius:999px;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:5px 11px}
+.barra{height:12px;border-radius:999px;margin:18px 0 8px}.barra .fill{border-radius:999px}
+.nota{font-size:13px}
+.tabela,.card table{border-radius:1.5rem}
+th{background:none;color:var(--texto);font-size:12px;font-weight:800;letter-spacing:.06em;padding:14px 14px;border-bottom:1px solid #e2e8f0}
+td{padding:12px 14px;border-bottom:1px solid #f1f5f9}
+footer.rod{margin-top:28px}
+@media (max-width:700px){header.top{flex-wrap:wrap;padding:20px 16px 4px}header.top .logo{margin-top:0}header.top .tit{flex-basis:100%}header.top .acoes{margin-left:0}header.top h1{font-size:28px;white-space:normal}nav.abas{gap:20px}.ind .num,.kpi .val{font-size:38px}.card{padding:18px 18px}}
+
+/* ===== Específico desta tela ===== */
+.kpi .val.formula{font-size:32px;font-weight:900;margin-top:6px;letter-spacing:-.03em}
+.card.explica p{margin:6px 0}
+.legenda{margin-top:12px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.filtros select{font:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:9px 12px;min-width:160px;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #dbe3ef;border-radius:999px;background:#fff;color:var(--mudo);padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.curso{margin-top:34px}
+.curso .grid{grid-template-columns:250px 1fr}
+.ind .nome{display:block}
+.ind .badge{margin-top:12px}
+.ind small{display:block;font-variant-numeric:tabular-nums}
+.tabela table{width:100%;table-layout:fixed}
+.tabela th:first-child,.tabela td:first-child{width:62px;padding-left:8px;padding-right:4px}
+.tabela th.a,.tabela td.a{text-align:center;font-variant-numeric:tabular-nums;padding:12px 1px}
+.tabela th.a{font-size:10px;letter-spacing:0}
+.tabela td.ind-l{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--mudo)}
+.tabela tr.cc td{background:#f0f5ff}
+.tabela tr.cc td.ind-l{color:var(--navy);font-weight:900}
+@media (max-width:700px){.tabela th.a{font-size:8px;padding:8px 0}.tabela td.a{padding:6px 0}.tabela .c{width:18px;height:18px;font-size:9px}.tabela th:first-child,.tabela td:first-child{width:44px;font-size:9px}}
+.c{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;color:#fff}
+.c.sc{background:#e2e8f0;color:#64748b;font-size:10px}
+.l{display:inline-block;padding:2px 8px;border-radius:999px;background:#f1f5f9;font-size:10.5px;font-weight:800;color:#475569}
+.v{color:#cbd5e1}
+.vazio{color:var(--mudo);font-size:13px;margin:0}
+@media (max-width:900px){.curso .grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="https://nkqzmawfofgnynvywzbd.supabase.co/storage/v1/object/public/icon/Artboard%206(2).png" alt="UEMS — Pró-Reitoria de Ensino">
+  <div class="tit">
+    <h1>Evolução <span>Conceito</span></h1>
+    <p>Conceito de Curso, ENADE, CPC e IDD por curso · Portal de Indicadores de Ensino</p>
+  </div>
+  <div class="acoes"><button class="prim">Atualizar dados</button></div>
+</header>
+<nav class="abas" aria-label="Seções do portal">
+  <button>Resultados Oficiais (2021-2023)</button>
+  <button>ENADE 2025</button>
+  <button>Previsão ENADE (2026-2028)</button>
+  <button class="ativa">Evolução Conceito</button>
+</nav>
+<main>
+  <h3 class="sec">Como ler</h3>
+  <div class="grid g2">
+    <div class="card explica"><h3>Entendendo os indicadores</h3>
+      <p><b>CC:</b> avaliação in loco do MEC (Conceito de Curso).</p>
+      <p><b>ENADE:</b> prova dos concluintes.</p>
+      <p><b>CPC:</b> ENADE + insumos do curso.</p>
+      <p><b>IDD:</b> valor agregado ao estudante.</p></div>
+    <div class="card kpi"><h3>Conceito final</h3>
+      <div class="val formula">60% CC + 40% ENADE</div>
+      <div class="nota">Usa o último resultado numérico de cada. SC e notas antigas em letra não entram.</div>
+      <div class="legenda" id="leg"></div></div>
+  </div>
+
+  <h3 class="sec">Histórico por curso</h3>
+  <div class="card"><div class="filtros">
+    <label>Unidade<select id="fu"></select></label>
+    <label>Curso<select id="fc"></select></label>
+    <label>Grau<select id="fg"></select></label>
+    <div><label style="margin-bottom:4px">Indicador</label>
+      <div class="seg" id="seg"><button class="on" data-f="all">Todos</button><button data-f="CC">CC</button><button data-f="ENADE">ENADE</button><button data-f="CPC">CPC</button><button data-f="IDD">IDD</button></div></div>
+  </div></div>
+
+  <div id="courses"></div>
+  <footer class="rod">Mockup — dados reais de 4 cursos da planilha “Conceitos Enade e do Curso”.</footer>
+</main>
+
+<script>
+const Y=[1999,2004,2005,2008,2010,2011,2013,2014,2015,2016,2017,2019,2021,2023,2025];
+const COL={1:'#DC2626',2:'#F87171',3:'#EAB308',4:'#4ADE80',5:'#16A34A'};
+const NAME={1:'Não atende',2:'Insuficiente',3:'Suficiente',4:'Bom',5:'Muito bom'};
+const ink=n=>n==3||n==4?'#0f172a':'#fff';
+const D=[
+{c:'Medicina',u:'Campo Grande',g:'Bacharelado',
+ CC:{2023:4},ENADE:{2023:4,2025:4},CPC:{2023:4},IDD:{2023:3,2025:'SC'}},
+{c:'Pedagogia',u:'Campo Grande',g:'Licenciatura',
+ CC:{2011:4,2015:4,2023:5},ENADE:{2011:4,2014:4,2017:4,2021:4,2025:3},CPC:{2011:4,2014:4,2017:4,2021:4},IDD:{2011:'SC',2014:'SC',2017:3,2021:3,2025:'SC'}},
+{c:'Ciência da Computação',u:'Dourados',g:'Bacharelado',
+ CC:{1999:'C',2005:'CS',2010:2,2013:4,2019:3},ENADE:{2008:3,2011:3,2014:2,2017:2,2021:3},CPC:{2008:3,2011:3,2014:3,2017:3,2021:4},IDD:{2008:3,2011:'SC',2014:'SC',2017:2,2021:3}},
+{c:'Agronomia',u:'Aquidauana',g:'Bacharelado',
+ CC:{2008:'CB',2013:4,2023:4},ENADE:{2010:3,2013:3,2016:3,2019:3,2023:3},CPC:{2010:3,2013:4,2016:3,2019:3,2023:3},IDD:{2010:'SC',2013:'SC',2016:3,2019:3,2023:2}}
+];
+const lastNum=o=>{const k=Object.keys(o).map(Number).filter(y=>typeof o[y]==='number').sort((a,b)=>a-b);const y=k[k.length-1];return y?{y,v:o[y]}:null};
+const fmt=n=>n.toFixed(2).replace('.',',');
+
+function cell(v){
+  if(v==null) return '<span class="v">—</span>';
+  if(v==='SC') return '<span class="c sc">SC</span>';
+  if(COL[v]) return `<span class="c" style="background:${COL[v]};color:${ink(v)}">${v}</span>`;
+  return `<span class="l">${v}</span>`;
+}
+document.getElementById('leg').innerHTML=
+  [1,2,3,4,5].map(n=>`<span style="--c:${COL[n]}">${n} ${NAME[n]}</span>`).join('')+
+  '<span style="--c:#e2e8f0">SC — sem conceito</span><span style="--c:#f1f5f9">Letra — avaliação antiga</span>';
+
+function final(d){
+  const cc=lastNum(d.CC), en=lastNum(d.ENADE);
+  if(!cc||!en){
+    const f=[!cc&&'CC numérico',!en&&'ENADE numérico'].filter(Boolean).join(' e ');
+    return `<div class="card ind"><span class="nome">Conceito final</span><div class="num">—</div><p class="vazio" style="margin-top:12px">Indisponível: falta ${f}.</p></div>`;
+  }
+  const v=0.6*cc.v+0.4*en.v, r=Math.min(5,Math.max(1,Math.round(v)));
+  return `<div class="card ind"><span class="nome">Conceito final</span>
+    <div class="num">${fmt(v)}</div>
+    <span class="badge" style="background:${COL[r]};color:${ink(r)}">${NAME[r]}</span>
+    <div class="barra"><div class="fill" style="width:${v/5*100}%;background:${COL[r]}"></div></div>
+    <small>60% × CC ${cc.v} (${cc.y}) + 40% × ENADE ${en.v} (${en.y})</small></div>`;
+}
+function curso(d){
+  const rows=['CC','ENADE','CPC','IDD'].map(k=>
+    `<tr data-indicator="${k}"${k==='CC'?' class="cc"':''}><td class="ind-l">${k}</td>${Y.map(y=>`<td class="a">${cell(d[k][y])}</td>`).join('')}</tr>`).join('');
+  return `<section class="curso"><h2>${d.c}</h2>
+    <div class="ident"><span><b>Grau:</b> ${d.g}</span><span><b>Unidade:</b> ${d.u}</span><span><b>Código INEP:</b> —</span></div>
+    <div class="grid">${final(d)}
+      <div class="card"><h3>Conceitos por ano</h3><div class="tabela"><table>
+        <thead><tr><th>Indicador</th>${Y.map(y=>`<th class="a">${y}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>
+    </div></section>`;
+}
+
+let ind='all';
+const sel={fu:'u',fc:'c',fg:'g'};
+Object.entries(sel).forEach(([id,k])=>{
+  const s=document.getElementById(id);
+  s.innerHTML='<option value="">Todos</option>'+[...new Set(D.map(d=>d[k]))].map(x=>`<option>${x}</option>`).join('');
+  s.onchange=render;
+});
+function render(){
+  const f=Object.entries(sel).map(([id,k])=>[k,document.getElementById(id).value]);
+  const list=D.filter(d=>f.every(([k,v])=>!v||d[k]===v));
+  document.getElementById('courses').innerHTML=list.length?list.map(curso).join(''):'<p class="vazio" style="margin-top:26px">Nenhum curso encontrado.</p>';
+  applyInd();
+}
+function applyInd(){
+  document.querySelectorAll('[data-indicator]').forEach(r=>r.style.display=(ind==='all'||r.dataset.indicator===ind)?'':'none');
+}
+document.getElementById('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));
+  ind=b.dataset.f; applyInd();
+});
+render();
+</script>
+</body>
+</html>
