@@ -40,6 +40,7 @@ export const grauMap: Record<string, string> = {
   '95708': 'Bacharelado',
   '113045': 'Bacharelado',
   '113047': 'Bacharelado',
+  '1591584': 'Tecnológico',
   '123562': 'Bacharelado',
   '1117933': 'Bacharelado',
   '1313341': 'Bacharelado',

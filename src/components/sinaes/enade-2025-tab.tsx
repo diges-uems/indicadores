@@ -21,12 +21,15 @@ const delay = (i: number): CSSProperties => ({ ['--d' as string]: `${Math.min(i,
 
 type SortCol = 'area' | 'municipio' | 'conceito' | 'percentual';
 
-const total = enade2025Data.length;
+// Cursos com conceito; os SC (sem conceito) aparecem só na tabela
+const avaliados = enade2025Data.filter(d => d.conceito != null);
+const total = avaliados.length;
+const semConceito = enade2025Data.length - total;
 const cnt: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 const pv: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 let comPrev = 0;
-enade2025Data.forEach(d => {
-  cnt[d.conceito]++;
+avaliados.forEach(d => {
+  cnt[d.conceito!]++;
   const c = PREV[d.codigo];
   if (c) { pv[c]++; comPrev++; }
 });
@@ -68,12 +71,12 @@ export function Enade2025Tab() {
       (!nq || norm(cname(d)).includes(nq)) &&
       (!fa || d.area === fa) &&
       (!fu || d.municipio === fu) &&
-      (!fs || (fs === '12' ? d.conceito <= 2 : d.conceito === +fs)));
+      (!fs || (fs === 'sc' ? d.conceito == null : d.conceito != null && (fs === '12' ? d.conceito <= 2 : d.conceito === +fs))));
     l.sort((a, b) => {
       const c = sort.col === 'area' ? a.area.localeCompare(b.area, 'pt-BR')
         : sort.col === 'municipio' ? a.municipio.localeCompare(b.municipio, 'pt-BR')
         : sort.col === 'percentual' ? (a.percentualAcimaPadrao1 ?? -1) - (b.percentualAcimaPadrao1 ?? -1)
-        : a.conceito - b.conceito;
+        : (a.conceito ?? 99) - (b.conceito ?? 99);
       return sort.dir * c;
     });
     return l;
@@ -96,7 +99,7 @@ export function Enade2025Tab() {
 
       <h3 className="sec" style={delay(2)}>Resumo</h3>
       <div className="grid g3">
-        <Kpi i={3} nome="Cursos avaliados" n={total} sub="Todos os cursos com resultado em 2025" />
+        <Kpi i={3} nome="Cursos avaliados" n={total} sub={semConceito ? `Cursos com conceito em 2025 (+${semConceito} sem conceito, ver tabela)` : 'Todos os cursos com resultado em 2025'} />
         <Kpi i={4} nome="Conceitos 4 e 5" n={cnt[4] + cnt[5]} cor={4} sub={`${cnt[4] + cnt[5]} de ${total} cursos (Bom / Muito bom)`} />
         <Kpi i={5} nome="Conceitos 1 e 2" n={cnt[1] + cnt[2]} cor={1} sub={`${cnt[1] + cnt[2]} de ${total} cursos (Não atende / Insuficiente)`} />
       </div>
@@ -152,14 +155,16 @@ export function Enade2025Tab() {
           <label>Status
             <select value={fs} onChange={e => setFs(e.target.value)}>
               <option value="">Todos</option>
+              <option value="5">Muito bom (5)</option>
               <option value="4">Bom (4)</option>
               <option value="3">Suficiente (3)</option>
               <option value="12">Não atende / Insuficiente (1-2)</option>
+              <option value="sc">Sem conceito (SC)</option>
             </select>
           </label>
           <button type="button" className="lim" onClick={() => { setQ(''); setFa(''); setFu(''); setFs(''); }}>Limpar filtros</button>
         </div>
-        <div className="cont">Exibindo <b>{rows.length}</b> de {total}</div>
+        <div className="cont">Exibindo <b>{rows.length}</b> de {enade2025Data.length}</div>
         <table>
           <thead>
             <tr>
@@ -178,14 +183,28 @@ export function Enade2025Tab() {
               const rate = d.concluintesInscritos > 0 ? Math.round((d.concluintesParticipantes / d.concluintesInscritos) * 100) : 0;
               const v = d.percentualAcimaPadrao1;
               return (
-                <tr key={d.codigo} className="clk" style={{ cursor: 'pointer' }} title="Ver histórico de conceitos do curso" onClick={() => { setCurso(d.codigo); setCursoAberto(true); }}>
+                <tr key={d.codigo} className={d.conceito == null ? 'sc' : 'clk'} style={d.conceito == null ? undefined : { cursor: 'pointer' }} title={d.conceito == null ? undefined : 'Ver histórico de conceitos do curso'} onClick={d.conceito == null ? undefined : () => { setCurso(d.codigo); setCursoAberto(true); }}>
                   <td>
                     <b className="nm">{cname(d)}</b>
                     <span className="cod">Cód: {d.codigo} · Área: {d.codigoArea} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
                   </td>
                   <td className="un hm">{d.municipio}</td>
-                  <td className="c"><span className="cq" style={{ background: statusColors[d.conceito], color: ink(d.conceito) }}>{d.conceito}</span></td>
-                  <td className="c hm"><span className="st" style={{ background: statusColors[d.conceito], color: ink(d.conceito) }}>{statusLabels[d.conceito]}</span></td>
+                  {d.conceito == null ? (
+                    <>
+                      <td className="c">
+                        <span className="balao" tabIndex={0} aria-label={d.observacao}>
+                          <span className="cq cq-sc">SC</span>
+                          <span className="balao-txt" role="tooltip">{d.observacao}</span>
+                        </span>
+                      </td>
+                      <td className="c hm"><span className="st st-sc">Sem conceito</span></td>
+                    </>
+                  ) : (
+                    <>
+                      <td className="c"><span className="cq" style={{ background: statusColors[d.conceito], color: ink(d.conceito) }}>{d.conceito}</span></td>
+                      <td className="c hm"><span className="st" style={{ background: statusColors[d.conceito], color: ink(d.conceito) }}>{statusLabels[d.conceito]}</span></td>
+                    </>
+                  )}
                   <td className="c nu hm">{d.concluintesInscritos}</td>
                   <td className="c nu">{d.concluintesParticipantes}<span className="cod">({rate}%)</span></td>
                   <td className="c nu hm">{d.concluinteAcimaBasico ?? '—'}</td>
