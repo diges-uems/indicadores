@@ -86,7 +86,7 @@ function HistoricalRow({
   record: ProcessedCourseData;
   prefix: string;
 }) {
-  const years = [2021, 2022, 2023, 2024, 2025];
+  const years = [2021, 2022, 2023, 2025];
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
   const { d } = computeVariation(values);
 
@@ -142,7 +142,7 @@ function PrintHistoricalRow({
   record: ProcessedCourseData;
   prefix: string;
 }) {
-  const years = [2021, 2022, 2023, 2024, 2025];
+  const years = [2021, 2022, 2023, 2025];
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
   const { d, hasVar } = computeVariation(values);
 
@@ -235,7 +235,6 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <th>21</th>
                     <th>22</th>
                     <th>23</th>
-                    <th>24</th>
                     <th>25</th>
                     <th>Var</th>
                   </tr>
@@ -374,7 +373,6 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                       <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2021</th>
                       <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2022</th>
                       <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2023</th>
-                      <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2024</th>
                       <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2025</th>
                       <th style={{ padding: '0.5rem', textAlign: 'right', borderBottom: '1px solid #d1d5db' }}>Variação</th>
                     </tr>
@@ -383,7 +381,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <PrintHistoricalRow label="ENADE" record={record} prefix="enade" />
                     <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>IDD</td>
-                      {[2021,2022,2023,2024,2025].map(y => {
+                      {[2021,2022,2023,2025].map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`idd${y}`] as number | undefined;
                         return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>-</span> : formatNum(v)}</td>;
                       })}
@@ -391,7 +389,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     </tr>
                     <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>CPC</td>
-                      {[2021,2022,2023,2024,2025].map(y => {
+                      {[2021,2022,2023,2025].map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`cpc${y}`] as number | undefined;
                         return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>-</span> : formatNum(v)}</td>;
                       })}
