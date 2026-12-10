@@ -64,7 +64,7 @@ export function Enade2025Tab() {
       let cmp = 0;
       if (sortCol === 'area') cmp = a.area.localeCompare(b.area);
       else if (sortCol === 'municipio') cmp = a.municipio.localeCompare(b.municipio);
-      else if (sortCol === 'percentual') cmp = a.percentualAcimaPadrao1 - b.percentualAcimaPadrao1;
+      else if (sortCol === 'percentual') cmp = (a.percentualAcimaPadrao1 ?? -1) - (b.percentualAcimaPadrao1 ?? -1);
       else cmp = a.conceito - b.conceito;
       return sortDir === 'asc' ? cmp : -cmp;
     });
@@ -376,7 +376,9 @@ export function Enade2025Tab() {
                 const st = statusConfig[d.conceito] || { label: 'S/D', cl: 'bg-slate-400' };
                 const statusTextColor =
                   d.conceito >= 3 && d.conceito <= 4 ? 'text-slate-900' : 'text-white';
-                const pctFormatted = (d.percentualAcimaPadrao1 * 100).toFixed(1).replace('.', ',');
+                const pct = d.percentualAcimaPadrao1;
+                const pctFormatted = pct != null ? (pct * 100).toFixed(1).replace('.', ',') : null;
+                const pctColor = pct == null ? '#94A3B8' : pct >= 0.7 ? '#16A34A' : pct >= 0.5 ? '#EAB308' : '#DC2626';
                 const participacaoRate = d.concluintesInscritos > 0 
                   ? ((d.concluintesParticipantes / d.concluintesInscritos) * 100).toFixed(0) 
                   : '0';
@@ -424,29 +426,24 @@ export function Enade2025Tab() {
                       </div>
                     </td>
                     <td className="py-3 px-3 text-center">
-                      <span className="font-black text-slate-800 text-sm">{d.concluinteAcimaBasico}</span>
+                      <span className="font-black text-slate-800 text-sm">{d.concluinteAcimaBasico ?? '—'}</span>
                     </td>
                     <td className="py-3 px-3 text-center">
-                      <div className="flex flex-col items-center gap-1">
-                        <span className="font-black text-sm" style={{
-                          color: d.percentualAcimaPadrao1 >= 0.7 ? '#16A34A' 
-                            : d.percentualAcimaPadrao1 >= 0.5 ? '#EAB308' 
-                            : '#DC2626'
-                        }}>
-                          {pctFormatted}%
-                        </span>
-                        <div className="w-full max-w-[80px] h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div
-                            className="h-full rounded-full transition-all duration-500"
-                            style={{
-                              width: `${d.percentualAcimaPadrao1 * 100}%`,
-                              backgroundColor: d.percentualAcimaPadrao1 >= 0.7 ? '#16A34A' 
-                                : d.percentualAcimaPadrao1 >= 0.5 ? '#EAB308' 
-                                : '#DC2626'
-                            }}
-                          />
+                      {pctFormatted == null ? (
+                        <span className="font-black text-sm text-slate-400" title="Indicador divulgado apenas para licenciaturas">—</span>
+                      ) : (
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="font-black text-sm" style={{ color: pctColor }}>
+                            {pctFormatted}%
+                          </span>
+                          <div className="w-full max-w-[80px] h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div
+                              className="h-full rounded-full transition-all duration-500"
+                              style={{ width: `${(pct ?? 0) * 100}%`, backgroundColor: pctColor }}
+                            />
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </td>
                   </tr>
                 );

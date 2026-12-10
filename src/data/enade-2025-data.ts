@@ -7,12 +7,14 @@ export interface Enade2025Entry {
   conceito: number; // Integer concept 1-5
   concluintesInscritos: number;
   concluintesParticipantes: number;
-  concluinteAcimaBasico: number;
-  percentualAcimaPadrao1: number; // 0-1 range, e.g., 0.833 = 83.3%
+  concluinteAcimaBasico?: number; // Licenciaturas only
+  percentualAcimaPadrao1?: number; // Licenciaturas only. 0-1 range, e.g., 0.833 = 83.3%
+  conceitoContinuo?: number; // Bacharelados: Conceito Enade (Contínuo) from INEP
 }
 
 // Only the courses with 2025 ENADE results — official INEP data
 export const enade2025Data: Enade2025Entry[] = [
+  // Licenciaturas
   { area: 'Matemática', codigoArea: 702, codigo: '45701', municipio: 'Cassilândia', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 7, concluintesParticipantes: 6, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.833 },
   { area: 'Geografia', codigoArea: 3002, codigo: '150104', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 40, concluintesParticipantes: 26, concluinteAcimaBasico: 22, percentualAcimaPadrao1: 0.846 },
   { area: 'Ciências Sociais', codigoArea: 5402, codigo: '123588', municipio: 'Paranaíba', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 7, concluintesParticipantes: 6, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.833 },
@@ -40,4 +42,12 @@ export const enade2025Data: Enade2025Entry[] = [
   { area: 'Letras-Português e Espanhol', codigoArea: 906, codigo: '89022', municipio: 'Dourados', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 13, concluintesParticipantes: 10, concluinteAcimaBasico: 3, percentualAcimaPadrao1: 0.3 },
   { area: 'Pedagogia', codigoArea: 2001, codigo: '1104085', municipio: 'EaD', modalidade: 'EaD', conceito: 1, concluintesInscritos: 8, concluintesParticipantes: 6, concluinteAcimaBasico: 2, percentualAcimaPadrao1: 0.333 },
   { area: 'Ciências Sociais', codigoArea: 5402, codigo: '113050', municipio: 'Amambaí', modalidade: 'Presencial', conceito: 1, concluintesInscritos: 23, concluintesParticipantes: 11, concluinteAcimaBasico: 4, percentualAcimaPadrao1: 0.364 },
+  // Bacharelados — INEP, Conceito Enade 2025 (Bacharelados e Tecnólogos), divulgação de 10/12/2026
+  { area: 'Direito', codigoArea: 2, codigo: '17766', municipio: 'Dourados', modalidade: 'Presencial', conceito: 5, concluintesInscritos: 28, concluintesParticipantes: 25, conceitoContinuo: 4.133 },
+  { area: 'Direito', codigoArea: 2, codigo: '17762', municipio: 'Paranaíba', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 49, concluintesParticipantes: 34, conceitoContinuo: 3.570 },
+  { area: 'Direito', codigoArea: 2, codigo: '68315', municipio: 'Naviraí', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 41, concluintesParticipantes: 29, conceitoContinuo: 2.966 },
+  { area: 'Ciências Contábeis', codigoArea: 22, codigo: '95708', municipio: 'Ponta Porã', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 15, concluintesParticipantes: 15, conceitoContinuo: 2.103 },
+  { area: 'Administração', codigoArea: 1, codigo: '113045', municipio: 'Ponta Porã', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 33, concluintesParticipantes: 20, conceitoContinuo: 2.130 },
+  { area: 'Ciências Econômicas', codigoArea: 13, codigo: '68319', municipio: 'Ponta Porã', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 12, concluintesParticipantes: 10, conceitoContinuo: 1.014 },
+  { area: 'Administração', codigoArea: 1, codigo: '113047', municipio: 'Maracaju', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 26, concluintesParticipantes: 20, conceitoContinuo: 1.340 },
 ];
