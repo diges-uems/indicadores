@@ -338,7 +338,7 @@ nav.abas button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px;
 .e25 .barra .fill { position:absolute; inset:0 auto 0 0; border-radius:999px; }
 .e25 .ind > small { display:block; color:var(--mudo); font-variant-numeric:tabular-nums; }
 .e25 .resumo { margin:0 0 14px; font-size:14px; font-weight:700; }
-.e25 .cmpb { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:12px; }
+.e25 .cmpb { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:12px; }
 .e25 .cmpb .g { display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 12px 14px; border-radius:18px; background:#f8fafc; }
 .e25 .cmpb .plot { height:190px; width:100%; display:flex; align-items:flex-end; justify-content:center; gap:12px; border-bottom:2px solid #e2e8f0; }
 .e25 .cmpb .col { width:40%; max-width:64px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }

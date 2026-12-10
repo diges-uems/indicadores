@@ -3,14 +3,14 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { enade2025Data, type Enade2025Entry } from '@/data/enade-2025-data';
 import { grauMap } from '@/data/grau-map';
+import { CourseModal } from './course-modal';
 import { statusColors, statusLabels, statusRanges } from '@/lib/sinaes/status-config';
 
-// Conceito do ciclo anterior (último ENADE antes de 2025: enade2021; Medicina: enade2023),
+// Conceito do ciclo anterior (último ENADE antes de 2025: enade2021; Medicina: enade2023; bacharelados: enade2022),
 // nota contínua convertida pelas faixas de statusRanges. Cursos fora do mapa não tinham conceito anterior.
-const PREV: Record<string, number> = {"45701":2,"45703":2,"45713":2,"45715":2,"50933":3,"50935":4,"51044":2,"68265":1,"68313":2,"89018":2,"89022":1,"89024":2,"89029":2,"105780":2,"105928":3,"113050":1,"113052":4,"113054":2,"113056":3,"113058":3,"123588":3,"150104":3,"150105":2,"150106":3,"1313341":4};
+const PREV: Record<string, number> = {"45701":2,"45703":2,"45713":2,"45715":2,"50933":3,"50935":4,"51044":2,"68265":1,"68313":2,"89018":2,"89022":1,"89024":2,"89029":2,"105780":2,"105928":3,"113050":1,"113052":4,"113054":2,"113056":3,"113058":3,"123588":3,"150104":3,"150105":2,"150106":3,"1313341":4,"17762":3,"17766":4,"68315":4,"68319":2,"95708":3,"113045":3,"113047":2};
 
-// UEMS não tem cursos com conceito 5 em 2025
-const CONC = [4, 3, 2, 1];
+const CONC = [5, 4, 3, 2, 1];
 const ink = (n: number) => (n === 3 || n === 4 ? '#0f172a' : '#fff');
 const fmt = (n: number, d = 1) => n.toFixed(d).replace('.', ',');
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -55,6 +55,8 @@ function Kpi({ nome, n, cor, sub, i }: { nome: string; n: number; cor?: number; 
 
 export function Enade2025Tab() {
   const [q, setQ] = useState('');
+  const [curso, setCurso] = useState<string | null>(null);
+  const [cursoAberto, setCursoAberto] = useState(false);
   const [fa, setFa] = useState('');
   const [fu, setFu] = useState('');
   const [fs, setFs] = useState('');
@@ -70,7 +72,7 @@ export function Enade2025Tab() {
     l.sort((a, b) => {
       const c = sort.col === 'area' ? a.area.localeCompare(b.area, 'pt-BR')
         : sort.col === 'municipio' ? a.municipio.localeCompare(b.municipio, 'pt-BR')
-        : sort.col === 'percentual' ? a.percentualAcimaPadrao1 - b.percentualAcimaPadrao1
+        : sort.col === 'percentual' ? (a.percentualAcimaPadrao1 ?? -1) - (b.percentualAcimaPadrao1 ?? -1)
         : a.conceito - b.conceito;
       return sort.dir * c;
     });
@@ -95,14 +97,14 @@ export function Enade2025Tab() {
       <h3 className="sec" style={delay(2)}>Resumo</h3>
       <div className="grid g3">
         <Kpi i={3} nome="Cursos avaliados" n={total} sub="Todos os cursos com resultado em 2025" />
-        <Kpi i={4} nome="Conceito 4" n={cnt[4]} cor={4} sub={`${cnt[4]} de ${total} cursos (Bom)`} />
+        <Kpi i={4} nome="Conceitos 4 e 5" n={cnt[4] + cnt[5]} cor={4} sub={`${cnt[4] + cnt[5]} de ${total} cursos (Bom / Muito bom)`} />
         <Kpi i={5} nome="Conceitos 1 e 2" n={cnt[1] + cnt[2]} cor={1} sub={`${cnt[1] + cnt[2]} de ${total} cursos (Não atende / Insuficiente)`} />
       </div>
 
       <h3 className="sec" style={delay(6)}>Distribuição ENADE 2025</h3>
       <div className="card" style={delay(7)}>
         <p className="nota" style={{ margin: '0 0 6px' }}>Conceitos ENADE padronizados (notas inteiras) dos cursos avaliados em 2025, comparados ao ciclo anterior dos mesmos cursos.</p>
-        <p className="resumo">{`Conceito 4: ${cnt[4]} cursos (antes: ${pv[4]}) · Conceitos 1 e 2: ${cnt[1] + cnt[2]} (antes: ${pv[1] + pv[2]})`}</p>
+        <p className="resumo">{`Conceitos 4 e 5: ${cnt[4] + cnt[5]} cursos (antes: ${pv[4] + pv[5]}) · Conceitos 1 e 2: ${cnt[1] + cnt[2]} (antes: ${pv[1] + pv[2]})`}</p>
         <div className="cmpb" role="img" aria-label="Comparação da distribuição de conceitos ENADE 2025 com o ciclo anterior">
           {CONC.map(i => (
             <div className="g" key={i}>
@@ -176,7 +178,7 @@ export function Enade2025Tab() {
               const rate = d.concluintesInscritos > 0 ? Math.round((d.concluintesParticipantes / d.concluintesInscritos) * 100) : 0;
               const v = d.percentualAcimaPadrao1;
               return (
-                <tr key={d.codigo}>
+                <tr key={d.codigo} className="clk" style={{ cursor: 'pointer' }} title="Ver histórico de conceitos do curso" onClick={() => { setCurso(d.codigo); setCursoAberto(true); }}>
                   <td>
                     <b className="nm">{cname(d)}</b>
                     <span className="cod">Cód: {d.codigo} · Área: {d.codigoArea} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
@@ -186,10 +188,16 @@ export function Enade2025Tab() {
                   <td className="c hm"><span className="st" style={{ background: statusColors[d.conceito], color: ink(d.conceito) }}>{statusLabels[d.conceito]}</span></td>
                   <td className="c nu hm">{d.concluintesInscritos}</td>
                   <td className="c nu">{d.concluintesParticipantes}<span className="cod">({rate}%)</span></td>
-                  <td className="c nu hm">{d.concluinteAcimaBasico}</td>
+                  <td className="c nu hm">{d.concluinteAcimaBasico ?? '—'}</td>
                   <td className="c">
-                    <b className="nu" style={{ color: pcText(v) }}>{fmt(v * 100)}%</b>
-                    <div className="mini"><i style={{ width: `${v * 100}%`, background: pcColor(v) }} /></div>
+                    {v == null ? (
+                      <span className="nu" style={{ color: '#94a3b8' }} title="Indicador divulgado apenas para licenciaturas">—</span>
+                    ) : (
+                      <>
+                        <b className="nu" style={{ color: pcText(v) }}>{fmt(v * 100)}%</b>
+                        <div className="mini"><i style={{ width: `${v * 100}%`, background: pcColor(v) }} /></div>
+                      </>
+                    )}
                   </td>
                 </tr>
               );
@@ -201,6 +209,7 @@ export function Enade2025Tab() {
         </div>
         <div className="nota">% Acima padrão 1: <span style={{ color: '#16A34A', fontWeight: 800 }}>verde</span> a partir de 70% · <span style={{ color: '#a16207', fontWeight: 800 }}>amarelo</span> a partir de 50% · <span style={{ color: '#DC2626', fontWeight: 800 }}>vermelho</span> abaixo de 50%. Partic. mostra a taxa de participação entre parênteses.</div>
       </div>
+      <CourseModal codigo={curso} open={cursoAberto} onClose={() => setCursoAberto(false)} />
     </div>
   );
 }
