@@ -247,14 +247,14 @@ export function Enade2025Tab() {
         <table>
           <thead>
             <tr>
-              {th('area', 'Curso', '28%')}
+              {th('area', 'Curso', '22%')}
               {th('municipio', 'Unid. Univ.', '12%', 'hm')}
-              {th('conceito', 'Conceito', '9%', 'c')}
+              {th('conceito', 'Conceito', '11%', 'c')}
               <th className="c hm" style={{ width: '12%' }}>Status</th>
-              <th className="c hm" style={{ width: '8%' }}>Inscritos</th>
-              <th className="c" style={{ width: '10%' }}>Partic.</th>
-              <th className="c hm" style={{ width: '9%' }}>Acima básico</th>
-              {th('continuo', 'Valor contínuo', '12%', 'c')}
+              <th className="c hm" style={{ width: '9%' }}>Inscritos</th>
+              <th className="c" style={{ width: '8%' }}>Partic.</th>
+              <th className="c hm" style={{ width: '11%' }}>Acima básico</th>
+              {th('continuo', 'Valor contínuo', '15%', 'c')}
             </tr>
           </thead>
           <tbody>
