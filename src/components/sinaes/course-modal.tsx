@@ -77,16 +77,26 @@ function computeVariation(values: (number | undefined)[]): { d: number; hasVar: 
   return { d: values[idx[idx.length - 1]]! - values[idx[0]]!, hasVar: true };
 }
 
+const ANOS = [2021, 2022, 2023, 2025];
+
+// Só os anos em que o curso tem alguma nota (ENADE, IDD ou CPC), para não exibir colunas vazias
+function anosComDado(record: ProcessedCourseData): number[] {
+  const r = record as unknown as Record<string, unknown>;
+  const anos = ANOS.filter(y => ['enade', 'idd', 'cpc'].some(p => r[`${p}${y}`] != null));
+  return anos.length ? anos : ANOS;
+}
+
 function HistoricalRow({
   label,
   record,
   prefix,
+  years,
 }: {
   label: string;
   record: ProcessedCourseData;
   prefix: string;
+  years: number[];
 }) {
-  const years = [2021, 2022, 2023, 2024, 2025];
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
   const { d } = computeVariation(values);
 
@@ -96,7 +106,7 @@ function HistoricalRow({
       {values.map((v, i) => {
         const f = v != null ? convertToRange(v) ?? 1 : null;
         return (
-          <td key={i} className={i >= 3 ? s.sh : undefined}>
+          <td key={i} className={years[i] === 2025 ? s.sh : undefined}>
             {v != null && f != null && (
               <span className={s.v} style={{ background: statusColors[f], color: ink(f) }}>
                 {fmt(v, 3)}
@@ -137,12 +147,13 @@ function PrintHistoricalRow({
   label,
   record,
   prefix,
+  years,
 }: {
   label: string;
   record: ProcessedCourseData;
   prefix: string;
+  years: number[];
 }) {
-  const years = [2021, 2022, 2023, 2024, 2025];
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
   const { d, hasVar } = computeVariation(values);
 
@@ -174,6 +185,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
   );
 
   if (!record) return null;
+  const anos = anosComDado(record);
 
   const ac = getCleanArea(record.area);
   const b = nationalBenchmarks[ac] || ({} as Record<string, number>);
@@ -232,18 +244,14 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 <thead>
                   <tr>
                     <th>Indicador</th>
-                    <th>21</th>
-                    <th>22</th>
-                    <th>23</th>
-                    <th>24</th>
-                    <th>25</th>
+                    {anos.map(y => <th key={y}>{String(y).slice(2)}</th>)}
                     <th>Var</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <HistoricalRow label="ENADE" record={record} prefix="enade" />
-                  <HistoricalRow label="IDD" record={record} prefix="idd" />
-                  <HistoricalRow label="CPC" record={record} prefix="cpc" />
+                  <HistoricalRow label="ENADE" record={record} prefix="enade" years={anos} />
+                  <HistoricalRow label="IDD" record={record} prefix="idd" years={anos} />
+                  <HistoricalRow label="CPC" record={record} prefix="cpc" years={anos} />
                 </tbody>
               </table>
             </div>
@@ -371,19 +379,15 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                   <thead>
                     <tr style={{ backgroundColor: '#f3f4f6' }}>
                       <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '1px solid #d1d5db' }}>Indicador</th>
-                      <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2021</th>
-                      <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2022</th>
-                      <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2023</th>
-                      <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2024</th>
-                      <th style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>2025</th>
+                      {anos.map(y => <th key={y} style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>{y}</th>)}
                       <th style={{ padding: '0.5rem', textAlign: 'right', borderBottom: '1px solid #d1d5db' }}>Variação</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <PrintHistoricalRow label="ENADE" record={record} prefix="enade" />
+                    <PrintHistoricalRow label="ENADE" record={record} prefix="enade" years={anos} />
                     <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>IDD</td>
-                      {[2021,2022,2023,2024,2025].map(y => {
+                      {anos.map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`idd${y}`] as number | undefined;
                         return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>-</span> : formatNum(v)}</td>;
                       })}
@@ -391,7 +395,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     </tr>
                     <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>CPC</td>
-                      {[2021,2022,2023,2024,2025].map(y => {
+                      {anos.map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`cpc${y}`] as number | undefined;
                         return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>-</span> : formatNum(v)}</td>;
                       })}

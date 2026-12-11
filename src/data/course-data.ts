@@ -11,9 +11,6 @@ export interface CourseDataRaw {
   idd2023?: number;
   cpc2023?: number;
   enade2023?: number;
-  idd2024?: number;
-  cpc2024?: number;
-  enade2024?: number;
   idd2025?: number;
   cpc2025?: number;
   enade2025?: number;
