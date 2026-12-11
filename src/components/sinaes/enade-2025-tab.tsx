@@ -15,11 +15,19 @@ const ink = (n: number) => (n === 3 || n === 4 ? '#0f172a' : '#fff');
 const fmt = (n: number, d = 1) => n.toFixed(d).replace('.', ',');
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const cname = (d: Enade2025Entry) => d.area + (grauMap[d.codigo] ? ` (${grauMap[d.codigo]})` : '');
-const pcColor = (v: number) => (v >= 0.7 ? '#16A34A' : v >= 0.5 ? '#EAB308' : '#DC2626');
-const pcText = (v: number) => (v >= 0.7 ? '#16A34A' : v >= 0.5 ? '#a16207' : '#DC2626');
+// Texto legível sobre fundo claro para cada conceito (o amarelo puro some no branco)
+const txtConceito: Record<number, string> = { 1: '#DC2626', 2: '#dc4c4c', 3: '#a16207', 4: '#15803d', 5: '#16A34A' };
+
+// Valor contínuo que define o conceito (INEP): % no Básico ou acima (licenciaturas e Medicina,
+// 0 a 1) ou conceito contínuo (bacharelados, 0 a 5). `pos` normaliza para 0-1 (ordenação).
+function valorContinuo(d: Enade2025Entry): { texto: string; pos: number } | null {
+  if (d.percentualAcimaPadrao1 != null) return { texto: fmt(d.percentualAcimaPadrao1, 3), pos: d.percentualAcimaPadrao1 };
+  if (d.conceitoContinuo != null) return { texto: fmt(d.conceitoContinuo, 3), pos: d.conceitoContinuo / 5 };
+  return null;
+}
 const delay = (i: number): CSSProperties => ({ ['--d' as string]: `${Math.min(i, 8) * 60}ms` });
 
-type SortCol = 'area' | 'municipio' | 'conceito' | 'percentual';
+type SortCol = 'area' | 'municipio' | 'conceito' | 'continuo';
 
 // Cursos com conceito; os SC (sem conceito) aparecem só na tabela
 const avaliados = enade2025Data.filter(d => d.conceito != null);
@@ -56,6 +64,25 @@ function Kpi({ nome, n, cor, sub, i }: { nome: string; n: number; cor?: number; 
   );
 }
 
+function FaixaCard({ titulo, medida, faixas, nota }: { titulo: string; medida: string; faixas: string[]; nota: string }) {
+  return (
+    <div className="card fx">
+      <span className="fx-t">{titulo}</span>
+      <span className="fx-m">{medida}</span>
+      <ul>
+        {[5, 4, 3, 2, 1].map(n => (
+          <li key={n}>
+            <b className="cq" style={{ background: statusColors[n], color: ink(n) }}>{n}</b>
+            <span className="fx-l">{statusLabels[n]}</span>
+            <span className="fx-v">{faixas[n - 1]}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="nota">{nota}</p>
+    </div>
+  );
+}
+
 export function Enade2025Tab() {
   const [q, setQ] = useState('');
   const [curso, setCurso] = useState<string | null>(null);
@@ -75,7 +102,7 @@ export function Enade2025Tab() {
     l.sort((a, b) => {
       const c = sort.col === 'area' ? a.area.localeCompare(b.area, 'pt-BR')
         : sort.col === 'municipio' ? a.municipio.localeCompare(b.municipio, 'pt-BR')
-        : sort.col === 'percentual' ? (a.percentualAcimaPadrao1 ?? -1) - (b.percentualAcimaPadrao1 ?? -1)
+        : sort.col === 'continuo' ? ((a.conceito ?? 0) - (b.conceito ?? 0)) || ((valorContinuo(a)?.pos ?? -1) - (valorContinuo(b)?.pos ?? -1))
         : (a.conceito ?? 99) - (b.conceito ?? 99);
       return sort.dir * c;
     });
@@ -135,6 +162,22 @@ export function Enade2025Tab() {
         <div className="nota">{`Ciclo anterior considera ${comPrev} de ${total} cursos; ${total - comPrev} sem conceito anterior (não entram nas barras do ciclo anterior). Percentuais de cada série sobre o seu próprio total.`}</div>
       </div>
 
+      <h3 className="sec" style={delay(8)}>Como o conceito é calculado</h3>
+      <div className="grid g2 faixas">
+        <FaixaCard
+          titulo="Licenciaturas e Medicina"
+          medida="Proporção de concluintes no Básico ou acima (0 a 1)"
+          faixas={['0 a 0,399', '0,400 a 0,599', '0,600 a 0,749', '0,750 a 0,899', '0,900 a 1']}
+          nota="Régua fixa: o conceito depende só da proporção de alunos que atingiu o padrão mínimo. Fonte: INEP, Nota Técnica nº 8/2026; Medicina segue os mesmos cortes."
+        />
+        <FaixaCard
+          titulo="Bacharelados e Tecnológicos"
+          medida="Conceito contínuo (0 a 5)"
+          faixas={['0 a 0,944', '0,945 a 1,944', '1,945 a 2,944', '2,945 a 3,944', '3,945 a 5']}
+          nota="Régua relativa: a nota média do curso é padronizada em relação aos demais cursos da mesma área no Brasil. Fonte: INEP."
+        />
+      </div>
+
       <h3 className="sec" style={delay(8)}>Monitoramento ENADE 2025</h3>
       <div className="card" style={delay(8)}>
         <p className="nota" style={{ margin: '0 0 14px' }}>Dados oficiais INEP — conceitos padronizados e indicadores de desempenho dos concluintes.</p>
@@ -175,18 +218,18 @@ export function Enade2025Tab() {
               <th className="c hm" style={{ width: '8%' }}>Inscritos</th>
               <th className="c" style={{ width: '10%' }}>Partic.</th>
               <th className="c hm" style={{ width: '9%' }}>Acima básico</th>
-              {th('percentual', '% Acima padrão 1', '12%', 'c')}
+              {th('continuo', 'Valor contínuo', '12%', 'c')}
             </tr>
           </thead>
           <tbody>
             {rows.length ? rows.map(d => {
               const rate = d.concluintesInscritos > 0 ? Math.round((d.concluintesParticipantes / d.concluintesInscritos) * 100) : 0;
-              const v = d.percentualAcimaPadrao1;
+              const vc = valorContinuo(d);
               return (
                 <tr key={d.codigo} className={d.conceito == null ? 'sc' : 'clk'} style={d.conceito == null ? undefined : { cursor: 'pointer' }} title={d.conceito == null ? undefined : 'Ver histórico de conceitos do curso'} onClick={d.conceito == null ? undefined : () => { setCurso(d.codigo); setCursoAberto(true); }}>
                   <td>
                     <b className="nm">{cname(d)}</b>
-                    <span className="cod">Cód: {d.codigo} · Área: {d.codigoArea} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
+                    <span className="cod">Cód: {d.codigo} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
                   </td>
                   <td className="un hm">{d.municipio}</td>
                   {d.conceito == null ? (
@@ -209,13 +252,10 @@ export function Enade2025Tab() {
                   <td className="c nu">{d.concluintesParticipantes}<span className="cod">({rate}%)</span></td>
                   <td className="c nu hm">{d.concluinteAcimaBasico ?? '—'}</td>
                   <td className="c">
-                    {v == null ? (
-                      <span className="nu" style={{ color: '#94a3b8' }} title="Indicador divulgado apenas para licenciaturas">—</span>
+                    {vc == null || d.conceito == null ? (
+                      <span className="nu" style={{ color: '#94a3b8' }}>—</span>
                     ) : (
-                      <>
-                        <b className="nu" style={{ color: pcText(v) }}>{fmt(v * 100)}%</b>
-                        <div className="mini"><i style={{ width: `${v * 100}%`, background: pcColor(v) }} /></div>
-                      </>
+                      <b className="nu" style={{ color: txtConceito[d.conceito] }}>{vc.texto}</b>
                     )}
                   </td>
                 </tr>
@@ -226,7 +266,7 @@ export function Enade2025Tab() {
         <div className="legenda">
           {CONC.map(n => <span key={n} style={{ ['--c' as string]: statusColors[n] }}>{statusLabels[n]}: {statusRanges[n]}</span>)}
         </div>
-        <div className="nota">% Acima padrão 1: <span style={{ color: '#16A34A', fontWeight: 800 }}>verde</span> a partir de 70% · <span style={{ color: '#a16207', fontWeight: 800 }}>amarelo</span> a partir de 50% · <span style={{ color: '#DC2626', fontWeight: 800 }}>vermelho</span> abaixo de 50%. Partic. mostra a taxa de participação entre parênteses.</div>
+        <div className="nota">Valor contínuo: proporção de concluintes no Básico ou acima, de 0 a 1 (licenciaturas e Medicina), ou conceito contínuo, de 0 a 5 (bacharelados e tecnológicos). A cor segue o conceito; as faixas estão em &quot;Como o conceito é calculado&quot;. Partic. mostra a taxa de participação entre parênteses.</div>
       </div>
       <CourseModal codigo={curso} open={cursoAberto} onClose={() => setCursoAberto(false)} />
     </div>
