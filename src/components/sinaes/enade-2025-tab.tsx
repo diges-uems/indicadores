@@ -127,9 +127,9 @@ export function Enade2025Tab() {
   const [fs, setFs] = useState('');
   const [sort, setSort] = useState<{ col: SortCol; dir: 1 | -1 }>({ col: 'conceito', dir: 1 });
 
-  const rows = useMemo(() => {
+  const { rows, vazio } = useMemo(() => {
     const nq = norm(q);
-    const l = enade2025Data.filter(d =>
+    const l = enade2025Data.filter(d => !d.extinto &&
       (!nq || norm(cname(d)).includes(nq)) &&
       (!fa || d.area === fa) &&
       (!fu || d.municipio === fu) &&
@@ -141,7 +141,8 @@ export function Enade2025Tab() {
         : (a.conceito ?? 99) - (b.conceito ?? 99);
       return sort.dir * c;
     });
-    return l;
+    // Cursos extintos ficam sempre por último, sem filtros nem ordenação
+    return { rows: [...l, ...enade2025Data.filter(d => d.extinto)], vazio: l.length === 0 };
   }, [q, fa, fu, fs, sort]);
 
   const toggle = (col: SortCol) =>
@@ -257,13 +258,14 @@ export function Enade2025Tab() {
             </tr>
           </thead>
           <tbody>
-            {rows.length ? rows.map(d => {
+            {vazio && <tr><td colSpan={8} style={{ color: '#64748b' }}>Nenhum curso encontrado.</td></tr>}
+            {rows.map(d => {
               const rate = d.concluintesInscritos > 0 ? Math.round((d.concluintesParticipantes / d.concluintesInscritos) * 100) : 0;
               const vc = valorContinuo(d);
               return (
                 <tr key={d.codigo} className={d.conceito == null ? 'sc' : 'clk'} style={d.conceito == null ? undefined : { cursor: 'pointer' }} title={d.conceito == null ? undefined : 'Ver histórico de conceitos do curso'} onClick={d.conceito == null ? undefined : () => { setCurso(d.codigo); setCursoAberto(true); }}>
                   <td>
-                    <b className="nm">{cname(d)}</b>
+                    <b className="nm">{cname(d)}</b>{d.extinto && <span className="ext">Extinto</span>}
                     <span className="cod">Cód: {d.codigo} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
                   </td>
                   <td className="un hm">{d.municipio}</td>
@@ -300,7 +302,7 @@ export function Enade2025Tab() {
                   </td>
                 </tr>
               );
-            }) : <tr><td colSpan={8} style={{ color: '#64748b' }}>Nenhum curso encontrado.</td></tr>}
+            })}
           </tbody>
         </table>
         <div className="legenda">
