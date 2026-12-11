@@ -8,7 +8,16 @@ import { convertToRange } from '@/lib/sinaes/converters';
 import { statusColors } from '@/lib/sinaes/status-config';
 import { fmt, ink } from '@/lib/sinaes/format';
 import { MODAL_CLASS } from './section-modal';
+import { enade2025Data } from '@/data/enade-2025-data';
 import s from './ciclo-tab.module.css';
+
+// Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
+type Real25 = { valor: number; conceito: number } | null;
+
+function real2025(codigo: string): Real25 {
+  const e = enade2025Data.find(d => d.codigo === codigo);
+  return e?.percentualAcimaPadrao1 != null && e.conceito != null ? { valor: e.percentualAcimaPadrao1, conceito: e.conceito } : null;
+}
 
 interface CourseModalProps {
   codigo: string | null;
@@ -21,18 +30,25 @@ function ComparisonCard({
   v,
   n,
   ciclo,
+  real,
 }: {
   title: string;
   v: number | null;
   n: number | null | undefined;
   ciclo?: boolean;
+  real?: Real25;
 }) {
+  if (real) {
+    v = real.valor;
+    n = null;
+  }
+  const max = real ? 1 : 5;
   if (v == null) {
     return <div className={`${s.cmp} ${s.nd}`}>{title} indisponível</div>;
   }
   const d = n != null ? v - n : 0;
   const pos = d >= 0;
-  const f = convertToRange(v) ?? 1;
+  const f = real ? real.conceito : convertToRange(v) ?? 1;
   return (
     <div className={s.cmp}>
       <div className={s.top}>
@@ -45,15 +61,15 @@ function ComparisonCard({
             {pos ? '↑' : '↓'} {fmt(Math.abs(d))} vs Nac.
           </span>
         ) : (
-          <span className={`${s.dl} ${s.s}`}>Sem ref.</span>
+          <span className={`${s.dl} ${s.s}`}>{real ? 'Escala 0 a 1' : 'Sem ref.'}</span>
         )}
       </div>
       <div className={s.mid}>
         <div>
-          <small>Contínuo</small>
-          <div className={s.big} title="Nota contínua">
+          <small>{real ? 'Proporção' : 'Contínuo'}</small>
+          <div className={s.big} title={real ? 'Proporção de concluintes no Básico ou acima' : 'Nota contínua'}>
             {fmt(v, 3)}
-            <span>/ 5,0</span>
+            <span>/ {real ? '1,0' : '5,0'}</span>
           </div>
         </div>
         <div>
@@ -64,11 +80,11 @@ function ComparisonCard({
         </div>
       </div>
       <div className={s.bar}>
-        <i style={{ width: `${(v / 5) * 100}%`, background: statusColors[f] }} />
+        <i style={{ width: `${(v / max) * 100}%`, background: statusColors[f] }} />
         {n != null && <u style={{ left: `${(n / 5) * 100}%` }} />}
       </div>
       <div className={s.lab}>
-        <span>Seu curso</span>
+        <span>{real ? 'Concluintes no Básico ou acima' : 'Seu curso'}</span>
         {n != null && <span>Média Nac. ({fmt(n)})</span>}
       </div>
       {ciclo && <p className={s.pend}>Nota de 2025 ainda não divulgada pelo INEP.</p>}
@@ -90,19 +106,21 @@ function HistoricalRow({
   record,
   prefix,
   years,
+  real,
 }: {
   label: string;
   record: ProcessedCourseData;
   prefix: string;
   years: number[];
+  real?: Real25;
 }) {
-  const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
+  const values = years.map(y => (real && y === 2025 ? real.valor : (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined));
 
   return (
     <tr>
       <td>{label}</td>
       {values.map((v, i) => {
-        const f = v != null ? convertToRange(v) ?? 1 : null;
+        const f = v == null ? null : real && years[i] === 2025 ? real.conceito : convertToRange(v) ?? 1;
         return (
           <td key={i} className={years[i] === 2025 ? s.sh : undefined}>
             {v != null && f != null && (
@@ -123,15 +141,17 @@ function formatNum(v: number | null | undefined): string {
   return v == null ? '-' : Number(v).toFixed(3).replace('.', ',');
 }
 
+const CONCEITO_LABEL: Record<number, string> = {
+  1: '1 - Não atende',
+  2: '2 - Insuficiente',
+  3: '3 - Suficiente',
+  4: '4 - Bom',
+  5: '5 - Muito bom',
+};
+
 function formatConcept(v: number | null | undefined): string {
   if (v == null) return '-';
-  const r = convertToRange(v);
-  if (r === 1) return '1 - Não atende';
-  if (r === 2) return '2 - Insuficiente';
-  if (r === 3) return '3 - Suficiente';
-  if (r === 4) return '4 - Bom';
-  if (r === 5) return '5 - Muito bom';
-  return '-';
+  return CONCEITO_LABEL[convertToRange(v) ?? 0] ?? '-';
 }
 
 function formatSit(v: number | null, n: number | null | undefined): string {
@@ -146,13 +166,15 @@ function PrintHistoricalRow({
   record,
   prefix,
   years,
+  real,
 }: {
   label: string;
   record: ProcessedCourseData;
   prefix: string;
   years: number[];
+  real?: Real25;
 }) {
-  const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
+  const values = years.map(y => (real && y === 2025 ? real.valor : (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined));
 
   return (
     <tr className="border-b border-gray-100">
@@ -175,6 +197,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
 
   if (!record) return null;
   const anos = anosComDado(record);
+  const real = record.en != null && (record as unknown as Record<string, unknown>).enade2025 != null ? real2025(record.codigo) : null;
 
   const ac = getCleanArea(record.area);
   const b = nationalBenchmarks[ac] || ({} as Record<string, number>);
@@ -223,7 +246,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
           <div className={s.mb}>
             <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
             <div className={s.cmps}>
-              <ComparisonCard title="ENADE" v={record.en} n={b.enade} />
+              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} />
               <ComparisonCard title="IDD" v={record.id} n={b.idd} ciclo />
               <ComparisonCard title="CPC" v={record.cp} n={b.cpc} ciclo />
             </div>
@@ -237,7 +260,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  <HistoricalRow label="ENADE" record={record} prefix="enade" years={anos} />
+                  <HistoricalRow label="ENADE" record={record} prefix="enade" years={anos} real={real} />
                   <HistoricalRow label="IDD" record={record} prefix="idd" years={anos} />
                   <HistoricalRow label="CPC" record={record} prefix="cpc" years={anos} />
                 </tbody>
@@ -302,10 +325,10 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 <tbody>
                   <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>ENADE</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{formatNum(record.en)}</td>
-                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>{formatConcept(record.en)}</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'center' }}>{formatNum(b.enade)}</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'right' }}>{formatSit(record.en, b.enade)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{real ? `${formatNum(real.valor)} (0 a 1)` : formatNum(record.en)}</td>
+                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>{real ? CONCEITO_LABEL[real.conceito] : formatConcept(record.en)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'center' }}>{real ? '-' : formatNum(b.enade)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'right' }}>{real ? 'Sem Referência' : formatSit(record.en, b.enade)}</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>IDD <span style={{ fontWeight: 400, fontSize: '0.75rem', color: '#6b7280' }}>(ciclo 2021-2023)</span></td>
@@ -372,7 +395,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     </tr>
                   </thead>
                   <tbody>
-                    <PrintHistoricalRow label="ENADE" record={record} prefix="enade" years={anos} />
+                    <PrintHistoricalRow label="ENADE" record={record} prefix="enade" years={anos} real={real} />
                     <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>IDD</td>
                       {anos.map(y => {
