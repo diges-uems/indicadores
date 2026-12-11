@@ -56,6 +56,25 @@ function Kpi({ nome, n, cor, sub, i }: { nome: string; n: number; cor?: number; 
   );
 }
 
+function FaixaCard({ titulo, medida, faixas, nota }: { titulo: string; medida: string; faixas: string[]; nota: string }) {
+  return (
+    <div className="card fx">
+      <span className="fx-t">{titulo}</span>
+      <span className="fx-m">{medida}</span>
+      <ul>
+        {[5, 4, 3, 2, 1].map(n => (
+          <li key={n}>
+            <b className="cq" style={{ background: statusColors[n], color: ink(n) }}>{n}</b>
+            <span className="fx-l">{statusLabels[n]}</span>
+            <span className="fx-v">{faixas[n - 1]}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="nota">{nota}</p>
+    </div>
+  );
+}
+
 export function Enade2025Tab() {
   const [q, setQ] = useState('');
   const [curso, setCurso] = useState<string | null>(null);
@@ -133,6 +152,22 @@ export function Enade2025Tab() {
           <span style={{ ['--c' as string]: '#cbd5e1' }}>Ciclo anterior (coluna clara)</span>
         </div>
         <div className="nota">{`Ciclo anterior considera ${comPrev} de ${total} cursos; ${total - comPrev} sem conceito anterior (não entram nas barras do ciclo anterior). Percentuais de cada série sobre o seu próprio total.`}</div>
+      </div>
+
+      <h3 className="sec" style={delay(8)}>Como o conceito é calculado</h3>
+      <div className="grid g2 faixas">
+        <FaixaCard
+          titulo="Licenciaturas e Medicina"
+          medida="% de concluintes no Básico ou acima"
+          faixas={['0 a 39,9%', '40 a 59,9%', '60 a 74,9%', '75 a 89,9%', '90 a 100%']}
+          nota="Régua fixa: o conceito depende só da proporção de alunos que atingiu o padrão mínimo. Fonte: INEP, Nota Técnica nº 8/2026; Medicina segue os mesmos cortes."
+        />
+        <FaixaCard
+          titulo="Bacharelados"
+          medida="Conceito contínuo (0 a 5)"
+          faixas={['0 a 0,944', '0,945 a 1,944', '1,945 a 2,944', '2,945 a 3,944', '3,945 a 5']}
+          nota="Régua relativa: a nota média do curso é padronizada em relação aos demais cursos da mesma área no Brasil. Fonte: INEP."
+        />
       </div>
 
       <h3 className="sec" style={delay(8)}>Monitoramento ENADE 2025</h3>
