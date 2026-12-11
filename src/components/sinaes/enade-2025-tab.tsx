@@ -19,9 +19,9 @@ const cname = (d: Enade2025Entry) => d.area + (grauMap[d.codigo] ? ` (${grauMap[
 const txtConceito: Record<number, string> = { 1: '#DC2626', 2: '#dc4c4c', 3: '#a16207', 4: '#15803d', 5: '#16A34A' };
 
 // Valor contínuo que define o conceito (INEP): % no Básico ou acima (licenciaturas e Medicina,
-// 0 a 1) ou conceito contínuo (bacharelados, 0 a 5). `pos` normaliza para 0-1 (barra e ordenação).
+// 0 a 1) ou conceito contínuo (bacharelados, 0 a 5). `pos` normaliza para 0-1 (ordenação).
 function valorContinuo(d: Enade2025Entry): { texto: string; pos: number } | null {
-  if (d.percentualAcimaPadrao1 != null) return { texto: `${fmt(d.percentualAcimaPadrao1 * 100)}%`, pos: d.percentualAcimaPadrao1 };
+  if (d.percentualAcimaPadrao1 != null) return { texto: fmt(d.percentualAcimaPadrao1, 3), pos: d.percentualAcimaPadrao1 };
   if (d.conceitoContinuo != null) return { texto: fmt(d.conceitoContinuo, 3), pos: d.conceitoContinuo / 5 };
   return null;
 }
@@ -166,8 +166,8 @@ export function Enade2025Tab() {
       <div className="grid g2 faixas">
         <FaixaCard
           titulo="Licenciaturas e Medicina"
-          medida="% de concluintes no Básico ou acima"
-          faixas={['0 a 39,9%', '40 a 59,9%', '60 a 74,9%', '75 a 89,9%', '90 a 100%']}
+          medida="Proporção de concluintes no Básico ou acima (0 a 1)"
+          faixas={['0 a 0,399', '0,400 a 0,599', '0,600 a 0,749', '0,750 a 0,899', '0,900 a 1']}
           nota="Régua fixa: o conceito depende só da proporção de alunos que atingiu o padrão mínimo. Fonte: INEP, Nota Técnica nº 8/2026; Medicina segue os mesmos cortes."
         />
         <FaixaCard
@@ -255,10 +255,7 @@ export function Enade2025Tab() {
                     {vc == null || d.conceito == null ? (
                       <span className="nu" style={{ color: '#94a3b8' }}>—</span>
                     ) : (
-                      <>
-                        <b className="nu" style={{ color: txtConceito[d.conceito] }}>{vc.texto}</b>
-                        <div className="mini"><i style={{ width: `${vc.pos * 100}%`, background: statusColors[d.conceito] }} /></div>
-                      </>
+                      <b className="nu" style={{ color: txtConceito[d.conceito] }}>{vc.texto}</b>
                     )}
                   </td>
                 </tr>
@@ -269,7 +266,7 @@ export function Enade2025Tab() {
         <div className="legenda">
           {CONC.map(n => <span key={n} style={{ ['--c' as string]: statusColors[n] }}>{statusLabels[n]}: {statusRanges[n]}</span>)}
         </div>
-        <div className="nota">Valor contínuo: % de concluintes no Básico ou acima (licenciaturas e Medicina) ou conceito contínuo de 0 a 5 (bacharelados). A cor segue o conceito; as faixas estão em &quot;Como o conceito é calculado&quot;. Partic. mostra a taxa de participação entre parênteses.</div>
+        <div className="nota">Valor contínuo: proporção de concluintes no Básico ou acima, de 0 a 1 (licenciaturas e Medicina), ou conceito contínuo, de 0 a 5 (bacharelados). A cor segue o conceito; as faixas estão em &quot;Como o conceito é calculado&quot;. Partic. mostra a taxa de participação entre parênteses.</div>
       </div>
       <CourseModal codigo={curso} open={cursoAberto} onClose={() => setCursoAberto(false)} />
     </div>
