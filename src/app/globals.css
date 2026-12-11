@@ -377,6 +377,7 @@ nav.abas button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px;
 .e25 .balao-txt::after { content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:#0f172a; }
 .e25 .balao:hover .balao-txt, .e25 .balao:focus .balao-txt { opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); }
 .e25 tr.sc td { background:#f8fafc; }
+.e25 .ext { display:inline-block; margin-left:8px; padding:2px 7px; border-radius:6px; background:#fee2e2; color:#b91c1c; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; }
 .e25 .st { display:inline-block; padding:4px 9px; border-radius:8px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
 .e25 .mini { height:6px; background:#f1f5f9; border-radius:999px; overflow:hidden; max-width:80px; margin:5px auto 0; }
 .e25 .mini i { display:block; height:100%; border-radius:999px; }

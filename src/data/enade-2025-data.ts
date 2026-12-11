@@ -5,6 +5,7 @@ export interface Enade2025Entry {
   municipio: string;
   modalidade: string;
   conceito: number | null; // Integer concept 1-5; null = SC (sem conceito)
+  extinto?: boolean; // Curso extinto: fica sempre no fim da tabela, fora de filtros e ordenação
   observacao?: string; // Shown as a tooltip balloon (e.g. why the course has no concept)
   concluintesInscritos: number;
   concluintesParticipantes: number;
@@ -51,6 +52,6 @@ export const enade2025Data: Enade2025Entry[] = [
   { area: 'Administração', codigoArea: 1, codigo: '113045', municipio: 'Ponta Porã', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 33, concluintesParticipantes: 20, conceitoContinuo: 2.130 },
   { area: 'Ciências Econômicas', codigoArea: 13, codigo: '68319', municipio: 'Ponta Porã', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 12, concluintesParticipantes: 10, conceitoContinuo: 1.014 },
   // Tecnológicos — mesma planilha INEP
-  { area: 'Logística', codigoArea: 94, codigo: '1591584', municipio: 'Jardim', modalidade: 'Presencial', conceito: null, concluintesInscritos: 3, concluintesParticipantes: 0, observacao: 'Sem conceito (SC): nenhum dos 3 concluintes inscritos participou da prova do ENADE 2025.' },
+  { area: 'Logística', codigoArea: 94, codigo: '1591584', municipio: 'Jardim', modalidade: 'Presencial', conceito: null, concluintesInscritos: 3, concluintesParticipantes: 0, extinto: true, observacao: 'Sem conceito (SC): nenhum dos 3 concluintes inscritos participou da prova do ENADE 2025.' },
   { area: 'Administração', codigoArea: 1, codigo: '113047', municipio: 'Maracaju', modalidade: 'Presencial', conceito: 2, concluintesInscritos: 26, concluintesParticipantes: 20, conceitoContinuo: 1.340 },
 ];
