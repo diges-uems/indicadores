@@ -4,7 +4,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { enade2025Data, type Enade2025Entry } from '@/data/enade-2025-data';
 import { grauMap } from '@/data/grau-map';
 import { CourseModal } from './course-modal';
-import { statusColors, statusLabels, statusRanges } from '@/lib/sinaes/status-config';
+import { statusColors, statusLabels } from '@/lib/sinaes/status-config';
 
 // Conceito do ciclo anterior (último ENADE antes de 2025: enade2021; Medicina: enade2023; bacharelados: enade2022),
 // nota contínua convertida pelas faixas de statusRanges. Cursos fora do mapa não tinham conceito anterior.
@@ -186,7 +186,7 @@ export function Enade2025Tab() {
               <div className="x"><span>Anterior</span><span>2025</span></div>
               <div className="rot">
                 <b className="cq" style={{ background: statusColors[i], color: ink(i) }}>{i}</b>
-                <div>{statusLabels[i]}<span>{statusRanges[i]}</span></div>
+                <div>{statusLabels[i]}</div>
               </div>
             </div>
           ))}
@@ -306,7 +306,7 @@ export function Enade2025Tab() {
           </tbody>
         </table>
         <div className="legenda">
-          {CONC.map(n => <span key={n} style={{ ['--c' as string]: statusColors[n] }}>{statusLabels[n]}: {statusRanges[n]}</span>)}
+          {CONC.map(n => <span key={n} style={{ ['--c' as string]: statusColors[n] }}>{statusLabels[n]}</span>)}
         </div>
         <div className="nota">Valor contínuo: proporção de concluintes no Básico ou acima, de 0 a 1 (licenciaturas e Medicina), ou conceito contínuo, de 0 a 5 (bacharelados e tecnológicos). A cor segue o conceito; as faixas estão em &quot;Como o conceito é calculado&quot;. Partic. mostra a taxa de participação entre parênteses.</div>
       </div>
