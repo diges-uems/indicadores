@@ -202,9 +202,9 @@ export function Enade2025Tab() {
       <div className="grid g2 faixas">
         <FaixaCard
           titulo="Licenciaturas e Medicina"
-          medida="Proporção de concluintes no Básico ou acima (0 a 1)"
+          medida="Proporção de concluintes no padrão mínimo ou acima (0 a 1)"
           faixas={['0 a 0,399', '0,400 a 0,599', '0,600 a 0,749', '0,750 a 0,899', '0,900 a 1']}
-          nota="Régua fixa: o conceito depende só da proporção de alunos que atingiu o padrão mínimo. Fonte: INEP, Nota Técnica nº 8/2026; Medicina segue os mesmos cortes."
+          nota="Régua fixa: o conceito depende só da proporção de alunos que atingiu o padrão mínimo (Básico nas licenciaturas, Proficiente em Medicina). Fontes: INEP, Nota Técnica nº 8/2026 (Enade, licenciaturas) e Nota Técnica nº 40/2025 (Enamed, Medicina)."
         />
         <FaixaCard
           titulo="Bacharelados e Tecnológicos"
