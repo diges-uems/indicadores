@@ -171,7 +171,7 @@ export function Enade2025Tab() {
           nota="Régua fixa: o conceito depende só da proporção de alunos que atingiu o padrão mínimo. Fonte: INEP, Nota Técnica nº 8/2026; Medicina segue os mesmos cortes."
         />
         <FaixaCard
-          titulo="Bacharelados"
+          titulo="Bacharelados e Tecnológicos"
           medida="Conceito contínuo (0 a 5)"
           faixas={['0 a 0,944', '0,945 a 1,944', '1,945 a 2,944', '2,945 a 3,944', '3,945 a 5']}
           nota="Régua relativa: a nota média do curso é padronizada em relação aos demais cursos da mesma área no Brasil. Fonte: INEP."
@@ -266,7 +266,7 @@ export function Enade2025Tab() {
         <div className="legenda">
           {CONC.map(n => <span key={n} style={{ ['--c' as string]: statusColors[n] }}>{statusLabels[n]}: {statusRanges[n]}</span>)}
         </div>
-        <div className="nota">Valor contínuo: proporção de concluintes no Básico ou acima, de 0 a 1 (licenciaturas e Medicina), ou conceito contínuo, de 0 a 5 (bacharelados). A cor segue o conceito; as faixas estão em &quot;Como o conceito é calculado&quot;. Partic. mostra a taxa de participação entre parênteses.</div>
+        <div className="nota">Valor contínuo: proporção de concluintes no Básico ou acima, de 0 a 1 (licenciaturas e Medicina), ou conceito contínuo, de 0 a 5 (bacharelados e tecnológicos). A cor segue o conceito; as faixas estão em &quot;Como o conceito é calculado&quot;. Partic. mostra a taxa de participação entre parênteses.</div>
       </div>
       <CourseModal codigo={curso} open={cursoAberto} onClose={() => setCursoAberto(false)} />
     </div>
