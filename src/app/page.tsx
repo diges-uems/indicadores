@@ -42,7 +42,7 @@ export default function Home() {
               </p>
             </div>
             <p className="text-xs text-slate-400">
-              Dados oficiais INEP/MEC • Última atualização: 2025
+              Dados oficiais INEP/MEC • Última atualização: 2026
             </p>
           </div>
         </footer>

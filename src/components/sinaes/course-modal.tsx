@@ -76,13 +76,6 @@ function ComparisonCard({
   );
 }
 
-// Variation between the first and the last year with data (e.g. 2022 → 2025 for bacharelados)
-function computeVariation(values: (number | undefined)[]): { d: number; hasVar: boolean } {
-  const idx = values.map((v, i) => (v != null ? i : -1)).filter(i => i >= 0);
-  if (idx.length < 2) return { d: 0, hasVar: false };
-  return { d: values[idx[idx.length - 1]]! - values[idx[0]]!, hasVar: true };
-}
-
 const ANOS = [2021, 2022, 2023, 2025];
 
 // Só os anos em que o curso tem alguma nota (ENADE, IDD ou CPC), para não exibir colunas vazias
@@ -104,7 +97,6 @@ function HistoricalRow({
   years: number[];
 }) {
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
-  const { d } = computeVariation(values);
 
   return (
     <tr>
@@ -122,7 +114,6 @@ function HistoricalRow({
           </td>
         );
       })}
-      <td className={`${s.va} ${d > 0 ? s.up : d < 0 ? s.down : ''}`}>{d ? (d > 0 ? '+' : '') + fmt(d, 3) : ''}</td>
     </tr>
   );
 }
@@ -162,14 +153,6 @@ function PrintHistoricalRow({
   years: number[];
 }) {
   const values = years.map(y => (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined);
-  const { d, hasVar } = computeVariation(values);
-
-  let varHtml = '-';
-  if (hasVar) {
-    if (d > 0) varHtml = `↑ +${d.toFixed(3).replace('.', ',')}`;
-    else if (d < 0) varHtml = `↓ ${d.toFixed(3).replace('.', ',')}`;
-    else varHtml = '= 0,000';
-  }
 
   return (
     <tr className="border-b border-gray-100">
@@ -179,7 +162,6 @@ function PrintHistoricalRow({
           {v == null ? <span className="text-gray-400">-</span> : formatNum(v)}
         </td>
       ))}
-      <td className="p-2 text-right font-bold">{varHtml}</td>
     </tr>
   );
 }
@@ -252,7 +234,6 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                   <tr>
                     <th>Indicador</th>
                     {anos.map(y => <th key={y}>{String(y).slice(2)}</th>)}
-                    <th>Var</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -262,6 +243,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 </tbody>
               </table>
             </div>
+            <p className={s.metod}>As notas do ciclo 2021-2023 foram calculadas com metodologia diferente da usada a partir de 2025, por isso não devem ser comparadas diretamente.</p>
           </div>
         </div>
       </DialogContent>
@@ -387,7 +369,6 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <tr style={{ backgroundColor: '#f3f4f6' }}>
                       <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '1px solid #d1d5db' }}>Indicador</th>
                       {anos.map(y => <th key={y} style={{ padding: '0.5rem', borderBottom: '1px solid #d1d5db' }}>{y}</th>)}
-                      <th style={{ padding: '0.5rem', textAlign: 'right', borderBottom: '1px solid #d1d5db' }}>Variação</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -398,7 +379,6 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                         const v = (record as unknown as Record<string, unknown>)[`idd${y}`] as number | undefined;
                         return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y === 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
                       })}
-                      <td style={{ padding: '0.5rem', textAlign: 'right' }}>-</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>CPC</td>
@@ -406,11 +386,13 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                         const v = (record as unknown as Record<string, unknown>)[`cpc${y}`] as number | undefined;
                         return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y === 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
                       })}
-                      <td style={{ padding: '0.5rem', textAlign: 'right' }}>-</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: '#6b7280', fontStyle: 'italic' }}>
+                As notas do ciclo 2021-2023 foram calculadas com metodologia diferente da usada a partir de 2025, por isso não devem ser comparadas diretamente.
+              </p>
             </div>
 
             {/* Legend */}
