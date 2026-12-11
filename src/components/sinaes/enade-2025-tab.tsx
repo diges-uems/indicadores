@@ -229,7 +229,7 @@ export function Enade2025Tab() {
                 <tr key={d.codigo} className={d.conceito == null ? 'sc' : 'clk'} style={d.conceito == null ? undefined : { cursor: 'pointer' }} title={d.conceito == null ? undefined : 'Ver histórico de conceitos do curso'} onClick={d.conceito == null ? undefined : () => { setCurso(d.codigo); setCursoAberto(true); }}>
                   <td>
                     <b className="nm">{cname(d)}</b>
-                    <span className="cod">Cód: {d.codigo} · Área: {d.codigoArea} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
+                    <span className="cod">Cód: {d.codigo} · {d.modalidade}<span className="mo"> · {d.municipio}</span></span>
                   </td>
                   <td className="un hm">{d.municipio}</td>
                   {d.conceito == null ? (
