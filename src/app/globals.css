@@ -386,6 +386,8 @@ nav.abas button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px;
 .e25 td { padding:12px; border-bottom:1px solid #f1f5f9; vertical-align:middle; overflow-wrap:anywhere; }
 .e25 th.c, .e25 td.c { text-align:center; }
 .e25 th[data-s] { cursor:pointer; user-select:none; }
+.e25 thead th { white-space:nowrap; font-size:11px; letter-spacing:.03em; padding:14px 5px; vertical-align:middle; }
+.e25 thead th:first-child { padding-left:12px; }
 .e25 th[data-s]:hover { color:var(--navy); }
 .e25 td .cod { display:block; font-size:10px; font-weight:700; letter-spacing:.02em; color:var(--mudo); margin-top:2px; }
 .e25 td.un { font-weight:800; font-size:12px; text-transform:uppercase; }
@@ -411,7 +413,7 @@ nav.abas button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px;
   .e25 .hm { display:none; }
   .e25 .mo { display:inline; }
   .e25 th, .e25 td { padding:8px 3px; }
-  .e25 th { font-size:9px; letter-spacing:.02em; }
+  .e25 th, .e25 thead th { font-size:9px; letter-spacing:.02em; white-space:normal; padding:8px 3px; }
   .e25 .nu { font-size:12px; }
   .e25 .cq { width:26px; height:26px; font-size:13px; border-radius:8px; }
   .e25 .mini { max-width:100%; }
