@@ -243,6 +243,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 </tbody>
               </table>
             </div>
+            <p className={s.metod}>As notas do ciclo 2021-2023 foram calculadas com metodologia diferente da usada a partir de 2025, por isso não devem ser comparadas diretamente.</p>
           </div>
         </div>
       </DialogContent>
@@ -389,6 +390,9 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                   </tbody>
                 </table>
               </div>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: '#6b7280', fontStyle: 'italic' }}>
+                As notas do ciclo 2021-2023 foram calculadas com metodologia diferente da usada a partir de 2025, por isso não devem ser comparadas diretamente.
+              </p>
             </div>
 
             {/* Legend */}
