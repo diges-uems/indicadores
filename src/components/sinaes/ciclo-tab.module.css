@@ -133,13 +133,11 @@
 .hist table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
 .hist th { text-align: center; padding: 12px 4px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #e2e8f0; }
 .hist th:first-child { text-align: left; width: 92px; padding-left: 14px; }
-.hist th:last-child { width: 84px; }
 .hist td { text-align: center; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; }
 .hist tr:last-child td { border-bottom: 0; }
 .hist td:first-child { text-align: left; font-weight: 900; text-transform: uppercase; font-size: 12.5px; padding-left: 14px; }
 .hist td.sh { background: #f1f5f9; }
 .hist .v { display: inline-block; padding: 4px 8px; border-radius: 8px; font-weight: 900; font-size: 12.5px; border: 1px solid #cbd5e1; font-variant-numeric: tabular-nums; }
-.hist td.va { font-weight: 900; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .smBody { padding: 26px; overflow-y: auto; overflow-x: hidden; flex: 1; min-height: 0; background: #fff; }
 .smBody .est td.un { font-size: 24px; }
 .smBody .hb { margin: 16px 0; }
@@ -180,12 +178,10 @@
   .mb, .smBody { padding: 14px; }
   .hist { padding: 4px 2px; }
   .hist th { font-size: 8px; padding: 8px 1px; letter-spacing: 0; }
-  .hist th:first-child, .hist th:last-child { width: auto; }
   .hist th:first-child { width: 46px; padding-left: 4px; }
   .hist td:first-child { font-size: 9px; padding-left: 4px; }
   .hist td { padding: 8px 1px; }
   .hist .v { padding: 2px; font-size: 9.5px; border-radius: 5px; }
-  .hist td.va { font-size: 9.5px; }
   .smBody .hb .n { width: 92px; font-size: 11px; }
   .smBody .est td.un { font-size: 15px; }
 }
