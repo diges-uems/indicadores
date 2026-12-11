@@ -20,10 +20,12 @@ function ComparisonCard({
   title,
   v,
   n,
+  ciclo,
 }: {
   title: string;
   v: number | null;
   n: number | null | undefined;
+  ciclo?: boolean;
 }) {
   if (v == null) {
     return <div className={`${s.cmp} ${s.nd}`}>{title} indisponível</div>;
@@ -34,7 +36,10 @@ function ComparisonCard({
   return (
     <div className={s.cmp}>
       <div className={s.top}>
-        <h4>{title}</h4>
+        <div>
+          <h4>{title}</h4>
+          {ciclo && <span className={s.cic}>Ciclo 2021-2023</span>}
+        </div>
         {n != null ? (
           <span className={`${s.dl} ${pos ? s.p : s.n}`}>
             {pos ? '↑' : '↓'} {fmt(Math.abs(d))} vs Nac.
@@ -66,6 +71,7 @@ function ComparisonCard({
         <span>Seu curso</span>
         {n != null && <span>Média Nac. ({fmt(n)})</span>}
       </div>
+      {ciclo && <p className={s.pend}>Nota de 2025 ainda não divulgada pelo INEP.</p>}
     </div>
   );
 }
@@ -112,6 +118,7 @@ function HistoricalRow({
                 {fmt(v, 3)}
               </span>
             )}
+            {v == null && years[i] === 2025 && prefix !== 'enade' && <span className={s.ag}>Aguardando INEP</span>}
           </td>
         );
       })}
@@ -235,8 +242,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
             <div className={s.cmps}>
               <ComparisonCard title="ENADE" v={record.en} n={b.enade} />
-              <ComparisonCard title="IDD" v={record.id} n={b.idd} />
-              <ComparisonCard title="CPC" v={record.cp} n={b.cpc} />
+              <ComparisonCard title="IDD" v={record.id} n={b.idd} ciclo />
+              <ComparisonCard title="CPC" v={record.cp} n={b.cpc} ciclo />
             </div>
             <h3 className={`${s.t} ${s.cen}`}>Histórico detalhado</h3>
             <div className={s.hist}>
@@ -319,14 +326,14 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <td style={{ padding: '0.75rem', textAlign: 'right' }}>{formatSit(record.en, b.enade)}</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
-                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>IDD</td>
+                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>IDD <span style={{ fontWeight: 400, fontSize: '0.75rem', color: '#6b7280' }}>(ciclo 2021-2023)</span></td>
                     <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{formatNum(record.id)}</td>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{formatConcept(record.id)}</td>
                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>{formatNum(b.idd)}</td>
                     <td style={{ padding: '0.75rem', textAlign: 'right' }}>{formatSit(record.id, b.idd)}</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
-                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>CPC</td>
+                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>CPC <span style={{ fontWeight: 400, fontSize: '0.75rem', color: '#6b7280' }}>(ciclo 2021-2023)</span></td>
                     <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{formatNum(record.cp)}</td>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{formatConcept(record.cp)}</td>
                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>{formatNum(b.cpc)}</td>
@@ -389,7 +396,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>IDD</td>
                       {anos.map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`idd${y}`] as number | undefined;
-                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>-</span> : formatNum(v)}</td>;
+                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y === 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
                       })}
                       <td style={{ padding: '0.5rem', textAlign: 'right' }}>-</td>
                     </tr>
@@ -397,7 +404,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>CPC</td>
                       {anos.map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`cpc${y}`] as number | undefined;
-                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>-</span> : formatNum(v)}</td>;
+                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y === 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
                       })}
                       <td style={{ padding: '0.5rem', textAlign: 'right' }}>-</td>
                     </tr>
