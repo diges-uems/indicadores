@@ -227,6 +227,8 @@
 .rkTab th:nth-child(2) { width: 28%; }
 .rkTab th:nth-child(3) { width: 28%; }
 .rkTab th:nth-child(4) { width: 13%; }
+/* colunas numéricas (Partic., Básico ou acima / Proficientes) centralizadas */
+.rkTab .rkHm { text-align: center; }
 /* licenciaturas e Medicina: coluna extra com os concluintes no Básico ou acima / Proficientes */
 .rkTab table.rk6 th:nth-child(2) { width: 24%; }
 .rkTab table.rk6 th:nth-child(3) { width: 22%; }
