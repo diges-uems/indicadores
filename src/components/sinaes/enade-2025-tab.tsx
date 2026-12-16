@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { enade2025Data, type Enade2025Entry } from '@/data/enade-2025-data';
+import { distanciaFaixa as calcFaixa } from '@/lib/sinaes/faixa';
 import { grauMap } from '@/data/grau-map';
 import { CourseModal } from './course-modal';
 import { statusColors, statusLabels } from '@/lib/sinaes/status-config';
@@ -20,39 +21,17 @@ const txtConceito: Record<number, string> = { 1: '#DC2626', 2: '#dc4c4c', 3: '#a
 
 // Valor contínuo que define o conceito (INEP): % no Básico ou acima (licenciaturas e Medicina,
 // 0 a 1) ou conceito contínuo (bacharelados, 0 a 5). `pos` normaliza para 0-1 (ordenação).
-// Cortes de faixa do INEP: proporção no Básico (NT 8/2026) e conceito contínuo dos bacharelados
-const CORTES_PROP = [0, 0.4, 0.6, 0.75, 0.9];
-const CORTES_CONT = [0, 0.945, 1.945, 2.945, 3.945];
-const r3 = (n: number) => Math.round(n * 1000) / 1000;
-const alunos = (n: number) => `${n} aluno${n === 1 ? '' : 's'}`;
-
-// Quanto falta para subir e quanta margem há antes de descer de faixa
+// Quanto falta para subir e quanta margem há antes de descer de faixa (regras em lib/sinaes/faixa)
 function distanciaFaixa(d: Enade2025Entry): string[] {
-  const c = d.conceito;
-  if (c == null) return [];
-  const linhas: string[] = [];
-  if (d.percentualAcimaPadrao1 != null && d.concluinteAcimaBasico != null && d.concluintesParticipantes > 0) {
-    // Licenciaturas e Medicina: proporção arredondada em 3 casas (NT 8/2026, item 7.4)
-    const P = d.concluintesParticipantes, A = d.concluinteAcimaBasico;
-    const minimo = (corte: number) => { let k = 0; while (k <= P && r3(k / P) < corte) k++; return k; };
-    if (c < 5) {
-      const k = minimo(CORTES_PROP[c]);
-      linhas.push(`Para subir ao conceito ${c + 1} (${fmt(CORTES_PROP[c], 3)}): mais ${alunos(k - A)} no Básico (${k} de ${P}).`);
-    } else linhas.push('Já está na faixa máxima.');
-    if (c > 1) {
-      const k = minimo(CORTES_PROP[c - 1]);
-      linhas.push(`Para cair ao conceito ${c - 1}: ${alunos(A - k + 1)} a menos no Básico (abaixo de ${fmt(CORTES_PROP[c - 1], 3)}).`);
-    } else linhas.push('Já está na faixa mínima.');
-  } else if (d.conceitoContinuo != null) {
-    // Bacharelados e tecnológicos: distância em pontos do conceito contínuo
-    const v = d.conceitoContinuo;
-    if (c < 5) linhas.push(`Para subir ao conceito ${c + 1}: mais ${fmt(CORTES_CONT[c] - v, 3)} ponto (corte ${fmt(CORTES_CONT[c], 3)}).`);
-    else linhas.push('Já está na faixa máxima.');
-    if (c > 1) linhas.push(`Margem antes de cair ao conceito ${c - 1}: ${fmt(v - CORTES_CONT[c - 1], 3)} ponto (corte ${fmt(CORTES_CONT[c - 1], 3)}).`);
-    else linhas.push('Já está na faixa mínima.');
-    linhas.push('A régua é relativa: depende também do desempenho dos outros cursos da área.');
-  }
-  return linhas;
+  const prop = d.percentualAcimaPadrao1 != null;
+  return calcFaixa({
+    conceito: d.conceito,
+    escala: prop ? 'proporcao' : 'continuo',
+    valor: prop ? d.percentualAcimaPadrao1! : d.conceitoContinuo ?? null,
+    participantes: d.concluintesParticipantes,
+    acima: d.concluinteAcimaBasico,
+    padrao: d.area === 'Medicina' ? 'Proficiente' : 'Básico',
+  });
 }
 
 function valorContinuo(d: Enade2025Entry): { texto: string; pos: number } | null {
