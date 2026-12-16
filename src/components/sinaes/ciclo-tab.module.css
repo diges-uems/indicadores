@@ -234,6 +234,8 @@
 .rkUems td { background: #eff6ff; }
 .rkEu td { background: #dbeafe; }
 .rkEu td:first-child { box-shadow: inset 4px 0 0 #1e3a8a; }
+/* o selo tem o mesmo azul da linha em destaque: fundo branco para não sumir */
+.rkEu .rkPub, .rkEu .rkPriv { background: #fff; }
 @media (max-width: 640px) {
   .rkKpis { gap: 6px; }
   .rkKpis > div { padding: 10px; }
