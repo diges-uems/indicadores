@@ -75,7 +75,7 @@ function ComparisonCard({
             {pos ? '↑' : '↓'} {fmt(Math.abs(d), real ? 3 : 2)} vs Nac.
           </span>
         ) : (
-          <span className={`${s.dl} ${s.s}`}>{real ? 'Escala 0 a 1' : 'Sem ref.'}</span>
+          <span className={`${s.dl} ${s.s}`}>{real ? 'Escala 0 a 1' : 'Sem referência'}</span>
         )}
       </div>
       <div className={s.mid}>
@@ -98,7 +98,7 @@ function ComparisonCard({
         {n != null && <u style={{ left: `${(n / max) * 100}%` }} />}
       </div>
       <div className={s.lab}>
-        <span>{real && n == null ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
+        <span>{real && n == null ? `Concluintes no ${padrao} ou acima` : 'Este curso'}</span>
         {n != null && <span>Média Nac. ({fmt(n, real ? 3 : 2)})</span>}
       </div>
       {faixa && faixa.length > 0 && (
