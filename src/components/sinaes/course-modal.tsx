@@ -15,14 +15,14 @@ import { RankingMs, temRankingMs } from './ranking-ms';
 import { faixaDoCurso } from '@/lib/sinaes/faixa';
 
 // Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
-type Real25 = { valor: number; conceito: number; media?: number } | null;
+type Real25 = { valor: number; conceito: number; media?: number; acima?: number; participantes?: number } | null;
 type Reais = Record<number, { valor: number; conceito: number }>;
 
 // Proporções reais por edição (2025, e 2026 no Enamed); a última é a que aparece no card
 function reaisDoCurso(codigo: string): { reais: Reais; ultimo: Real25 } {
   const e = enade2025Data.find(d => d.codigo === codigo);
   if (e?.percentualAcimaPadrao1 == null || e.conceito == null) return { reais: {}, ultimo: null };
-  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito, media: e.mediaNacional };
+  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito, media: e.mediaNacional, acima: e.concluinteAcimaBasico, participantes: e.concluintesParticipantes };
   const reais: Reais = { [e.edicao ?? 2025]: ultimo };
   if (e.anterior) reais[e.anterior.ano] = { valor: e.anterior.valor, conceito: e.anterior.conceito };
   return { reais, ultimo };
@@ -101,6 +101,11 @@ function ComparisonCard({
         <span>{real && n == null ? `Concluintes no ${padrao} ou acima` : 'Este curso'}</span>
         {n != null && <span>Média Nac. ({fmt(n, real ? 3 : 2)})</span>}
       </div>
+      {real?.acima != null && real.participantes != null && (
+        <p className={s.part}>
+          <b>{real.acima} de {real.participantes}</b> participantes {padrao === 'Básico' ? 'no nível Básico ou acima' : 'no nível Proficiente'}
+        </p>
+      )}
       {faixa && faixa.length > 0 && (
         <ul className={s.fx} aria-label="Distância para mudar de conceito">
           {faixa.map((l, i) => <li key={i}>{l}</li>)}
@@ -363,7 +368,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 <tbody>
                   <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>ENADE</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{real ? `${formatNum(real.valor)} (0 a 1)` : formatNum(record.en)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{real ? `${formatNum(real.valor)} (0 a 1)${real.acima != null ? ` · ${real.acima} de ${real.participantes} participantes` : ''}` : formatNum(record.en)}</td>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{real ? CONCEITO_LABEL[real.conceito] : formatConcept(record.en)}</td>
                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>{real ? formatNum(real.media) : formatNum(b.enade)}</td>
                     <td style={{ padding: '0.75rem', textAlign: 'right' }}>{real ? formatSit(real.valor, real.media) : formatSit(record.en, b.enade)}</td>
