@@ -257,13 +257,13 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             </div>
           </div>
           <div className={s.mb}>
-            {temRankingMs(ac) && (
+            {temRankingMs(ac, record.codigo) && (
               <div className={s.abas} role="tablist">
                 <button type="button" role="tab" aria-selected={abaMs !== codigo} className={abaMs !== codigo ? s.on : undefined} onClick={() => setAbaMs(null)}>Indicadores</button>
                 <button type="button" role="tab" aria-selected={abaMs === codigo} className={abaMs === codigo ? s.on : undefined} onClick={() => setAbaMs(codigo)}>Comparativo MS</button>
               </div>
             )}
-            {temRankingMs(ac) && abaMs === codigo ? (
+            {temRankingMs(ac, record.codigo) && abaMs === codigo ? (
               <RankingMs key={record.codigo} area={ac} codigo={record.codigo} />
             ) : (
             <>

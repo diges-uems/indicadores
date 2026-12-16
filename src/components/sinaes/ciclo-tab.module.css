@@ -207,7 +207,7 @@
 .rkTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .rkTop h3.t { margin-bottom: 4px; }
 .rkSub { margin: 0; font-size: 12px; font-weight: 600; color: #64748b; }
-.rkEd { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 3px; }
+.rkEd { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 3px; margin-bottom: 16px; }
 .rkEd button { border: 0; background: none; padding: 6px 14px; border-radius: 8px; font-weight: 900; font-size: 12.5px; color: #475569; cursor: pointer; }
 .rkEd button.on { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.15); }
 .rkKpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
@@ -215,7 +215,7 @@
 .rkKpis small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #64748b; }
 .rkKpis b { display: block; margin-top: 4px; font-size: 26px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .rkKpis b span { font-size: 14px; font-weight: 700; color: #64748b; }
-.rkTab { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 6px 10px; overflow-x: auto; }
+.rkTab { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 6px 10px; }
 .rkTab table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rkTab th { text-align: left; padding: 10px 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
 .rkTab td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
@@ -240,3 +240,17 @@
   .rk .tg span { padding: 2px 5px; }
   .abas button { padding: 9px 8px; font-size: 11px; }
 }
+
+.rkVazio { background: #fff; border: 1px dashed #cbd5e1; border-radius: 1rem; padding: 22px; margin-top: 16px; font-size: 13px; font-weight: 600; color: #475569; text-align: center; }
+
+/* Balão com a distância de faixa (ranking MS) */
+.dica { position: relative; display: inline-flex; cursor: help; outline: none; border-radius: 8px; }
+.dica:focus-visible { box-shadow: 0 0 0 3px #93c5fd; }
+.dica .tg span { border-bottom: 1px dashed transparent; }
+.dicaTxt { position: absolute; bottom: calc(100% + 8px); right: -6px; width: 270px; padding: 9px 12px; border-radius: 10px; background: #0f172a; color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.4; text-align: left; box-shadow: 0 8px 24px rgba(15,23,42,.25); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s; z-index: 30; pointer-events: none; }
+.dicaTxt::after { content: ""; position: absolute; top: 100%; right: 22px; border: 6px solid transparent; border-top-color: #0f172a; }
+.dica:hover .dicaTxt, .dica:focus .dicaTxt { opacity: 1; visibility: visible; transform: translateY(0); }
+.dl1 { display: block; }
+.dl1 + .dl1 { margin-top: 5px; }
+.dl1:first-child { color: #93c5fd; }
+@media (max-width: 640px) { .dicaTxt { width: 220px; } }
