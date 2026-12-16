@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/dialog';
 import { processCourseData, getCourseName, getCleanArea, type ProcessedCourseData } from '@/lib/sinaes/use-course-data';
 import { nationalBenchmarks } from '@/data/national-benchmarks';
@@ -10,6 +10,7 @@ import { fmt, ink } from '@/lib/sinaes/format';
 import { MODAL_CLASS } from './section-modal';
 import { enade2025Data } from '@/data/enade-2025-data';
 import s from './ciclo-tab.module.css';
+import { RankingMs, temRankingMs } from './ranking-ms';
 
 // Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
 type Real25 = { valor: number; conceito: number } | null;
@@ -204,6 +205,9 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
     [allData, codigo]
   );
 
+  // Aba aberta guarda o código do curso, para voltar a "Indicadores" ao trocar de curso
+  const [abaMs, setAbaMs] = useState<string | null>(null);
+
   if (!record) return null;
   const { reais, ultimo: real } = record.en != null && (record as unknown as Record<string, unknown>).enade2025 != null ? reaisDoCurso(record.codigo) : { reais: {} as Reais, ultimo: null };
   const anos = anosComDado(record, reais);
@@ -253,6 +257,16 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             </div>
           </div>
           <div className={s.mb}>
+            {temRankingMs(ac) && (
+              <div className={s.abas} role="tablist">
+                <button type="button" role="tab" aria-selected={abaMs !== codigo} className={abaMs !== codigo ? s.on : undefined} onClick={() => setAbaMs(null)}>Indicadores</button>
+                <button type="button" role="tab" aria-selected={abaMs === codigo} className={abaMs === codigo ? s.on : undefined} onClick={() => setAbaMs(codigo)}>Comparativo MS</button>
+              </div>
+            )}
+            {temRankingMs(ac) && abaMs === codigo ? (
+              <RankingMs key={record.codigo} area={ac} codigo={record.codigo} />
+            ) : (
+            <>
             <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
             <div className={s.cmps}>
               <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} padrao={ac === 'Medicina' ? 'Proficiente' : 'Básico'} />
@@ -276,6 +290,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
               </table>
             </div>
             <p className={s.metod}>As notas do ciclo 2021-2023 foram calculadas com metodologia diferente da usada a partir de 2025, por isso não devem ser comparadas diretamente.</p>
+            </>
+            )}
           </div>
         </div>
       </DialogContent>
