@@ -124,8 +124,9 @@ function HistoricalRow({
         return (
           <td key={i} className={years[i] === 2025 ? s.sh : undefined}>
             {v != null && f != null && (
-              <span className={s.v} style={{ background: statusColors[f], color: ink(f) }}>
-                {fmt(v, 3)}
+              <span className={s.tg} style={{ borderColor: statusColors[f] }} title={`Conceito ${f}`}>
+                <b style={{ background: statusColors[f], color: ink(f) }}>{f}</b>
+                <span>{fmt(v, 3)}</span>
               </span>
             )}
             {v == null && years[i] === 2025 && prefix !== 'enade' && <span className={s.ag}>Aguardando INEP</span>}
