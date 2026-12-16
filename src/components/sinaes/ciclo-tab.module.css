@@ -227,6 +227,11 @@
 .rkTab th:nth-child(2) { width: 28%; }
 .rkTab th:nth-child(3) { width: 28%; }
 .rkTab th:nth-child(4) { width: 13%; }
+/* licenciaturas e Medicina: coluna extra com os concluintes no Básico ou acima / Proficientes */
+.rkTab table.rk6 th:nth-child(2) { width: 24%; }
+.rkTab table.rk6 th:nth-child(3) { width: 22%; }
+.rkTab table.rk6 th:nth-child(4) { width: 10%; }
+.rkTab table.rk6 th:nth-child(5) { width: 15%; }
 .rkTab th { text-align: left; padding: 10px 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
 .rkTab td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
 .rkTab tr:last-child td { border-bottom: 0; }
@@ -256,6 +261,8 @@
   .rkTab th:nth-child(1) { width: 30px; }
   .rkTab th:nth-child(2) { width: 32%; }
   .rkTab th:nth-child(3) { width: 30%; }
+  .rkTab table.rk6 th:nth-child(2) { width: 32%; }
+  .rkTab table.rk6 th:nth-child(3) { width: 30%; }
   .rk .tg b { min-width: 16px; padding: 2px 4px; }
   .rk .tg span { padding: 2px 5px; }
   .abas button { padding: 9px 8px; font-size: 11px; }

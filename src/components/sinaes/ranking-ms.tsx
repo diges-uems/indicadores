@@ -93,13 +93,14 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
           </div>
 
           <div className={s.rkTab}>
-            <table>
+            <table className={prop ? s.rk6 : undefined}>
               <thead>
                 <tr>
                   <th>#</th>
                   <th>Instituição</th>
                   <th>Município</th>
                   <th className={s.rkHm}>Partic.</th>
+                  {prop && <th className={s.rkHm}>{padrao === 'Básico' ? 'Básico ou acima' : 'Proficientes'}</th>}
                   <th>Conceito / nota</th>
                 </tr>
               </thead>
@@ -119,6 +120,7 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
                       </td>
                       <td>{x.municipio}</td>
                       <td className={s.rkHm}>{x.participantes}</td>
+                      {prop && <td className={s.rkHm}>{x.acima ?? '-'}</td>}
                       <td><Nota x={x} dados={dados} padrao={padrao} /></td>
                     </tr>
                   );
