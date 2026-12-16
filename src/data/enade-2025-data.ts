@@ -12,6 +12,8 @@ export interface Enade2025Entry {
   concluinteAcimaBasico?: number; // Licenciaturas only
   percentualAcimaPadrao1?: number; // Licenciaturas only. 0-1 range, e.g., 0.833 = 83.3%
   conceitoContinuo?: number; // Bacharelados: Conceito Enade (Contínuo) from INEP
+  edicao?: number; // Edição do resultado mostrado (padrão 2025; Medicina/Enamed é anual)
+  anterior?: { ano: number; valor: number; conceito: number }; // Resultado da edição anterior (proporção 0 a 1)
 }
 
 // Only the courses with 2025 ENADE results — official INEP data
@@ -20,7 +22,7 @@ export const enade2025Data: Enade2025Entry[] = [
   { area: 'Matemática', codigoArea: 702, codigo: '45701', municipio: 'Cassilândia', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 7, concluintesParticipantes: 6, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.833 },
   { area: 'Geografia', codigoArea: 3002, codigo: '150104', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 40, concluintesParticipantes: 26, concluinteAcimaBasico: 22, percentualAcimaPadrao1: 0.846 },
   { area: 'Ciências Sociais', codigoArea: 5402, codigo: '123588', municipio: 'Paranaíba', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 7, concluintesParticipantes: 6, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.833 },
-  { area: 'Medicina', codigoArea: 12, codigo: '1313341', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 35, concluintesParticipantes: 35, concluinteAcimaBasico: 27, percentualAcimaPadrao1: 0.771 },
+  { area: 'Medicina', codigoArea: 12, codigo: '1313341', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 4, concluintesInscritos: 44, concluintesParticipantes: 43, concluinteAcimaBasico: 36, percentualAcimaPadrao1: 0.837, edicao: 2026, anterior: { ano: 2025, valor: 0.771, conceito: 4 } },
   { area: 'Matemática', codigoArea: 702, codigo: '45703', municipio: 'Nova Andradina', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 7, concluintesParticipantes: 7, concluinteAcimaBasico: 5, percentualAcimaPadrao1: 0.714 },
   { area: 'Letras-Português e Espanhol', codigoArea: 906, codigo: '150105', municipio: 'Campo Grande', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 32, concluintesParticipantes: 22, concluinteAcimaBasico: 15, percentualAcimaPadrao1: 0.682 },
   { area: 'Química', codigoArea: 1502, codigo: '51044', municipio: 'Naviraí', modalidade: 'Presencial', conceito: 3, concluintesInscritos: 12, concluintesParticipantes: 6, concluinteAcimaBasico: 4, percentualAcimaPadrao1: 0.667 },

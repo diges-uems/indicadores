@@ -138,9 +138,9 @@
 .hist tr:last-child td { border-bottom: 0; }
 .hist td:first-child { text-align: left; font-weight: 900; text-transform: uppercase; font-size: 12.5px; padding-left: 14px; }
 .hist td.sh { background: #f1f5f9; }
-.hist .tg { display: inline-flex; align-items: stretch; border: 1.5px solid; border-radius: 8px; overflow: hidden; font-size: 12.5px; font-variant-numeric: tabular-nums; background: #fff; }
-.hist .tg b { display: flex; align-items: center; justify-content: center; min-width: 24px; padding: 3px 6px; font-weight: 900; }
-.hist .tg span { padding: 3px 8px; font-weight: 800; color: #0f172a; }
+.hist .tg, .rk .tg { display: inline-flex; align-items: stretch; border: 1.5px solid; border-radius: 8px; overflow: hidden; font-size: 12.5px; font-variant-numeric: tabular-nums; background: #fff; }
+.hist .tg b, .rk .tg b { display: flex; align-items: center; justify-content: center; min-width: 24px; padding: 3px 6px; font-weight: 900; }
+.hist .tg span, .rk .tg span { padding: 3px 8px; font-weight: 800; color: #0f172a; }
 .hist .v { display: inline-block; padding: 4px 8px; border-radius: 8px; font-weight: 900; font-size: 12.5px; border: 1px solid #cbd5e1; font-variant-numeric: tabular-nums; }
 .smBody { padding: 26px; overflow-y: auto; overflow-x: hidden; flex: 1; min-height: 0; background: #fff; }
 .smBody .est td.un { font-size: 24px; }
@@ -195,4 +195,48 @@
 @media (prefers-reduced-motion: reduce) {
   .h2, .ident, .card, .fill, .hb .t div { animation: none !important; }
   .exp, .rows tr { transition: none !important; }
+}
+
+/* Abas do modal de curso */
+.abas { display: flex; gap: 6px; margin: 0 0 20px; border-bottom: 1px solid #e2e8f0; }
+.abas button { border: 0; background: none; padding: 10px 14px; font-size: 12.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.abas button:hover { color: #0f172a; }
+.abas button.on { color: #1e3a8a; border-bottom-color: #1e3a8a; }
+
+/* Ranking estadual (MS) */
+.rkTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.rkTop h3.t { margin-bottom: 4px; }
+.rkSub { margin: 0; font-size: 12px; font-weight: 600; color: #64748b; }
+.rkEd { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 3px; }
+.rkEd button { border: 0; background: none; padding: 6px 14px; border-radius: 8px; font-weight: 900; font-size: 12.5px; color: #475569; cursor: pointer; }
+.rkEd button.on { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.15); }
+.rkKpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.rkKpis > div { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 14px 16px; }
+.rkKpis small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #64748b; }
+.rkKpis b { display: block; margin-top: 4px; font-size: 26px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rkKpis b span { font-size: 14px; font-weight: 700; color: #64748b; }
+.rkTab { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 6px 10px; overflow-x: auto; }
+.rkTab table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rkTab th { text-align: left; padding: 10px 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+.rkTab td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.rkTab tr:last-child td { border-bottom: 0; }
+.rkPos { font-weight: 900; color: #475569; width: 44px; font-variant-numeric: tabular-nums; }
+.rkCat { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
+.rkUems td { background: #eff6ff; }
+.rkEu td { background: #dbeafe; }
+.rkEu td:first-child { box-shadow: inset 4px 0 0 #1e3a8a; }
+@media (max-width: 640px) {
+  .rkKpis { gap: 6px; }
+  .rkKpis > div { padding: 10px; }
+  .rkKpis b { font-size: 18px; }
+  .rkKpis small { font-size: 9px; }
+  .rkHm { display: none; }
+  .rkTab { padding: 4px 2px; }
+  .rkTab th, .rkTab td { padding: 7px 4px; font-size: 11.5px; }
+  .rkTab th { white-space: normal; font-size: 9px; letter-spacing: .02em; }
+  .rkCat { display: none; }
+  .rkPos { width: 30px; }
+  .rk .tg b { min-width: 16px; padding: 2px 4px; }
+  .rk .tg span { padding: 2px 5px; }
+  .abas button { padding: 9px 8px; font-size: 11px; }
 }
