@@ -224,7 +224,13 @@
 .rkTab td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
 .rkTab tr:last-child td { border-bottom: 0; }
 .rkPos { font-weight: 900; color: #475569; width: 44px; font-variant-numeric: tabular-nums; }
-.rkCat { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
+.rkCat { display: block; margin-top: 3px; font-size: 11px; color: #64748b; font-weight: 600; }
+.rkPub, .rkPriv { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+.rkPub { background: #dbeafe; color: #1e40af; }
+.rkPriv { background: #f1f5f9; color: #475569; }
+.rkFil { display: flex; gap: 6px; margin: 0 0 14px; }
+.rkFil button { border: 1px solid #cbd5e1; background: #fff; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #475569; cursor: pointer; }
+.rkFil button.on { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
 .rkUems td { background: #eff6ff; }
 .rkEu td { background: #dbeafe; }
 .rkEu td:first-child { box-shadow: inset 4px 0 0 #1e3a8a; }
@@ -237,7 +243,6 @@
   .rkTab { padding: 4px 2px; }
   .rkTab th, .rkTab td { padding: 7px 4px; font-size: 11.5px; }
   .rkTab th { white-space: normal; font-size: 9px; letter-spacing: .02em; }
-  .rkCat { display: none; }
   .rkPos { width: 30px; }
   .rk .tg b { min-width: 16px; padding: 2px 4px; }
   .rk .tg span { padding: 2px 5px; }
