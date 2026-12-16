@@ -22,7 +22,7 @@ export function temRankingMs(area: string, codigo: string): boolean {
 }
 
 function Nota({ x, dados, padrao }: { x: RankingMsItem; dados: RankingMsArea; padrao: string }) {
-  if (x.conceito == null || x.valor == null) return <span className={s.ag}>Sem conceito</span>;
+  if (x.conceito == null || x.valor == null) return <span className={s.ag}>Sem conceito (SC)</span>;
   const linhas = distanciaFaixa({ conceito: x.conceito, escala: dados.escala, valor: x.valor, participantes: x.participantes, acima: x.acima, padrao });
   return (
     <span className={s.dica} tabIndex={0} aria-label={linhas.join(' ')} onClick={e => e.currentTarget.focus()}>
@@ -70,26 +70,26 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
       <div className={s.rkTop}>
         <div>
           <h3 className={s.t}>Ranking estadual de {area} (MS) · {ed}</h3>
-          <p className={s.rkSub}>{medida} · Fonte: INEP · Passe o mouse sobre a nota para ver quanto falta para mudar de faixa</p>
+          <p className={s.rkSub}>{medida} · Fonte: INEP · Posicione o cursor sobre a nota para consultar a distância até as faixas adjacentes</p>
         </div>
       </div>
 
       {!lista.length ? (
         <p className={s.rkVazio}>
-          Sem resultado de {ed} para {area}.{' '}
-          {ed === 2026 ? 'Em 2026 o INEP divulgou só o Enamed (Medicina); as demais áreas seguem o ciclo do ENADE.' : ''}
+          Não há resultados de {ed} para {area}.{' '}
+          {ed === 2026 ? 'Em 2026, o INEP divulgou apenas os resultados do Enamed (Medicina); as demais áreas seguem o calendário regular do ENADE.' : ''}
         </p>
       ) : (
         <>
           <div className={s.rkFil} role="group" aria-label="Filtrar instituições">
             <button type="button" aria-pressed={!soPublicas} className={!soPublicas ? s.on : undefined} onClick={() => setSoPublicas(false)}>Todas</button>
-            <button type="button" aria-pressed={soPublicas} className={soPublicas ? s.on : undefined} onClick={() => setSoPublicas(true)}>Só públicas</button>
+            <button type="button" aria-pressed={soPublicas} className={soPublicas ? s.on : undefined} onClick={() => setSoPublicas(true)}>Apenas públicas</button>
           </div>
 
           <div className={s.rkKpis}>
-            <div><small>Posição do curso{soPublicas ? ' (públicas)' : ''}</small><b>{pos ? `${pos}º` : '-'}<span> de {comNota.length}</span></b></div>
+            <div><small>Posição do curso{soPublicas ? ' (rede pública)' : ''}</small><b>{pos ? `${pos}º` : '-'}<span> de {comNota.length}</span></b></div>
             <div><small>Nota do curso</small><b>{pos ? fmt(comNota[pos - 1].valor, 3) : '-'}</b></div>
-            <div><small>Média MS{soPublicas ? ' (públicas)' : ''}</small><b>{fmt(media, 3)}</b></div>
+            <div><small>Média MS{soPublicas ? ' (rede pública)' : ''}</small><b>{fmt(media, 3)}</b></div>
           </div>
 
           <div className={s.rkTab}>
@@ -127,8 +127,8 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
             </table>
           </div>
           <p className={s.metod}>
-            Cursos de {area} de Mato Grosso do Sul ordenados pela nota que define o conceito. Em destaque: este curso e os demais cursos da UEMS.
-            {lista.length > comNota.length && ' Cursos sem conceito (SC) aparecem no fim e não entram na posição nem na média.'}
+            Cursos de {area} em Mato Grosso do Sul, ordenados pela nota que define o conceito. Em destaque, o curso selecionado e os demais cursos da UEMS.
+            {lista.length > comNota.length && ' Cursos sem conceito (SC) são listados ao final e não são considerados na posição nem na média.'}
           </p>
         </>
       )}
