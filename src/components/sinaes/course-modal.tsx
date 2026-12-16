@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/dialog';
 import { processCourseData, getCourseName, getCleanArea, type ProcessedCourseData } from '@/lib/sinaes/use-course-data';
 import { nationalBenchmarks } from '@/data/national-benchmarks';
@@ -296,7 +297,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
         </div>
       </DialogContent>
 
-      {/* Print Area - Hidden on screen, visible on print */}
+      {/* Área de impressão: vai direto no <body>, porque o @media print esconde o #main-wrapper inteiro */}
+      {typeof document !== 'undefined' && createPortal(
       <div id="printArea" style={{ display: 'none' }}>
         <div style={{ padding: '1.5cm', fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", color: '#333', lineHeight: 1.5 }}>
           {/* Header */}
@@ -403,13 +405,13 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
           </section>
 
           {/* 4. Histórico Detalhado */}
-          <section style={{ marginBottom: '2rem', pageBreakAfter: 'always' }}>
+          <section style={{ marginBottom: '2rem' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 'bold', borderBottom: '2px solid #f3f4f6', paddingBottom: '0.25rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: 'wide' }}>
               4. Histórico Detalhado e Parâmetros de Avaliação
             </h3>
             <div style={{ marginBottom: '2rem' }}>
               <h4 style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#6b7280', marginBottom: '0.5rem', textTransform: 'uppercase', fontStyle: 'italic' }}>
-                Evolução das Notas (2021-2025)
+                Evolução das Notas ({anos[0]}-{anos[anos.length - 1]})
               </h4>
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', textAlign: 'center', fontSize: '0.875rem', borderCollapse: 'collapse', border: '1px solid #e5e7eb' }}>
@@ -452,29 +454,35 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 <thead>
                   <tr style={{ backgroundColor: '#f9fafb', color: '#4b5563' }}>
                     <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'left' }}>Conceito</th>
-                    <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>Faixa de Nota Contínua</th>
+                    <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>Faixa de Nota Contínua{real ? ' (IDD, CPC)' : ''}</th>
+                    {real && <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>Faixa de Proporção (ENADE {ac === 'Medicina' ? 'Enamed' : 'licenciaturas'})</th>}
                   </tr>
                 </thead>
                 <tbody style={{ color: '#374151' }}>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#dc2626', marginRight: '0.5rem', borderRadius: '50%' }}></span>1 - Não atende</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0,399</td>}
                   </tr>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#F87171', marginRight: '0.5rem', borderRadius: '50%' }}></span>2 - Insuficiente</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0.945 a 1.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,945 a 1,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,400 a 0,599</td>}
                   </tr>
                   <tr style={{ backgroundColor: '#f0fdf4', fontWeight: 600, color: '#166534' }}>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#eab308', marginRight: '0.5rem', borderRadius: '50%' }}></span>3 - Suficiente</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>1.945 a 2.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>1,945 a 2,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,600 a 0,749</td>}
                   </tr>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#4ADE80', marginRight: '0.5rem', borderRadius: '50%' }}></span>4 - Bom</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>2.945 a 3.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>2,945 a 3,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,750 a 0,899</td>}
                   </tr>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#16A34A', marginRight: '0.5rem', borderRadius: '50%' }}></span>5 - Muito bom</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>3.945 a 5.000</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>3,945 a 5,000</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,900 a 1</td>}
                   </tr>
                 </tbody>
               </table>
@@ -488,7 +496,9 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             </p>
           </footer>
         </div>
-      </div>
+      </div>,
+      document.body
+      )}
     </Dialog>
   );
 }
