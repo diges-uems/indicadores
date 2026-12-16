@@ -12,6 +12,7 @@ import { MODAL_CLASS } from './section-modal';
 import { enade2025Data } from '@/data/enade-2025-data';
 import s from './ciclo-tab.module.css';
 import { RankingMs, temRankingMs } from './ranking-ms';
+import { faixaDoCurso } from '@/lib/sinaes/faixa';
 
 // Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
 type Real25 = { valor: number; conceito: number; media?: number } | null;
@@ -40,6 +41,7 @@ function ComparisonCard({
   ciclo,
   real,
   padrao = 'Básico',
+  faixa,
 }: {
   title: string;
   v: number | null;
@@ -47,6 +49,8 @@ function ComparisonCard({
   ciclo?: boolean;
   real?: Real25;
   padrao?: string;
+  /** Quanto falta para subir e margem antes de cair de conceito (ENADE 2025-2026) */
+  faixa?: string[];
 }) {
   if (real) {
     v = real.valor;
@@ -97,6 +101,11 @@ function ComparisonCard({
         <span>{real && n == null ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
         {n != null && <span>Média Nac. ({fmt(n, real ? 3 : 2)})</span>}
       </div>
+      {faixa && faixa.length > 0 && (
+        <ul className={s.fx} aria-label="Distância para mudar de conceito">
+          {faixa.map((l, i) => <li key={i}>{l}</li>)}
+        </ul>
+      )}
       {ciclo && <p className={s.pend}>Nota de 2025 ainda não divulgada pelo INEP.</p>}
     </div>
   );
@@ -212,6 +221,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
   if (!record) return null;
   const { reais, ultimo: real } = record.en != null && (record as unknown as Record<string, unknown>).enade2025 != null ? reaisDoCurso(record.codigo) : { reais: {} as Reais, ultimo: null };
   const anos = anosComDado(record, reais);
+  const e25 = enade2025Data.find(d => d.codigo === record.codigo);
+  const faixa = e25 ? faixaDoCurso(e25) : [];
 
   const ac = getCleanArea(record.area);
   const b = nationalBenchmarks[ac] || ({} as Record<string, number>);
@@ -270,7 +281,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             <>
             <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
             <div className={s.cmps}>
-              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} padrao={ac === 'Medicina' ? 'Proficiente' : 'Básico'} />
+              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} padrao={ac === 'Medicina' ? 'Proficiente' : 'Básico'} faixa={faixa} />
               <ComparisonCard title="IDD" v={record.id} n={b.idd} ciclo />
               <ComparisonCard title="CPC" v={record.cp} n={b.cpc} ciclo />
             </div>

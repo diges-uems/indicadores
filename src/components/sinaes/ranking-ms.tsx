@@ -21,7 +21,7 @@ function Nota({ x, dados, padrao }: { x: RankingMsItem; dados: RankingMsArea; pa
   if (x.conceito == null || x.valor == null) return <span className={s.ag}>Sem conceito</span>;
   const linhas = distanciaFaixa({ conceito: x.conceito, escala: dados.escala, valor: x.valor, participantes: x.participantes, acima: x.acima, padrao });
   return (
-    <span className={s.dica} tabIndex={0} aria-label={linhas.join(' ')}>
+    <span className={s.dica} tabIndex={0} aria-label={linhas.join(' ')} onClick={e => e.currentTarget.focus()}>
       <span className={s.tg} style={{ borderColor: statusColors[x.conceito] }}>
         <b style={{ background: statusColors[x.conceito], color: ink(x.conceito) }}>{x.conceito}</b>
         <span>{fmt(x.valor, 3)}</span>
