@@ -19,7 +19,7 @@ Antes de começar, confirmar com o usuário o formato (xlsx no repositório ou G
 - `src/data/enade-2025-data.ts`: ENADE 2025 por curso (conceito, inscritos, participantes, `percentualAcimaPadrao1` nas licenciaturas e Medicina, `conceitoContinuo` nos bacharelados, `extinto`, `observacao`).
 - `src/data/course-data.ts`: histórico por curso (`enade`, `idd`, `cpc` de 2021, 2022, 2023 e 2025), usado nos modais.
 - `src/data/grau-map.ts`: grau de cada código de curso (Licenciatura, Bacharelado, Tecnológico).
-- `src/data/ranking-ms.ts`: ranking estadual (MS) de Direito (2025) e Medicina (Enamed 2025 e 2026), usado na aba "Comparativo MS" do modal.
+- `src/data/ranking-ms.ts`: ranking estadual (MS) de Administração, Ciências Contábeis, Ciências Econômicas, Direito (2025) e Medicina (Enamed 2025 e 2026), usado na aba "Comparativo MS" do modal.
 - `src/data/national-benchmarks.ts`: médias nacionais por área (ainda do ciclo 2021-2023).
 
 ## Regras do ENADE 2025

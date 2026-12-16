@@ -17,8 +17,10 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
   if (!dados) return null;
 
   const lista = dados.edicoes[ed] ?? [];
-  const pos = lista.findIndex(x => x.codigo === codigo) + 1;
-  const media = lista.reduce((t, x) => t + x.valor, 0) / (lista.length || 1);
+  // Cursos sem conceito (SC) ficam no fim, sem posição, e fora da média
+  const comNota = lista.filter((x): x is typeof x & { valor: number } => x.valor != null);
+  const pos = comNota.findIndex(x => x.codigo === codigo) + 1;
+  const media = comNota.reduce((t, x) => t + x.valor, 0) / (comNota.length || 1);
   const prop = dados.escala === 'proporcao';
   const casas = 3;
 
@@ -41,8 +43,8 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
       </div>
 
       <div className={s.rkKpis}>
-        <div><small>Posição do curso</small><b>{pos ? `${pos}º` : '-'}<span> de {lista.length}</span></b></div>
-        <div><small>Nota do curso</small><b>{pos ? fmt(lista[pos - 1].valor, casas) : '-'}</b></div>
+        <div><small>Posição do curso</small><b>{pos ? `${pos}º` : '-'}<span> de {comNota.length}</span></b></div>
+        <div><small>Nota do curso</small><b>{pos ? fmt(comNota[pos - 1].valor, casas) : '-'}</b></div>
         <div><small>Média MS</small><b>{fmt(media, casas)}</b></div>
       </div>
 
@@ -62,12 +64,12 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
               const cls = x.codigo === codigo ? s.rkEu : x.ies === 'UEMS' ? s.rkUems : undefined;
               return (
                 <tr key={x.codigo} className={cls}>
-                  <td className={s.rkPos}>{i + 1}º</td>
+                  <td className={s.rkPos}>{x.valor != null ? `${i + 1}º` : '-'}</td>
                   <td><b>{x.ies}</b><span className={s.rkCat}>{x.categoria}</span></td>
                   <td>{x.municipio}</td>
                   <td className={s.rkHm}>{x.participantes}</td>
                   <td>
-                    {x.conceito == null ? <span className={s.ag}>Sem conceito</span> : (
+                    {x.conceito == null || x.valor == null ? <span className={s.ag}>Sem conceito</span> : (
                       <span className={s.tg} style={{ borderColor: statusColors[x.conceito] }}>
                         <b style={{ background: statusColors[x.conceito], color: ink(x.conceito) }}>{x.conceito}</b>
                         <span>{fmt(x.valor, casas)}</span>
@@ -80,7 +82,7 @@ export function RankingMs({ area, codigo }: { area: string; codigo: string }) {
           </tbody>
         </table>
       </div>
-      <p className={s.metod}>Cursos de {area} de Mato Grosso do Sul ordenados pela nota que define o conceito. Em destaque: este curso e os demais cursos da UEMS.</p>
+      <p className={s.metod}>Cursos de {area} de Mato Grosso do Sul ordenados pela nota que define o conceito. Em destaque: este curso e os demais cursos da UEMS.{lista.length > comNota.length && ' Cursos sem conceito (SC) aparecem no fim e não entram na posição nem na média.'}</p>
     </div>
   );
 }
