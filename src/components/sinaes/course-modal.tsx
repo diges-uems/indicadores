@@ -13,14 +13,14 @@ import s from './ciclo-tab.module.css';
 import { RankingMs, temRankingMs } from './ranking-ms';
 
 // Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
-type Real25 = { valor: number; conceito: number } | null;
+type Real25 = { valor: number; conceito: number; media?: number } | null;
 type Reais = Record<number, { valor: number; conceito: number }>;
 
 // Proporções reais por edição (2025, e 2026 no Enamed); a última é a que aparece no card
 function reaisDoCurso(codigo: string): { reais: Reais; ultimo: Real25 } {
   const e = enade2025Data.find(d => d.codigo === codigo);
   if (e?.percentualAcimaPadrao1 == null || e.conceito == null) return { reais: {}, ultimo: null };
-  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito };
+  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito, media: e.mediaNacional };
   const reais: Reais = { [e.edicao ?? 2025]: ultimo };
   if (e.anterior) reais[e.anterior.ano] = { valor: e.anterior.valor, conceito: e.anterior.conceito };
   return { reais, ultimo };
@@ -49,7 +49,7 @@ function ComparisonCard({
 }) {
   if (real) {
     v = real.valor;
-    n = null;
+    n = real.media ?? null;
   }
   const max = real ? 1 : 5;
   if (v == null) {
@@ -67,7 +67,7 @@ function ComparisonCard({
         </div>
         {n != null ? (
           <span className={`${s.dl} ${pos ? s.p : s.n}`}>
-            {pos ? '↑' : '↓'} {fmt(Math.abs(d))} vs Nac.
+            {pos ? '↑' : '↓'} {fmt(Math.abs(d), real ? 3 : 2)} vs Nac.
           </span>
         ) : (
           <span className={`${s.dl} ${s.s}`}>{real ? 'Escala 0 a 1' : 'Sem ref.'}</span>
@@ -90,11 +90,11 @@ function ComparisonCard({
       </div>
       <div className={s.bar}>
         <i style={{ width: `${(v / max) * 100}%`, background: statusColors[f] }} />
-        {n != null && <u style={{ left: `${(n / 5) * 100}%` }} />}
+        {n != null && <u style={{ left: `${(n / max) * 100}%` }} />}
       </div>
       <div className={s.lab}>
-        <span>{real ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
-        {n != null && <span>Média Nac. ({fmt(n)})</span>}
+        <span>{real && n == null ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
+        {n != null && <span>Média Nac. ({fmt(n, real ? 3 : 2)})</span>}
       </div>
       {ciclo && <p className={s.pend}>Nota de 2025 ainda não divulgada pelo INEP.</p>}
     </div>
@@ -352,8 +352,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>ENADE</td>
                     <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{real ? `${formatNum(real.valor)} (0 a 1)` : formatNum(record.en)}</td>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{real ? CONCEITO_LABEL[real.conceito] : formatConcept(record.en)}</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'center' }}>{real ? '-' : formatNum(b.enade)}</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'right' }}>{real ? 'Sem Referência' : formatSit(record.en, b.enade)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'center' }}>{real ? formatNum(real.media) : formatNum(b.enade)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'right' }}>{real ? formatSit(real.valor, real.media) : formatSit(record.en, b.enade)}</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>IDD <span style={{ fontWeight: 400, fontSize: '0.75rem', color: '#6b7280' }}>(ciclo 2021-2023)</span></td>
