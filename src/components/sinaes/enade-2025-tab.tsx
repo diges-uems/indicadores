@@ -154,7 +154,7 @@ export function Enade2025Tab() {
 
   return (
     <div className="e25">
-      <h2 style={delay(0)}>ENADE 2025</h2>
+      <h2 style={delay(0)}>ENADE 2025 - 2026</h2>
       <div className="ident" style={delay(1)}>
         <span><b>Fonte:</b> dados oficiais INEP</span>
         <span><b>Conceitos:</b> padronizados (notas inteiras)</span>
@@ -162,16 +162,16 @@ export function Enade2025Tab() {
 
       <h3 className="sec" style={delay(2)}>Resumo</h3>
       <div className="grid g3">
-        <Kpi i={3} nome="Cursos avaliados" n={total} sub={semConceito ? `Cursos com conceito em 2025 (+${semConceito} sem conceito, ver tabela)` : 'Todos os cursos com resultado em 2025'} />
+        <Kpi i={3} nome="Cursos avaliados" n={total} sub={semConceito ? `Cursos com conceito em 2025-2026 (+${semConceito} sem conceito, ver tabela)` : 'Todos os cursos com resultado em 2025-2026'} />
         <Kpi i={4} nome="Conceitos 4 e 5" n={cnt[4] + cnt[5]} cor={4} sub={`${cnt[4] + cnt[5]} de ${total} cursos (Bom / Muito bom)`} />
         <Kpi i={5} nome="Conceitos 1 e 2" n={cnt[1] + cnt[2]} cor={1} sub={`${cnt[1] + cnt[2]} de ${total} cursos (Não atende / Insuficiente)`} />
       </div>
 
-      <h3 className="sec" style={delay(6)}>Distribuição ENADE 2025</h3>
+      <h3 className="sec" style={delay(6)}>Distribuição ENADE 2025 - 2026</h3>
       <div className="card" style={delay(7)}>
-        <p className="nota" style={{ margin: '0 0 6px' }}>Conceitos ENADE padronizados (notas inteiras) dos cursos avaliados em 2025, comparados ao ciclo anterior dos mesmos cursos.</p>
+        <p className="nota" style={{ margin: '0 0 6px' }}>Conceitos ENADE padronizados (notas inteiras) dos cursos avaliados em 2025-2026 (Medicina: Enamed 2026), comparados ao ciclo anterior dos mesmos cursos.</p>
         <p className="resumo">{`Conceitos 4 e 5: ${cnt[4] + cnt[5]} cursos (antes: ${pv[4] + pv[5]}) · Conceitos 1 e 2: ${cnt[1] + cnt[2]} (antes: ${pv[1] + pv[2]})`}</p>
-        <div className="cmpb" role="img" aria-label="Comparação da distribuição de conceitos ENADE 2025 com o ciclo anterior">
+        <div className="cmpb" role="img" aria-label="Comparação da distribuição de conceitos ENADE 2025-2026 com o ciclo anterior">
           {CONC.map(i => (
             <div className="g" key={i}>
               <div className="plot">
@@ -183,7 +183,7 @@ export function Enade2025Tab() {
                   </div>
                 ))}
               </div>
-              <div className="x"><span>Anterior</span><span>2025</span></div>
+              <div className="x"><span>Anterior</span><span>25-26</span></div>
               <div className="rot">
                 <b className="cq" style={{ background: statusColors[i], color: ink(i) }}>{i}</b>
                 <div>{statusLabels[i]}</div>
@@ -192,7 +192,7 @@ export function Enade2025Tab() {
           ))}
         </div>
         <div className="legenda">
-          <span style={{ ['--c' as string]: '#475569' }}>ENADE 2025 (coluna cheia)</span>
+          <span style={{ ['--c' as string]: '#475569' }}>ENADE 2025-2026 (coluna cheia)</span>
           <span style={{ ['--c' as string]: '#cbd5e1' }}>Ciclo anterior (coluna clara)</span>
         </div>
         <div className="nota">{`Ciclo anterior considera ${comPrev} de ${total} cursos; ${total - comPrev} sem conceito anterior (não entram nas barras do ciclo anterior). Percentuais de cada série sobre o seu próprio total.`}</div>
@@ -214,7 +214,7 @@ export function Enade2025Tab() {
         />
       </div>
 
-      <h3 className="sec" style={delay(8)}>Monitoramento ENADE 2025</h3>
+      <h3 className="sec" style={delay(8)}>Monitoramento ENADE 2025 - 2026</h3>
       <div className="card" style={delay(8)}>
         <p className="nota" style={{ margin: '0 0 14px' }}>Dados oficiais INEP — conceitos padronizados e indicadores de desempenho dos concluintes.</p>
         <div className="filtros">
@@ -266,7 +266,7 @@ export function Enade2025Tab() {
                 <tr key={d.codigo} className={d.conceito == null ? 'sc' : 'clk'} style={d.conceito == null ? undefined : { cursor: 'pointer' }} title={d.conceito == null ? undefined : 'Ver histórico de conceitos do curso'} onClick={d.conceito == null ? undefined : () => { setCurso(d.codigo); setCursoAberto(true); }}>
                   <td>
                     <b className="nm">{cname(d)}</b>
-                    <span className="cod">Cód: {d.codigo} · {d.modalidade}<span className="mo"> · {d.municipio}</span>{d.extinto && <span className="ext">Extinto</span>}</span>
+                    <span className="cod">Cód: {d.codigo} · {d.modalidade}{d.edicao && <> · Enamed {d.edicao}</>}<span className="mo"> · {d.municipio}</span>{d.extinto && <span className="ext">Extinto</span>}</span>
                   </td>
                   <td className="un hm">{d.municipio}</td>
                   {d.conceito == null ? (

@@ -13,10 +13,16 @@ import s from './ciclo-tab.module.css';
 
 // Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
 type Real25 = { valor: number; conceito: number } | null;
+type Reais = Record<number, { valor: number; conceito: number }>;
 
-function real2025(codigo: string): Real25 {
+// Proporções reais por edição (2025, e 2026 no Enamed); a última é a que aparece no card
+function reaisDoCurso(codigo: string): { reais: Reais; ultimo: Real25 } {
   const e = enade2025Data.find(d => d.codigo === codigo);
-  return e?.percentualAcimaPadrao1 != null && e.conceito != null ? { valor: e.percentualAcimaPadrao1, conceito: e.conceito } : null;
+  if (e?.percentualAcimaPadrao1 == null || e.conceito == null) return { reais: {}, ultimo: null };
+  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito };
+  const reais: Reais = { [e.edicao ?? 2025]: ultimo };
+  if (e.anterior) reais[e.anterior.ano] = { valor: e.anterior.valor, conceito: e.anterior.conceito };
+  return { reais, ultimo };
 }
 
 interface CourseModalProps {
@@ -31,12 +37,14 @@ function ComparisonCard({
   n,
   ciclo,
   real,
+  padrao = 'Básico',
 }: {
   title: string;
   v: number | null;
   n: number | null | undefined;
   ciclo?: boolean;
   real?: Real25;
+  padrao?: string;
 }) {
   if (real) {
     v = real.valor;
@@ -67,7 +75,7 @@ function ComparisonCard({
       <div className={s.mid}>
         <div>
           <small>{real ? 'Proporção' : 'Contínuo'}</small>
-          <div className={s.big} title={real ? 'Proporção de concluintes no Básico ou acima' : 'Nota contínua'}>
+          <div className={s.big} title={real ? `Proporção de concluintes no ${padrao} ou acima` : 'Nota contínua'}>
             {fmt(v, 3)}
             <span>/ {real ? '1,0' : '5,0'}</span>
           </div>
@@ -84,7 +92,7 @@ function ComparisonCard({
         {n != null && <u style={{ left: `${(n / 5) * 100}%` }} />}
       </div>
       <div className={s.lab}>
-        <span>{real ? 'Concluintes no Básico ou acima' : 'Seu curso'}</span>
+        <span>{real ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
         {n != null && <span>Média Nac. ({fmt(n)})</span>}
       </div>
       {ciclo && <p className={s.pend}>Nota de 2025 ainda não divulgada pelo INEP.</p>}
@@ -92,12 +100,12 @@ function ComparisonCard({
   );
 }
 
-const ANOS = [2021, 2022, 2023, 2025];
+const ANOS = [2021, 2022, 2023, 2025, 2026];
 
 // Só os anos em que o curso tem alguma nota (ENADE, IDD ou CPC), para não exibir colunas vazias
-function anosComDado(record: ProcessedCourseData): number[] {
+function anosComDado(record: ProcessedCourseData, reais: Reais): number[] {
   const r = record as unknown as Record<string, unknown>;
-  const anos = ANOS.filter(y => ['enade', 'idd', 'cpc'].some(p => r[`${p}${y}`] != null));
+  const anos = ANOS.filter(y => reais[y] != null || ['enade', 'idd', 'cpc'].some(p => r[`${p}${y}`] != null));
   return anos.length ? anos : ANOS;
 }
 
@@ -106,30 +114,30 @@ function HistoricalRow({
   record,
   prefix,
   years,
-  real,
+  reais,
 }: {
   label: string;
   record: ProcessedCourseData;
   prefix: string;
   years: number[];
-  real?: Real25;
+  reais?: Reais;
 }) {
-  const values = years.map(y => (real && y === 2025 ? real.valor : (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined));
+  const values = years.map(y => (reais?.[y] ? reais[y].valor : (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined));
 
   return (
     <tr>
       <td>{label}</td>
       {values.map((v, i) => {
-        const f = v == null ? null : real && years[i] === 2025 ? real.conceito : convertToRange(v) ?? 1;
+        const f = v == null ? null : reais?.[years[i]] ? reais[years[i]].conceito : convertToRange(v) ?? 1;
         return (
-          <td key={i} className={years[i] === 2025 ? s.sh : undefined}>
+          <td key={i} className={years[i] >= 2025 ? s.sh : undefined}>
             {v != null && f != null && (
               <span className={s.tg} style={{ borderColor: statusColors[f] }} title={`Conceito ${f}`}>
                 <b style={{ background: statusColors[f], color: ink(f) }}>{f}</b>
                 <span>{fmt(v, 3)}</span>
               </span>
             )}
-            {v == null && years[i] === 2025 && prefix !== 'enade' && <span className={s.ag}>Aguardando INEP</span>}
+            {v == null && years[i] >= 2025 && prefix !== 'enade' && <span className={s.ag}>Aguardando INEP</span>}
           </td>
         );
       })}
@@ -167,15 +175,15 @@ function PrintHistoricalRow({
   record,
   prefix,
   years,
-  real,
+  reais,
 }: {
   label: string;
   record: ProcessedCourseData;
   prefix: string;
   years: number[];
-  real?: Real25;
+  reais?: Reais;
 }) {
-  const values = years.map(y => (real && y === 2025 ? real.valor : (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined));
+  const values = years.map(y => (reais?.[y] ? reais[y].valor : (record as unknown as Record<string, unknown>)[`${prefix}${y}`] as number | undefined));
 
   return (
     <tr className="border-b border-gray-100">
@@ -197,8 +205,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
   );
 
   if (!record) return null;
-  const anos = anosComDado(record);
-  const real = record.en != null && (record as unknown as Record<string, unknown>).enade2025 != null ? real2025(record.codigo) : null;
+  const { reais, ultimo: real } = record.en != null && (record as unknown as Record<string, unknown>).enade2025 != null ? reaisDoCurso(record.codigo) : { reais: {} as Reais, ultimo: null };
+  const anos = anosComDado(record, reais);
 
   const ac = getCleanArea(record.area);
   const b = nationalBenchmarks[ac] || ({} as Record<string, number>);
@@ -247,7 +255,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
           <div className={s.mb}>
             <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
             <div className={s.cmps}>
-              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} />
+              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} padrao={ac === 'Medicina' ? 'Proficiente' : 'Básico'} />
               <ComparisonCard title="IDD" v={record.id} n={b.idd} ciclo />
               <ComparisonCard title="CPC" v={record.cp} n={b.cpc} ciclo />
             </div>
@@ -261,7 +269,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  <HistoricalRow label="ENADE" record={record} prefix="enade" years={anos} real={real} />
+                  <HistoricalRow label="ENADE" record={record} prefix="enade" years={anos} reais={reais} />
                   <HistoricalRow label="IDD" record={record} prefix="idd" years={anos} />
                   <HistoricalRow label="CPC" record={record} prefix="cpc" years={anos} />
                 </tbody>
@@ -396,19 +404,19 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     </tr>
                   </thead>
                   <tbody>
-                    <PrintHistoricalRow label="ENADE" record={record} prefix="enade" years={anos} real={real} />
+                    <PrintHistoricalRow label="ENADE" record={record} prefix="enade" years={anos} reais={reais} />
                     <tr style={{ borderBottom: '1px solid #f3f4f6', backgroundColor: '#f9fafb' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>IDD</td>
                       {anos.map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`idd${y}`] as number | undefined;
-                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y === 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
+                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y >= 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
                       })}
                     </tr>
                     <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                       <td style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>CPC</td>
                       {anos.map(y => {
                         const v = (record as unknown as Record<string, unknown>)[`cpc${y}`] as number | undefined;
-                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y === 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
+                        return <td key={y} style={{ padding: '0.5rem' }}>{v == null ? <span style={{ color: '#9ca3af' }}>{y >= 2025 ? 'Aguardando' : '-'}</span> : formatNum(v)}</td>;
                       })}
                     </tr>
                   </tbody>

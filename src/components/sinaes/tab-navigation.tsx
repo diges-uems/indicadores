@@ -8,7 +8,7 @@ interface TabNavigationProps {
 }
 
 const TABS: { id: TabType; label: string }[] = [
-  { id: 'enade2025', label: 'ENADE 2025' },
+  { id: 'enade2025', label: 'ENADE 2025 - 2026' },
   { id: 'results', label: 'Ciclo 2021-2023' },
   { id: 'forecast', label: 'Previsão ENADE (2026-2028)' },
   { id: 'evolution', label: 'Evolução dos Conceitos' },
