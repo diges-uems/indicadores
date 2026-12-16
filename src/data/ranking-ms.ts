@@ -1,5 +1,6 @@
 // Ranking estadual (MS) do Conceito Enade, dados oficiais INEP.
-// Direito: conceito contínuo de 0 a 5 (2025). Medicina: proporção de concluintes Proficientes, de 0 a 1 (Enamed).
+// Bacharelados: conceito contínuo de 0 a 5 (2025). Medicina: proporção de concluintes Proficientes, de 0 a 1 (Enamed).
+// valor/conceito null = sem conceito (SC).
 
 export interface RankingMsItem {
   codigo: string;
@@ -7,7 +8,7 @@ export interface RankingMsItem {
   municipio: string;
   categoria: string;
   participantes: number;
-  valor: number;
+  valor: number | null;
   conceito: number | null;
 }
 
@@ -17,7 +18,77 @@ export interface RankingMsArea {
 }
 
 export const rankingMs: Record<string, RankingMsArea> = {
-  Direito: {
+  'Administração': {
+    escala: 'continuo',
+    edicoes: {
+      2025: [
+        { codigo: '52136', ies: 'UFMS', municipio: 'Paranaíba', categoria: 'Pública Federal', participantes: 17, valor: 3.306, conceito: 4 },
+        { codigo: '15598', ies: 'UNIGRAN', municipio: 'Dourados', categoria: 'Privada sem fins lucrativos', participantes: 9, valor: 3.233, conceito: 4 },
+        { codigo: '1076656', ies: 'Unigran Capital', municipio: 'Campo Grande', categoria: 'Privada sem fins lucrativos', participantes: 10, valor: 3.212, conceito: 4 },
+        { codigo: '15830', ies: 'UFMS', municipio: 'Campo Grande', categoria: 'Pública Federal', participantes: 130, valor: 3.071, conceito: 4 },
+        { codigo: '21540', ies: 'UFGD', municipio: 'Dourados', categoria: 'Pública Federal', participantes: 41, valor: 3.024, conceito: 4 },
+        { codigo: '15847', ies: 'UFMS', municipio: 'Corumbá', categoria: 'Pública Federal', participantes: 40, valor: 2.957, conceito: 4 },
+        { codigo: '15877', ies: 'UFMS', municipio: 'Três Lagoas', categoria: 'Pública Federal', participantes: 44, valor: 2.915, conceito: 3 },
+        { codigo: '1417219', ies: 'Insted', municipio: 'Campo Grande', categoria: 'Privada sem fins lucrativos', participantes: 5, valor: 2.793, conceito: 3 },
+        { codigo: '18120', ies: 'FAMAG', municipio: 'Ponta Porã', categoria: 'Privada sem fins lucrativos', participantes: 3, valor: 2.757, conceito: 3 },
+        { codigo: '1409703', ies: 'UFMS', municipio: 'Chapadão do Sul', categoria: 'Pública Federal', participantes: 37, valor: 2.719, conceito: 3 },
+        { codigo: '8151', ies: 'UCDB', municipio: 'Campo Grande', categoria: 'Comunitária/Confessional', participantes: 20, valor: 2.607, conceito: 3 },
+        { codigo: '1385017', ies: 'Insted', municipio: 'Campo Grande', categoria: 'Privada sem fins lucrativos', participantes: 2, valor: 2.303, conceito: 3 },
+        { codigo: '122908', ies: 'UFMS', municipio: 'Nova Andradina', categoria: 'Pública Federal', participantes: 24, valor: 2.212, conceito: 3 },
+        { codigo: '17445', ies: 'AEMS', municipio: 'Três Lagoas', categoria: 'Privada sem fins lucrativos', participantes: 10, valor: 2.182, conceito: 3 },
+        { codigo: '52130', ies: 'UFMS', municipio: 'Aquidauana', categoria: 'Pública Federal', participantes: 25, valor: 2.156, conceito: 3 },
+        { codigo: '113045', ies: 'UEMS', municipio: 'Ponta Porã', categoria: 'Pública Estadual', participantes: 20, valor: 2.13, conceito: 3 },
+        { codigo: '15542', ies: 'UNIDERP', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 31, valor: 2.086, conceito: 3 },
+        { codigo: '1351543', ies: 'UFMS', municipio: 'Naviraí', categoria: 'Pública Federal', participantes: 32, valor: 2.062, conceito: 3 },
+        { codigo: '1562998', ies: 'Unopar', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 103, valor: 1.881, conceito: 2 },
+        { codigo: '87284', ies: 'UNIDERP', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 108, valor: 1.691, conceito: 2 },
+        { codigo: '123852', ies: 'UCDB', municipio: 'Campo Grande', categoria: 'Comunitária/Confessional', participantes: 17, valor: 1.523, conceito: 2 },
+        { codigo: '91707', ies: 'UNIGRAN', municipio: 'Dourados', categoria: 'Privada sem fins lucrativos', participantes: 125, valor: 1.507, conceito: 2 },
+        { codigo: '113047', ies: 'UEMS', municipio: 'Maracaju', categoria: 'Pública Estadual', participantes: 20, valor: 1.34, conceito: 2 },
+        { codigo: '18226', ies: 'Unopar', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 9, valor: 1.19, conceito: 2 },
+        { codigo: '18197', ies: 'Estácio', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 1, valor: null, conceito: null },
+      ],
+    },
+  },
+  'Ciências Contábeis': {
+    escala: 'continuo',
+    edicoes: {
+      2025: [
+        { codigo: '1268283', ies: 'UFMS', municipio: 'Campo Grande', categoria: 'Pública Federal', participantes: 37, valor: 4.439, conceito: 5 },
+        { codigo: '1076657', ies: 'Unigran Capital', municipio: 'Campo Grande', categoria: 'Privada sem fins lucrativos', participantes: 8, valor: 3.625, conceito: 4 },
+        { codigo: '15867', ies: 'UFMS', municipio: 'Três Lagoas', categoria: 'Pública Federal', participantes: 34, valor: 3, conceito: 4 },
+        { codigo: '15848', ies: 'UFMS', municipio: 'Corumbá', categoria: 'Pública Federal', participantes: 17, valor: 2.833, conceito: 3 },
+        { codigo: '89333', ies: 'UCDB', municipio: 'Campo Grande', categoria: 'Comunitária/Confessional', participantes: 16, valor: 2.525, conceito: 3 },
+        { codigo: '1366344', ies: 'UFMS', municipio: 'Nova Andradina', categoria: 'Pública Federal', participantes: 15, valor: 2.497, conceito: 3 },
+        { codigo: '15884', ies: 'UFGD', municipio: 'Dourados', categoria: 'Pública Federal', participantes: 36, valor: 2.491, conceito: 3 },
+        { codigo: '1385019', ies: 'Insted', municipio: 'Campo Grande', categoria: 'Privada sem fins lucrativos', participantes: 5, valor: 2.371, conceito: 3 },
+        { codigo: '105150', ies: 'UNIDERP', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 4, valor: 2.369, conceito: 3 },
+        { codigo: '8150', ies: 'UCDB', municipio: 'Campo Grande', categoria: 'Comunitária/Confessional', participantes: 9, valor: 2.208, conceito: 3 },
+        { codigo: '15604', ies: 'UNIGRAN', municipio: 'Dourados', categoria: 'Privada sem fins lucrativos', participantes: 15, valor: 2.11, conceito: 3 },
+        { codigo: '95708', ies: 'UEMS', municipio: 'Ponta Porã', categoria: 'Pública Estadual', participantes: 15, valor: 2.103, conceito: 3 },
+        { codigo: '17447', ies: 'AEMS', municipio: 'Três Lagoas', categoria: 'Privada sem fins lucrativos', participantes: 6, valor: 1.984, conceito: 3 },
+        { codigo: '1562996', ies: 'Unopar', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 76, valor: 1.713, conceito: 2 },
+        { codigo: '89309', ies: 'UNIDERP', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 49, valor: 1.701, conceito: 2 },
+        { codigo: '98006', ies: 'UNIGRAN', municipio: 'Dourados', categoria: 'Privada sem fins lucrativos', participantes: 90, valor: 1.613, conceito: 2 },
+        { codigo: '18196', ies: 'Estácio', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 3, valor: 0.05, conceito: 1 },
+        { codigo: '17597', ies: 'FAMAG', municipio: 'Ponta Porã', categoria: 'Privada sem fins lucrativos', participantes: 1, valor: null, conceito: null },
+      ],
+    },
+  },
+  'Ciências Econômicas': {
+    escala: 'continuo',
+    edicoes: {
+      2025: [
+        { codigo: '1172805', ies: 'UFGD', municipio: 'Dourados', categoria: 'Pública Federal', participantes: 15, valor: 2.781, conceito: 3 },
+        { codigo: '15873', ies: 'UFMS', municipio: 'Campo Grande', categoria: 'Pública Federal', participantes: 50, valor: 2.762, conceito: 3 },
+        { codigo: '1382659', ies: 'UNIDERP', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 5, valor: 1.185, conceito: 2 },
+        { codigo: '68319', ies: 'UEMS', municipio: 'Ponta Porã', categoria: 'Pública Estadual', participantes: 10, valor: 1.014, conceito: 2 },
+        { codigo: '1481793', ies: 'UNIGRAN', municipio: 'Dourados', categoria: 'Privada sem fins lucrativos', participantes: 0, valor: null, conceito: null },
+        { codigo: '1576458', ies: 'Unopar', municipio: 'Campo Grande', categoria: 'Privada com fins lucrativos', participantes: 0, valor: null, conceito: null },
+      ],
+    },
+  },
+  'Direito': {
     escala: 'continuo',
     edicoes: {
       2025: [
@@ -46,7 +117,7 @@ export const rankingMs: Record<string, RankingMsArea> = {
       ],
     },
   },
-  Medicina: {
+  'Medicina': {
     escala: 'proporcao',
     edicoes: {
       2026: [
