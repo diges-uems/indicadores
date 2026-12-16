@@ -248,6 +248,11 @@ nav.abas button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px;
     display: none !important;
   }
 
+  /* Só o relatório aparece no papel (o resto da página ocupava a 1ª folha em branco) */
+  body > *:not(#printArea) {
+    display: none !important;
+  }
+
   #printArea {
     display: block !important;
   }

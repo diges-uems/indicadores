@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/dialog';
 import { processCourseData, getCourseName, getCleanArea, type ProcessedCourseData } from '@/lib/sinaes/use-course-data';
 import { nationalBenchmarks } from '@/data/national-benchmarks';
@@ -11,16 +12,17 @@ import { MODAL_CLASS } from './section-modal';
 import { enade2025Data } from '@/data/enade-2025-data';
 import s from './ciclo-tab.module.css';
 import { RankingMs, temRankingMs } from './ranking-ms';
+import { faixaDoCurso } from '@/lib/sinaes/faixa';
 
 // Licenciaturas e Medicina, a partir de 2025 (NT 8/2026): proporção de concluintes no Básico ou acima, de 0 a 1
-type Real25 = { valor: number; conceito: number } | null;
+type Real25 = { valor: number; conceito: number; media?: number } | null;
 type Reais = Record<number, { valor: number; conceito: number }>;
 
 // Proporções reais por edição (2025, e 2026 no Enamed); a última é a que aparece no card
 function reaisDoCurso(codigo: string): { reais: Reais; ultimo: Real25 } {
   const e = enade2025Data.find(d => d.codigo === codigo);
   if (e?.percentualAcimaPadrao1 == null || e.conceito == null) return { reais: {}, ultimo: null };
-  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito };
+  const ultimo = { valor: e.percentualAcimaPadrao1, conceito: e.conceito, media: e.mediaNacional };
   const reais: Reais = { [e.edicao ?? 2025]: ultimo };
   if (e.anterior) reais[e.anterior.ano] = { valor: e.anterior.valor, conceito: e.anterior.conceito };
   return { reais, ultimo };
@@ -39,6 +41,7 @@ function ComparisonCard({
   ciclo,
   real,
   padrao = 'Básico',
+  faixa,
 }: {
   title: string;
   v: number | null;
@@ -46,10 +49,12 @@ function ComparisonCard({
   ciclo?: boolean;
   real?: Real25;
   padrao?: string;
+  /** Quanto falta para subir e margem antes de cair de conceito (ENADE 2025-2026) */
+  faixa?: string[];
 }) {
   if (real) {
     v = real.valor;
-    n = null;
+    n = real.media ?? null;
   }
   const max = real ? 1 : 5;
   if (v == null) {
@@ -67,7 +72,7 @@ function ComparisonCard({
         </div>
         {n != null ? (
           <span className={`${s.dl} ${pos ? s.p : s.n}`}>
-            {pos ? '↑' : '↓'} {fmt(Math.abs(d))} vs Nac.
+            {pos ? '↑' : '↓'} {fmt(Math.abs(d), real ? 3 : 2)} vs Nac.
           </span>
         ) : (
           <span className={`${s.dl} ${s.s}`}>{real ? 'Escala 0 a 1' : 'Sem ref.'}</span>
@@ -90,12 +95,17 @@ function ComparisonCard({
       </div>
       <div className={s.bar}>
         <i style={{ width: `${(v / max) * 100}%`, background: statusColors[f] }} />
-        {n != null && <u style={{ left: `${(n / 5) * 100}%` }} />}
+        {n != null && <u style={{ left: `${(n / max) * 100}%` }} />}
       </div>
       <div className={s.lab}>
-        <span>{real ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
-        {n != null && <span>Média Nac. ({fmt(n)})</span>}
+        <span>{real && n == null ? `Concluintes no ${padrao} ou acima` : 'Seu curso'}</span>
+        {n != null && <span>Média Nac. ({fmt(n, real ? 3 : 2)})</span>}
       </div>
+      {faixa && faixa.length > 0 && (
+        <ul className={s.fx} aria-label="Distância para mudar de conceito">
+          {faixa.map((l, i) => <li key={i}>{l}</li>)}
+        </ul>
+      )}
       {ciclo && <p className={s.pend}>Nota de 2025 ainda não divulgada pelo INEP.</p>}
     </div>
   );
@@ -211,6 +221,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
   if (!record) return null;
   const { reais, ultimo: real } = record.en != null && (record as unknown as Record<string, unknown>).enade2025 != null ? reaisDoCurso(record.codigo) : { reais: {} as Reais, ultimo: null };
   const anos = anosComDado(record, reais);
+  const e25 = enade2025Data.find(d => d.codigo === record.codigo);
+  const faixa = e25 ? faixaDoCurso(e25) : [];
 
   const ac = getCleanArea(record.area);
   const b = nationalBenchmarks[ac] || ({} as Record<string, number>);
@@ -269,7 +281,7 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             <>
             <h3 className={`${s.t}`}>Comparativo institucional vs. média nacional</h3>
             <div className={s.cmps}>
-              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} padrao={ac === 'Medicina' ? 'Proficiente' : 'Básico'} />
+              <ComparisonCard title="ENADE" v={record.en} n={b.enade} real={real} padrao={ac === 'Medicina' ? 'Proficiente' : 'Básico'} faixa={faixa} />
               <ComparisonCard title="IDD" v={record.id} n={b.idd} ciclo />
               <ComparisonCard title="CPC" v={record.cp} n={b.cpc} ciclo />
             </div>
@@ -296,7 +308,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
         </div>
       </DialogContent>
 
-      {/* Print Area - Hidden on screen, visible on print */}
+      {/* Área de impressão: vai direto no <body>, porque o @media print esconde o #main-wrapper inteiro */}
+      {typeof document !== 'undefined' && createPortal(
       <div id="printArea" style={{ display: 'none' }}>
         <div style={{ padding: '1.5cm', fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", color: '#333', lineHeight: 1.5 }}>
           {/* Header */}
@@ -352,8 +365,8 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>ENADE</td>
                     <td style={{ padding: '0.75rem', textAlign: 'center', fontFamily: 'monospace' }}>{real ? `${formatNum(real.valor)} (0 a 1)` : formatNum(record.en)}</td>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{real ? CONCEITO_LABEL[real.conceito] : formatConcept(record.en)}</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'center' }}>{real ? '-' : formatNum(b.enade)}</td>
-                    <td style={{ padding: '0.75rem', textAlign: 'right' }}>{real ? 'Sem Referência' : formatSit(record.en, b.enade)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'center' }}>{real ? formatNum(real.media) : formatNum(b.enade)}</td>
+                    <td style={{ padding: '0.75rem', textAlign: 'right' }}>{real ? formatSit(real.valor, real.media) : formatSit(record.en, b.enade)}</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f3f4f6' }}>
                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>IDD <span style={{ fontWeight: 400, fontSize: '0.75rem', color: '#6b7280' }}>(ciclo 2021-2023)</span></td>
@@ -403,13 +416,13 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
           </section>
 
           {/* 4. Histórico Detalhado */}
-          <section style={{ marginBottom: '2rem', pageBreakAfter: 'always' }}>
+          <section style={{ marginBottom: '2rem' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 'bold', borderBottom: '2px solid #f3f4f6', paddingBottom: '0.25rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: 'wide' }}>
               4. Histórico Detalhado e Parâmetros de Avaliação
             </h3>
             <div style={{ marginBottom: '2rem' }}>
               <h4 style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#6b7280', marginBottom: '0.5rem', textTransform: 'uppercase', fontStyle: 'italic' }}>
-                Evolução das Notas (2021-2025)
+                Evolução das Notas ({anos[0]}-{anos[anos.length - 1]})
               </h4>
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', textAlign: 'center', fontSize: '0.875rem', borderCollapse: 'collapse', border: '1px solid #e5e7eb' }}>
@@ -452,29 +465,35 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
                 <thead>
                   <tr style={{ backgroundColor: '#f9fafb', color: '#4b5563' }}>
                     <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'left' }}>Conceito</th>
-                    <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>Faixa de Nota Contínua</th>
+                    <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>Faixa de Nota Contínua{real ? ' (IDD, CPC)' : ''}</th>
+                    {real && <th style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>Faixa de Proporção (ENADE {ac === 'Medicina' ? 'Enamed' : 'licenciaturas'})</th>}
                   </tr>
                 </thead>
                 <tbody style={{ color: '#374151' }}>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#dc2626', marginRight: '0.5rem', borderRadius: '50%' }}></span>1 - Não atende</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0 a 0,399</td>}
                   </tr>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#F87171', marginRight: '0.5rem', borderRadius: '50%' }}></span>2 - Insuficiente</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0.945 a 1.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,945 a 1,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,400 a 0,599</td>}
                   </tr>
                   <tr style={{ backgroundColor: '#f0fdf4', fontWeight: 600, color: '#166534' }}>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#eab308', marginRight: '0.5rem', borderRadius: '50%' }}></span>3 - Suficiente</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>1.945 a 2.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>1,945 a 2,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,600 a 0,749</td>}
                   </tr>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#4ADE80', marginRight: '0.5rem', borderRadius: '50%' }}></span>4 - Bom</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>2.945 a 3.944</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>2,945 a 3,944</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,750 a 0,899</td>}
                   </tr>
                   <tr>
                     <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb' }}><span style={{ width: '8px', height: '8px', display: 'inline-block', backgroundColor: '#16A34A', marginRight: '0.5rem', borderRadius: '50%' }}></span>5 - Muito bom</td>
-                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>3.945 a 5.000</td>
+                    <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>3,945 a 5,000</td>
+                    {real && <td style={{ padding: '0.5rem', borderBottom: '1px solid #e5e7eb', textAlign: 'right' }}>0,900 a 1</td>}
                   </tr>
                 </tbody>
               </table>
@@ -488,7 +507,9 @@ export function CourseModal({ codigo, open, onClose }: CourseModalProps) {
             </p>
           </footer>
         </div>
-      </div>
+      </div>,
+      document.body
+      )}
     </Dialog>
   );
 }

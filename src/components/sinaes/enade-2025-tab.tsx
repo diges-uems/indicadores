@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { enade2025Data, type Enade2025Entry } from '@/data/enade-2025-data';
-import { distanciaFaixa as calcFaixa } from '@/lib/sinaes/faixa';
+import { faixaDoCurso as distanciaFaixa } from '@/lib/sinaes/faixa';
 import { grauMap } from '@/data/grau-map';
 import { CourseModal } from './course-modal';
 import { statusColors, statusLabels } from '@/lib/sinaes/status-config';
@@ -21,19 +21,6 @@ const txtConceito: Record<number, string> = { 1: '#DC2626', 2: '#dc4c4c', 3: '#a
 
 // Valor contínuo que define o conceito (INEP): % no Básico ou acima (licenciaturas e Medicina,
 // 0 a 1) ou conceito contínuo (bacharelados, 0 a 5). `pos` normaliza para 0-1 (ordenação).
-// Quanto falta para subir e quanta margem há antes de descer de faixa (regras em lib/sinaes/faixa)
-function distanciaFaixa(d: Enade2025Entry): string[] {
-  const prop = d.percentualAcimaPadrao1 != null;
-  return calcFaixa({
-    conceito: d.conceito,
-    escala: prop ? 'proporcao' : 'continuo',
-    valor: prop ? d.percentualAcimaPadrao1! : d.conceitoContinuo ?? null,
-    participantes: d.concluintesParticipantes,
-    acima: d.concluinteAcimaBasico,
-    padrao: d.area === 'Medicina' ? 'Proficiente' : 'Básico',
-  });
-}
-
 function valorContinuo(d: Enade2025Entry): { texto: string; pos: number } | null {
   if (d.percentualAcimaPadrao1 != null) return { texto: fmt(d.percentualAcimaPadrao1, 3), pos: d.percentualAcimaPadrao1 };
   if (d.conceitoContinuo != null) return { texto: fmt(d.conceitoContinuo, 3), pos: d.conceitoContinuo / 5 };

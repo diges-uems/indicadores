@@ -2,6 +2,7 @@
 // Proporção (licenciaturas, NT 8/2026; Medicina, NT 40/2025): conta alunos, com a proporção arredondada em 3 casas.
 // Contínuo (bacharelados e tecnológicos): distância em pontos do conceito contínuo.
 import { fmt } from './format';
+import type { Enade2025Entry } from '@/data/enade-2025-data';
 
 export const CORTES_PROP = [0, 0.4, 0.6, 0.75, 0.9];
 export const CORTES_CONT = [0, 0.945, 1.945, 2.945, 3.945];
@@ -43,4 +44,17 @@ export function distanciaFaixa({ conceito: c, escala, valor, participantes, acim
     linhas.push('A régua é relativa: depende também do desempenho dos outros cursos da área.');
   }
   return linhas;
+}
+
+// Atalho para um curso da UEMS no ENADE 2025-2026 (tabela principal e modal)
+export function faixaDoCurso(d: Enade2025Entry): string[] {
+  const prop = d.percentualAcimaPadrao1 != null;
+  return distanciaFaixa({
+    conceito: d.conceito,
+    escala: prop ? 'proporcao' : 'continuo',
+    valor: prop ? d.percentualAcimaPadrao1! : d.conceitoContinuo ?? null,
+    participantes: d.concluintesParticipantes,
+    acima: d.concluinteAcimaBasico,
+    padrao: d.area === 'Medicina' ? 'Proficiente' : 'Básico',
+  });
 }
